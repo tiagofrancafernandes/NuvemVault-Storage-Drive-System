@@ -105,7 +105,7 @@ watch(() => props.url, loadSpreadsheet);
     <div class="flex flex-col w-full h-full bg-surface-container-lowest">
         <div
             v-if="sheetNames.length > 1"
-            class="flex items-center gap-1 px-4 py-2 border-b border-outline-variant/60 bg-surface-container-low overflow-x-auto"
+            class="flex items-center gap-1 px-4 py-2 border-b border-outline-variant/40 bg-surface-container-low overflow-x-auto"
         >
             <button
                 v-for="name in sheetNames"
@@ -114,7 +114,7 @@ watch(() => props.url, loadSpreadsheet);
                 class="px-3 py-1 rounded-md text-xs font-semibold whitespace-nowrap transition"
                 :class="
                     activeSheet === name
-                        ? 'bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60'
+                        ? 'bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/40'
                         : 'text-on-surface-variant hover:text-on-surface'
                 "
                 @click="activeSheet = name"
@@ -128,7 +128,7 @@ watch(() => props.url, loadSpreadsheet);
                 <iconify-icon icon="mdi:loading" class="animate-spin text-xl text-primary"></iconify-icon>
                 Carregando planilha...
             </div>
-            <div v-else-if="error" class="p-4 rounded-lg bg-error-container text-on-error-container text-sm">
+            <div v-else-if="error" class="p-4 rounded bg-error-container text-on-error-container text-sm">
                 {{ error }}
             </div>
             <table v-else class="min-w-full border-collapse text-xs font-mono">

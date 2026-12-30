@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="{{ (auth()->user()?->theme ?? session('theme', 'light')) === 'dark' ? 'dark' : '' }}">
+@php
+    $resolvedTheme = auth()->user()?->theme
+        ?? session('theme')
+        ?? request()->cookie('nv_theme', 'light');
+@endphp
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="{{ $resolvedTheme === 'dark' ? 'dark' : '' }}">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
 
         <title inertia>{{ config('app.name', 'NuvemVault') }}</title>
+
+        <!-- Zero-flicker preference hydration from localStorage / cookie -->
+        <script>
+            (function () {
+                try {
+                    const storedTheme = localStorage.getItem('nv_theme');
+                    if (storedTheme === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    } else if (storedTheme === 'light') {
+                        document.documentElement.classList.remove('dark');
+                    }
+                } catch (_err) {}
+            })();
+        </script>
 
         <!-- Fonts: Outfit, Geist, Geist Mono -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />

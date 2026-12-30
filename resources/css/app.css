@@ -115,6 +115,15 @@
     --font-display: 'Outfit', system-ui, sans-serif;
     --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
     --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Refined compact border-radius scale (modern anti-Bootstrap) */
+    --radius-xs: 3px;
+    --radius-sm: 4px;
+    --radius: 5px;
+    --radius-md: 6px;
+    --radius-lg: 6px;
+    --radius-xl: 8px;
+    --radius-2xl: 8px;
 }
 
 @layer base {
@@ -131,6 +140,14 @@
     h4 {
         font-family: 'Outfit', system-ui, sans-serif;
     }
+
+    button:focus,
+    a:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+    }
 }
 
 @layer base {
@@ -145,8 +162,8 @@
 
 /* Soft subtle scrollbars */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {

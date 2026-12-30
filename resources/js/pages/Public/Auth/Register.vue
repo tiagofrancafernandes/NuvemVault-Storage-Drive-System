@@ -34,7 +34,7 @@ function submit() {
     <PublicLayout>
         <div class="max-w-lg mx-auto px-4 py-12">
             <div
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-8 shadow-sm space-y-6"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-8 shadow-sm space-y-6"
             >
                 <div class="space-y-1">
                     <h1 class="font-display text-2xl font-bold">{{ t('nav.register') }}</h1>
@@ -50,7 +50,7 @@ function submit() {
                             v-model="form.name"
                             type="text"
                             required
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                         />
                         <p v-if="form.errors.name" class="text-xs text-error">{{ form.errors.name }}</p>
                     </div>
@@ -61,7 +61,7 @@ function submit() {
                             v-model="form.email"
                             type="email"
                             required
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                         />
                         <p v-if="form.errors.email" class="text-xs text-error">{{ form.errors.email }}</p>
                     </div>
@@ -73,7 +73,7 @@ function submit() {
                                 v-model="form.password"
                                 type="password"
                                 required
-                                class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                             />
                         </div>
                         <div class="space-y-1.5">
@@ -82,7 +82,7 @@ function submit() {
                                 v-model="form.password_confirmation"
                                 type="password"
                                 required
-                                class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                             />
                         </div>
                     </div>
@@ -94,11 +94,11 @@ function submit() {
                             <label
                                 v-for="plan in plans"
                                 :key="plan.id"
-                                class="p-3 rounded-xl border cursor-pointer transition text-xs"
+                                class="p-3 rounded-md border cursor-pointer transition text-xs"
                                 :class="
                                     form.plan === plan.slug
                                         ? 'border-primary bg-primary/5 ring-1 ring-primary/20'
-                                        : 'border-outline-variant bg-surface hover:bg-surface-container-low'
+                                        : 'border-outline-variant/50 bg-surface hover:bg-surface-container-low'
                                 "
                             >
                                 <input v-model="form.plan" type="radio" :value="plan.slug" class="sr-only" />
@@ -116,7 +116,7 @@ function submit() {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full py-2.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition disabled:opacity-50"
+                        class="w-full py-2.5 rounded-md bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition disabled:opacity-50"
                     >
                         {{ t('nav.register') }}
                     </button>

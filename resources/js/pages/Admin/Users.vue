@@ -90,18 +90,18 @@ function submitSubscription() {
                     v-model="search"
                     type="search"
                     placeholder="Buscar por nome ou e-mail..."
-                    class="flex-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm"
+                    class="flex-1 rounded border border-outline-variant/50 bg-surface-container-lowest px-3 py-2 text-sm"
                 />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold">
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold">
                     Buscar
                 </button>
             </form>
 
-            <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 overflow-x-auto">
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
                         <tr
-                            class="border-b border-outline-variant/60 text-left text-[11px] uppercase tracking-wider text-on-surface-variant bg-surface-container-low/50"
+                            class="border-b border-outline-variant/40 text-left text-[11px] uppercase tracking-wider text-on-surface-variant bg-surface-container-low/50"
                         >
                             <th class="px-5 py-3">Usuário</th>
                             <th class="px-4 py-3">Plano</th>
@@ -180,7 +180,7 @@ function submitSubscription() {
             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
         >
             <div
-                class="w-full max-w-lg rounded-2xl bg-surface-container-lowest border border-outline-variant p-6 shadow-xl space-y-5"
+                class="w-full max-w-lg rounded-md bg-surface-container-lowest border border-outline-variant/50 p-6 shadow-xl space-y-5"
             >
                 <div class="flex items-center justify-between">
                     <h3 class="font-display font-semibold text-lg">{{ selectedUser.name }}</h3>
@@ -190,18 +190,18 @@ function submitSubscription() {
                 </div>
 
                 <!-- Courtesy storage -->
-                <form class="p-4 rounded-xl bg-surface-container-low space-y-2" @submit.prevent="submitCourtesy">
+                <form class="p-4 rounded-md bg-surface-container-low space-y-2" @submit.prevent="submitCourtesy">
                     <div class="text-xs font-semibold">Liberação Manual / Cortesia (MB)</div>
                     <div class="flex gap-2">
                         <input
                             v-model.number="courtesyMb"
                             type="number"
                             min="1"
-                            class="flex-1 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-mono"
+                            class="flex-1 rounded border border-outline-variant/50 bg-surface px-3 py-1.5 text-xs font-mono"
                         />
                         <button
                             type="submit"
-                            class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold"
+                            class="px-3 py-1.5 rounded bg-primary text-on-primary text-xs font-semibold"
                         >
                             Adicionar
                         </button>
@@ -209,18 +209,18 @@ function submitSubscription() {
                 </form>
 
                 <!-- Lifetime grant -->
-                <form class="p-4 rounded-xl bg-surface-container-low space-y-2" @submit.prevent="submitLifetime">
+                <form class="p-4 rounded-md bg-surface-container-low space-y-2" @submit.prevent="submitLifetime">
                     <div class="text-xs font-semibold">Conceder Espaço Vitalício (MB)</div>
                     <div class="flex gap-2">
                         <input
                             v-model.number="lifetimeMb"
                             type="number"
                             min="100"
-                            class="flex-1 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-mono"
+                            class="flex-1 rounded border border-outline-variant/50 bg-surface px-3 py-1.5 text-xs font-mono"
                         />
                         <button
                             type="submit"
-                            class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary text-xs font-semibold"
+                            class="px-3 py-1.5 rounded bg-secondary text-on-secondary text-xs font-semibold"
                         >
                             Aplicar
                         </button>
@@ -228,24 +228,24 @@ function submitSubscription() {
                 </form>
 
                 <!-- Subscription & renewal date -->
-                <form class="p-4 rounded-xl bg-surface-container-low space-y-2" @submit.prevent="submitSubscription">
+                <form class="p-4 rounded-md bg-surface-container-low space-y-2" @submit.prevent="submitSubscription">
                     <div class="text-xs font-semibold">Plano & Data de Renovação</div>
                     <div class="grid grid-cols-2 gap-2">
                         <select
                             v-model="selectedPlanId"
-                            class="rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs"
+                            class="rounded border border-outline-variant/50 bg-surface px-3 py-1.5 text-xs"
                         >
                             <option v-for="p in plans" :key="p.id" :value="p.id">{{ p.name_pt }}</option>
                         </select>
                         <input
                             v-model="periodEnd"
                             type="date"
-                            class="rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-mono"
+                            class="rounded border border-outline-variant/50 bg-surface px-3 py-1.5 text-xs font-mono"
                         />
                     </div>
                     <button
                         type="submit"
-                        class="w-full py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold"
+                        class="w-full py-1.5 rounded bg-primary text-on-primary text-xs font-semibold"
                     >
                         Salvar assinatura
                     </button>

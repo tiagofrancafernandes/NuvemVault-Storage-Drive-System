@@ -17,6 +17,7 @@ Route::get('/linkable-items', [FileController::class, 'linkableItems'])->name('i
 
 // Folders & item updates
 Route::post('/folders', [FolderController::class, 'store'])->name('folders.store');
+Route::post('/items/move-batch', [FolderController::class, 'moveBatch'])->name('items.move-batch');
 Route::patch('/items/{item}', [FolderController::class, 'update'])->name('items.update');
 Route::post('/items/{item}/move', [FolderController::class, 'move'])->name('items.move');
 
@@ -29,6 +30,9 @@ Route::get('/items/{item}/download', [FileController::class, 'download'])->name(
 // Comments
 Route::get('/items/{item}/comments', [FileController::class, 'comments'])->name('items.comments.index');
 Route::post('/items/{item}/comments', [FileController::class, 'storeComment'])->name('items.comments.store');
+Route::patch('/items/{item}/comments/{comment}', [FileController::class, 'updateComment'])->name('items.comments.update');
+Route::delete('/items/{item}/comments/{comment}', [FileController::class, 'destroyComment'])->name('items.comments.destroy');
+Route::patch('/items/{item}/comments/{comment}/visibility', [FileController::class, 'toggleCommentVisibility'])->name('items.comments.visibility');
 
 // Soft delete & Trash (30-day retention)
 Route::delete('/items/{item}', [TrashController::class, 'destroy'])->name('items.destroy');

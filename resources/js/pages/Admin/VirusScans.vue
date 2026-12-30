@@ -51,7 +51,7 @@ function triggerScan() {
         <template #title>Análise de Vírus (ClamAV)</template>
 
         <div class="space-y-6">
-            <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-6 space-y-4">
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display font-semibold text-base">Disparar Varredura Antivírus</h2>
@@ -73,7 +73,7 @@ function triggerScan() {
                     <select
                         v-model="selectedUuid"
                         required
-                        class="flex-1 rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                        class="flex-1 rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     >
                         <option v-for="it in scannableItems" :key="it.uuid" :value="it.uuid">
                             [{{ it.type === 'folder' ? 'Pasta' : 'Arquivo' }}] {{ it.name }} ({{
@@ -82,23 +82,23 @@ function triggerScan() {
                         </option>
                     </select>
                     <label class="inline-flex items-center gap-2 text-xs text-on-surface-variant whitespace-nowrap">
-                        <input v-model="runSync" type="checkbox" class="rounded border-outline-variant" />
+                        <input v-model="runSync" type="checkbox" class="rounded border-outline-variant/50" />
                         Executar imediatamente
                     </label>
                     <button
                         type="submit"
-                        class="px-5 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
+                        class="px-5 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
                     >
                         Iniciar varredura
                     </button>
                 </form>
             </div>
 
-            <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 overflow-x-auto">
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
                         <tr
-                            class="border-b border-outline-variant/60 text-left text-[11px] uppercase tracking-wider text-on-surface-variant bg-surface-container-low/50"
+                            class="border-b border-outline-variant/40 text-left text-[11px] uppercase tracking-wider text-on-surface-variant bg-surface-container-low/50"
                         >
                             <th class="px-5 py-3">Item</th>
                             <th class="px-4 py-3">Escopo</th>

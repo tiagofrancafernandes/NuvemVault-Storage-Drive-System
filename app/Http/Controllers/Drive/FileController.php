@@ -156,19 +156,48 @@ class FileController extends Controller
         return $storage->stream($target, $request, download: true);
     }
 
-    public function comments(DriveItem $item): JsonResponse
+    public function comments(Request $request, DriveItem $item): JsonResponse
     {
         $this->authorize('view', $item);
 
-        $comments = $item->comments()->with('user:id,name,email')->get()->map(fn (DriveComment $c) => [
-            'id' => $c->id,
-            'body' => $c->body,
-            'author_name' => $c->user?->name ?? $c->guest_name ?? 'Convidado',
-            'user_id' => $c->user_id,
-            'created_at' => $c->created_at?->toIso8601String(),
-        ]);
+        $user = $request->user();
+        $isOwnerOrAdmin = $item->owner_id === $user->id || $user->isSuperadmin();
+        $sort = $request->query('sort') === 'oldest' ? 'oldest' : 'latest';
+        $defaultLimit = (int) config('nuvemvault.comments_per_page', 10);
+        $limit = max(1, min(50, (int) $request->query('limit', $defaultLimit)));
+        $offset = max(0, (int) $request->query('offset', 0));
 
-        return response()->json(['comments' => $comments]);
+        $query = $item->comments()->with('user:id,name,email');
+
+        if (! $isOwnerOrAdmin) {
+            $query->where(function ($q) use ($user): void {
+                $q->where('is_hidden', false)
+                    ->orWhere('user_id', $user->id);
+            });
+        }
+
+        $total = (clone $query)->count();
+        $ordered = $query->reorder('created_at', $sort === 'oldest' ? 'asc' : 'desc')
+            ->reorder('id', $sort === 'oldest' ? 'asc' : 'desc')
+            ->skip($offset)
+            ->take($limit)
+            ->get();
+
+        // Display latest batch in cascade (oldest -> newest at the bottom, chat style)
+        if ($sort === 'latest') {
+            $ordered = $ordered->reverse()->values();
+        }
+
+        $comments = $ordered->map(fn (DriveComment $c) => $this->serializeComment($c, $item, $user));
+
+        return response()->json([
+            'comments' => $comments,
+            'total' => $total,
+            'has_more' => ($offset + $ordered->count()) < $total,
+            'sort' => $sort,
+            'limit' => $limit,
+            'offset' => $offset,
+        ]);
     }
 
     public function storeComment(Request $request, DriveItem $item): JsonResponse
@@ -179,21 +208,96 @@ class FileController extends Controller
             'body' => ['required', 'string', 'max:2000'],
         ]);
 
+        $sanitizedBody = trim(strip_tags($validated['body']));
+        abort_if($sanitizedBody === '', 422, 'Comment body cannot be empty.');
+
         $comment = DriveComment::create([
             'drive_item_id' => $item->id,
             'user_id' => $request->user()->id,
-            'body' => $validated['body'],
+            'body' => $sanitizedBody,
         ]);
 
+        $comment->load('user:id,name,email');
+
         return response()->json([
-            'comment' => [
-                'id' => $comment->id,
-                'body' => $comment->body,
-                'author_name' => $request->user()->name,
-                'user_id' => $request->user()->id,
-                'created_at' => $comment->created_at?->toIso8601String(),
-            ],
+            'comment' => $this->serializeComment($comment, $item, $request->user()),
         ], 201);
+    }
+
+    public function updateComment(Request $request, DriveItem $item, DriveComment $comment): JsonResponse
+    {
+        $this->authorize('view', $item);
+        abort_unless($comment->drive_item_id === $item->id, 404);
+        abort_unless($comment->user_id === $request->user()->id, 403);
+
+        $validated = $request->validate([
+            'body' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $sanitizedBody = trim(strip_tags($validated['body']));
+        abort_if($sanitizedBody === '', 422, 'Comment body cannot be empty.');
+
+        $comment->update([
+            'body' => $sanitizedBody,
+            'edited_at' => now(),
+        ]);
+
+        $comment->load('user:id,name,email');
+
+        return response()->json([
+            'comment' => $this->serializeComment($comment, $item, $request->user()),
+        ]);
+    }
+
+    public function destroyComment(Request $request, DriveItem $item, DriveComment $comment): JsonResponse
+    {
+        $this->authorize('view', $item);
+        abort_unless($comment->drive_item_id === $item->id, 404);
+        abort_unless($comment->user_id === $request->user()->id, 403);
+
+        $comment->delete();
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function toggleCommentVisibility(Request $request, DriveItem $item, DriveComment $comment): JsonResponse
+    {
+        $this->authorize('view', $item);
+        abort_unless($comment->drive_item_id === $item->id, 404);
+        abort_unless($item->owner_id === $request->user()->id || $request->user()->isSuperadmin(), 403);
+
+        $nextHidden = ! $comment->is_hidden;
+
+        $comment->update([
+            'is_hidden' => $nextHidden,
+            'hidden_by_id' => $nextHidden ? $request->user()->id : null,
+            'hidden_at' => $nextHidden ? now() : null,
+        ]);
+
+        $comment->load('user:id,name,email');
+
+        return response()->json([
+            'comment' => $this->serializeComment($comment, $item, $request->user()),
+        ]);
+    }
+
+    protected function serializeComment(DriveComment $comment, DriveItem $item, $user): array
+    {
+        $isAuthor = $comment->user_id !== null && $comment->user_id === $user->id;
+        $isOwnerOrAdmin = $item->owner_id === $user->id || $user->isSuperadmin();
+
+        return [
+            'id' => $comment->id,
+            'body' => $comment->body,
+            'author_name' => $comment->user?->name ?? $comment->guest_name ?? 'Convidado',
+            'user_id' => $comment->user_id,
+            'created_at' => $comment->created_at?->toIso8601String(),
+            'edited_at' => $comment->edited_at?->toIso8601String(),
+            'is_hidden' => (bool) $comment->is_hidden,
+            'can_edit' => $isAuthor,
+            'can_delete' => $isAuthor,
+            'can_toggle_hidden' => $isOwnerOrAdmin,
+        ];
     }
 
     public function linkableItems(Request $request): JsonResponse

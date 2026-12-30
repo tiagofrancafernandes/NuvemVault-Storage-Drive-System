@@ -37,7 +37,7 @@ function handleSubmit() {
 <template>
     <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
         <div
-            class="w-full max-w-md rounded-2xl bg-surface-container-lowest border border-outline-variant p-6 shadow-xl space-y-4"
+            class="w-full max-w-md rounded-md bg-surface-container-lowest border border-outline-variant/50 p-6 shadow-xl space-y-4"
         >
             <div class="flex items-center justify-between">
                 <h3 class="font-display font-semibold text-lg">{{ t('drive.newSymlink') }}</h3>
@@ -52,7 +52,7 @@ function handleSubmit() {
                     <select
                         v-model="targetUuid"
                         required
-                        class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                        class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     >
                         <option value="">Selecione...</option>
                         <option v-for="it in linkable" :key="it.uuid" :value="it.uuid">
@@ -67,19 +67,19 @@ function handleSubmit() {
                         v-model="aliasName"
                         type="text"
                         placeholder="Ex: Atalho — Proposta"
-                        class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                        class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     />
                 </div>
 
                 <div class="flex justify-end gap-2">
                     <button
                         type="button"
-                        class="px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
+                        class="px-4 py-2 rounded text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
                         @click="emit('close')"
                     >
                         {{ t('drive.cancel') }}
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold">
+                    <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold">
                         {{ t('drive.save') }}
                     </button>
                 </div>

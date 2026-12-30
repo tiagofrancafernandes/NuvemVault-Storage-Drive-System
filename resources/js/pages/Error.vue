@@ -39,7 +39,7 @@ function goBack() {
 <template>
     <PublicLayout>
         <div class="max-w-2xl mx-auto px-4 sm:px-6 py-20 flex flex-col items-center text-center gap-6">
-            <div class="w-16 h-16 rounded-2xl flex items-center justify-center" :class="iconMeta.classes">
+            <div class="w-16 h-16 rounded-md flex items-center justify-center" :class="iconMeta.classes">
                 <iconify-icon :icon="iconMeta.icon" class="text-4xl"></iconify-icon>
             </div>
 
@@ -58,7 +58,7 @@ function goBack() {
             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                     :href="route('drive.index')"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition"
                 >
                     <iconify-icon icon="mdi:folder-open" class="text-lg"></iconify-icon>
                     {{ t('errors.goToDrive') }}
@@ -66,7 +66,7 @@ function goBack() {
 
                 <Link
                     :href="route('home')"
-                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-sm font-semibold hover:bg-surface-container-low transition"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-surface-container-lowest border border-outline-variant/50 text-on-surface text-sm font-semibold hover:bg-surface-container-low transition"
                 >
                     <iconify-icon icon="mdi:home-outline" class="text-lg"></iconify-icon>
                     {{ t('errors.goHome') }}
@@ -74,7 +74,7 @@ function goBack() {
 
                 <button
                     type="button"
-                    class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition"
+                    class="inline-flex items-center gap-1.5 px-4 py-3 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition"
                     @click="goBack"
                 >
                     <iconify-icon icon="mdi:arrow-left" class="text-base"></iconify-icon>

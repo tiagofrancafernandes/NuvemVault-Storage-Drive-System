@@ -40,7 +40,7 @@ function submit() {
 <template>
     <PublicLayout>
         <div class="max-w-xl mx-auto px-4 py-12">
-            <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-8 space-y-6">
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-8 space-y-6">
                 <div class="space-y-1">
                     <h1 class="font-display text-2xl font-bold">Canal de Denúncias e Direitos Autorais</h1>
                     <p class="text-xs text-on-surface-variant">
@@ -50,7 +50,7 @@ function submit() {
 
                 <div
                     v-if="page.props.flash.success"
-                    class="p-3 rounded-lg bg-secondary-container/50 text-on-secondary-container text-xs font-medium"
+                    class="p-3 rounded bg-secondary-container/50 text-on-secondary-container text-xs font-medium"
                 >
                     {{ page.props.flash.success }}
                 </div>
@@ -63,7 +63,7 @@ function submit() {
                                 v-model="form.reporter_name"
                                 type="text"
                                 required
-                                class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                                class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                             />
                         </div>
                         <div class="space-y-1">
@@ -72,7 +72,7 @@ function submit() {
                                 v-model="form.reporter_email"
                                 type="email"
                                 required
-                                class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                                class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                             />
                         </div>
                     </div>
@@ -81,7 +81,7 @@ function submit() {
                         <label class="text-xs font-semibold text-on-surface-variant">Categoria</label>
                         <select
                             v-model="form.category"
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                         >
                             <option v-for="cat in categories" :key="cat" :value="cat">
                                 {{ categoryLabels[cat] || cat }}
@@ -95,7 +95,7 @@ function submit() {
                             v-model="form.evidence_url"
                             type="url"
                             placeholder="https://..."
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                         />
                     </div>
 
@@ -106,14 +106,14 @@ function submit() {
                             rows="4"
                             required
                             minlength="10"
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                         ></textarea>
                     </div>
 
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full py-2.5 rounded-xl bg-error text-on-error text-sm font-semibold hover:opacity-90 transition"
+                        class="w-full py-2.5 rounded-md bg-error text-on-error text-sm font-semibold hover:opacity-90 transition"
                     >
                         Enviar denúncia
                     </button>

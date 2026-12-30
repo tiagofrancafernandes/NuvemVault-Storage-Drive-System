@@ -44,13 +44,13 @@ const locale = computed(() => page.props.locale || 'pt-BR');
 
         <div class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 space-y-1">
+                <div class="p-5 rounded-md bg-surface-container-lowest border border-outline-variant/45 space-y-1">
                     <div class="text-xs text-on-surface-variant font-medium">Usuários totais</div>
                     <div class="font-display text-3xl font-bold tabular-nums">{{ metrics.total_users }}</div>
                     <div class="text-[11px] text-error font-mono">{{ metrics.suspended_users }} suspensos</div>
                 </div>
 
-                <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 space-y-1">
+                <div class="p-5 rounded-md bg-surface-container-lowest border border-outline-variant/45 space-y-1">
                     <div class="text-xs text-on-surface-variant font-medium">Armazenamento utilizado</div>
                     <div class="font-display text-3xl font-bold tabular-nums">
                         {{ formatBytes(metrics.total_used_bytes, locale) }}
@@ -58,7 +58,7 @@ const locale = computed(() => page.props.locale || 'pt-BR');
                     <div class="text-[11px] text-on-surface-variant font-mono">{{ metrics.total_files }} arquivos</div>
                 </div>
 
-                <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 space-y-1">
+                <div class="p-5 rounded-md bg-surface-container-lowest border border-outline-variant/45 space-y-1">
                     <div class="text-xs text-on-surface-variant font-medium">Denúncias abertas</div>
                     <div class="font-display text-3xl font-bold text-tertiary tabular-nums">
                         {{ metrics.open_reports }}
@@ -71,7 +71,7 @@ const locale = computed(() => page.props.locale || 'pt-BR');
                     </Link>
                 </div>
 
-                <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 space-y-1">
+                <div class="p-5 rounded-md bg-surface-container-lowest border border-outline-variant/45 space-y-1">
                     <div class="text-xs text-on-surface-variant font-medium">Motor Antivírus ClamAV</div>
                     <div
                         class="font-display text-xl font-bold"
@@ -84,7 +84,7 @@ const locale = computed(() => page.props.locale || 'pt-BR');
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-5 space-y-3">
+                <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <h2 class="font-display font-semibold text-base">Varreduras ClamAV recentes</h2>
                         <Link
@@ -121,7 +121,7 @@ const locale = computed(() => page.props.locale || 'pt-BR');
                     </div>
                 </div>
 
-                <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-5 space-y-3">
+                <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <h2 class="font-display font-semibold text-base">Denúncias recentes</h2>
                         <Link

@@ -3,13 +3,27 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { DriveItem, SharePermission } from '@/types';
 
-const props = defineProps<{
-    visible: boolean;
-    x: number;
-    y: number;
-    item: DriveItem | null;
-    areaPermission: SharePermission;
-}>();
+const props = withDefaults(
+    defineProps<{
+        visible: boolean;
+        x: number;
+        y: number;
+        item: DriveItem | null;
+        areaPermission: SharePermission;
+        isSelectionMode?: boolean;
+        selectedCount?: number;
+        maxSelect?: number;
+        hasSelectableItems?: boolean;
+        isItemSelected?: boolean;
+    }>(),
+    {
+        isSelectionMode: false,
+        selectedCount: 0,
+        maxSelect: 100,
+        hasSelectableItems: false,
+        isItemSelected: false,
+    }
+);
 
 const emit = defineEmits<{
     close: [];
@@ -20,6 +34,7 @@ const { t } = useI18n();
 
 const canEditItem = computed(() => {
     const p = props.item ? props.item.permission : props.areaPermission;
+
     return p === 'editor' || p === 'owner';
 });
 
@@ -29,7 +44,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
 <template>
     <div v-if="visible" class="fixed inset-0 z-40" @click="emit('close')" @contextmenu.prevent="emit('close')">
         <div
-            class="fixed z-50 w-56 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl py-1.5 text-xs font-medium"
+            class="fixed z-50 w-56 rounded-md bg-surface-container-lowest border border-outline-variant/50 shadow-xl py-1.5 text-xs font-medium"
             :style="{ top: `${y}px`, left: `${x}px` }"
             @click.stop
         >
@@ -62,10 +77,80 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                     </button>
                 </template>
                 <div v-else class="px-3.5 py-2 text-on-surface-variant italic">Somente leitura</div>
+
+                <template v-if="hasSelectableItems || isSelectionMode">
+                    <div class="my-1 border-t border-outline-variant/40"></div>
+                    <template v-if="!isSelectionMode">
+                        <button
+                            type="button"
+                            class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low"
+                            @click="emit('action', 'enter-selection', null)"
+                        >
+                            <iconify-icon icon="mdi:checkbox-multiple-blank-outline" class="text-base"></iconify-icon>
+                            Select
+                        </button>
+                        <button
+                            type="button"
+                            class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low text-primary"
+                            @click="emit('action', 'select-batch', null)"
+                        >
+                            <iconify-icon icon="mdi:select-all" class="text-base"></iconify-icon>
+                            Select {{ maxSelect }}
+                        </button>
+                    </template>
+                    <template v-else>
+                        <button
+                            v-if="selectedCount > 0"
+                            type="button"
+                            class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low text-primary font-semibold"
+                            @click="emit('action', 'move-selected', null)"
+                        >
+                            <iconify-icon icon="mdi:folder-move-outline" class="text-base"></iconify-icon>
+                            Mover selecionados ({{ selectedCount }})
+                        </button>
+                        <button
+                            v-else
+                            type="button"
+                            class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low text-primary"
+                            @click="emit('action', 'select-batch', null)"
+                        >
+                            <iconify-icon icon="mdi:select-all" class="text-base"></iconify-icon>
+                            Select {{ maxSelect }}
+                        </button>
+                        <button
+                            type="button"
+                            class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low text-on-surface-variant"
+                            @click="emit('action', 'cancel-selection', null)"
+                        >
+                            <iconify-icon icon="mdi:close-circle-outline" class="text-base"></iconify-icon>
+                            Cancelar seleção
+                        </button>
+                    </template>
+                </template>
             </template>
 
             <!-- Item Context Menu (file / folder / symlink) -->
             <template v-else>
+                <template v-if="isSelectionMode && selectedCount > 0">
+                    <button
+                        type="button"
+                        class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low text-primary font-semibold"
+                        @click="emit('action', 'move-selected', item)"
+                    >
+                        <iconify-icon icon="mdi:folder-move-outline" class="text-base"></iconify-icon>
+                        Mover selecionados ({{ selectedCount }})
+                    </button>
+                    <button
+                        type="button"
+                        class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low text-on-surface-variant"
+                        @click="emit('action', 'cancel-selection', item)"
+                    >
+                        <iconify-icon icon="mdi:close-circle-outline" class="text-base"></iconify-icon>
+                        Cancelar seleção
+                    </button>
+                    <div class="my-1 border-t border-outline-variant/40"></div>
+                </template>
+
                 <button
                     v-if="item.type !== 'folder'"
                     type="button"
@@ -114,8 +199,20 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                     ></iconify-icon>
                     {{ item.is_pinned ? t('drive.unpin') : t('drive.pin') }}
                 </button>
+
                 <template v-if="canEditItem">
-                    <div class="my-1 border-t border-outline-variant/60"></div>
+                    <div class="my-1 border-t border-outline-variant/40"></div>
+                    <button
+                        type="button"
+                        class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low"
+                        @click="emit('action', 'select-item', item)"
+                    >
+                        <iconify-icon
+                            :icon="isItemSelected ? 'mdi:checkbox-marked' : 'mdi:checkbox-blank-outline'"
+                            class="text-base text-primary"
+                        ></iconify-icon>
+                        {{ isItemSelected ? 'Desmarcar' : 'Selecionar' }}
+                    </button>
                     <button
                         type="button"
                         class="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-surface-container-low"

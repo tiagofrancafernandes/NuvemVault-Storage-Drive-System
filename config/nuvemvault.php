@@ -16,6 +16,8 @@ return [
     */
     'storage_disk' => env('NUVEMVAULT_DISK', 'local'),
     'max_pinned_folders' => 3,
+    'max_batch_move_items' => (int) env('NUVEMVAULT_MAX_BATCH_MOVE', 100),
+    'comments_per_page' => (int) env('NUVEMVAULT_COMMENTS_PER_PAGE', 10),
     'trash_retention_days' => 30,
     'max_upload_size_mb' => (int) env('NUVEMVAULT_MAX_UPLOAD_MB', 512),
 

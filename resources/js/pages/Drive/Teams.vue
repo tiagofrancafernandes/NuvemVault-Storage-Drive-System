@@ -70,7 +70,7 @@ function deleteTeam(team: Team) {
                 </div>
                 <button
                     type="button"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
                     @click="showCreate = !showCreate"
                 >
                     <iconify-icon icon="mdi:plus" class="text-base"></iconify-icon>
@@ -80,7 +80,7 @@ function deleteTeam(team: Team) {
 
             <form
                 v-if="showCreate"
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant p-5 space-y-3"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/50 p-5 space-y-3"
                 @submit.prevent="createTeam"
             >
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -89,19 +89,19 @@ function deleteTeam(team: Team) {
                         type="text"
                         required
                         placeholder="Nome do Team (ex: Engenharia)"
-                        class="rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                        class="rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     />
                     <input
                         v-model="createForm.description"
                         type="text"
                         placeholder="Descrição (opcional)"
-                        class="rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm"
+                        class="rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     />
                 </div>
                 <div class="flex justify-end gap-2">
                     <button
                         type="button"
-                        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant"
+                        class="px-3 py-1.5 rounded text-xs font-semibold text-on-surface-variant"
                         @click="showCreate = false"
                     >
                         {{ t('drive.cancel') }}
@@ -109,7 +109,7 @@ function deleteTeam(team: Team) {
                     <button
                         type="submit"
                         :disabled="createForm.processing"
-                        class="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold"
+                        class="px-4 py-1.5 rounded bg-primary text-on-primary text-xs font-semibold"
                     >
                         Criar Team
                     </button>
@@ -120,7 +120,7 @@ function deleteTeam(team: Team) {
                 <div
                     v-for="team in teams"
                     :key="team.id"
-                    class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-5 space-y-4"
+                    class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-5 space-y-4"
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div>
@@ -138,7 +138,7 @@ function deleteTeam(team: Team) {
                         <button
                             v-if="team.is_owner"
                             type="button"
-                            class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40"
+                            class="p-1.5 rounded text-on-surface-variant hover:text-error hover:bg-error-container/40"
                             @click="deleteTeam(team)"
                         >
                             <iconify-icon icon="mdi:delete-outline" class="text-lg"></iconify-icon>
@@ -149,7 +149,7 @@ function deleteTeam(team: Team) {
                         <div
                             v-for="member in team.members"
                             :key="member.id"
-                            class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface-container-low text-xs"
+                            class="flex items-center justify-between gap-2 px-3 py-2 rounded bg-surface-container-low text-xs"
                         >
                             <div class="min-w-0">
                                 <div class="font-semibold truncate">{{ member.name }}</div>
@@ -183,18 +183,18 @@ function deleteTeam(team: Team) {
                             type="email"
                             required
                             placeholder="E-mail do usuário cadastrado"
-                            class="flex-1 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs"
+                            class="flex-1 rounded border border-outline-variant/50 bg-surface px-3 py-1.5 text-xs"
                         />
                         <select
                             v-model="memberRoles[team.id]"
-                            class="rounded-lg border border-outline-variant bg-surface px-2 py-1.5 text-xs"
+                            class="rounded border border-outline-variant/50 bg-surface px-2 py-1.5 text-xs"
                         >
                             <option value="member">Member</option>
                             <option value="maintainer">Maintainer</option>
                         </select>
                         <button
                             type="submit"
-                            class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary text-xs font-semibold"
+                            class="px-3 py-1.5 rounded bg-secondary text-on-secondary text-xs font-semibold"
                         >
                             Adicionar
                         </button>

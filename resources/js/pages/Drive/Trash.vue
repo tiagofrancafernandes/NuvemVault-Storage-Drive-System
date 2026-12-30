@@ -60,14 +60,14 @@ function emptyTrash() {
                     v-if="items.length"
                     type="button"
                     :disabled="isDemo"
-                    class="px-4 py-2 rounded-lg bg-error text-on-error text-xs font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    class="px-4 py-2 rounded bg-error text-on-error text-xs font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     @click="emptyTrash"
                 >
                     {{ t('drive.emptyTrash') }}
                 </button>
             </div>
 
-            <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 overflow-hidden">
                 <div v-if="!items.length" class="p-12 text-center text-sm text-on-surface-variant">
                     <iconify-icon
                         icon="mdi:delete-empty-outline"
@@ -102,7 +102,7 @@ function emptyTrash() {
                         <div class="flex items-center gap-2 shrink-0">
                             <button
                                 type="button"
-                                class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold"
+                                class="px-3 py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-xs font-semibold"
                                 @click="restore(item.uuid)"
                             >
                                 {{ t('drive.restore') }}
@@ -110,7 +110,7 @@ function emptyTrash() {
                             <button
                                 type="button"
                                 :disabled="isDemo"
-                                class="px-3 py-1.5 rounded-lg text-error hover:bg-error-container/50 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+                                class="px-3 py-1.5 rounded text-error hover:bg-error-container/50 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
                                 @click="forceDelete(item.uuid, item.name)"
                             >
                                 {{ t('drive.deleteForever') }}

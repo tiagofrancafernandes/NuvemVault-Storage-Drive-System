@@ -36,7 +36,7 @@ function updateReport(id: number, status: string, quarantine = false) {
         <div class="space-y-4">
             <div
                 v-if="!reports.data.length"
-                class="p-10 rounded-2xl bg-surface-container-lowest border border-outline-variant text-center text-sm text-on-surface-variant"
+                class="p-10 rounded-md bg-surface-container-lowest border border-outline-variant/50 text-center text-sm text-on-surface-variant"
             >
                 Nenhuma denúncia registrada.
             </div>
@@ -44,7 +44,7 @@ function updateReport(id: number, status: string, quarantine = false) {
             <div
                 v-for="r in reports.data"
                 :key="r.id"
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-5 space-y-3"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-5 space-y-3"
             >
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
@@ -77,14 +77,14 @@ function updateReport(id: number, status: string, quarantine = false) {
                 <div class="flex flex-wrap gap-2 pt-2 border-t border-outline-variant/40">
                     <button
                         type="button"
-                        class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold"
+                        class="px-3 py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-xs font-semibold"
                         @click="updateReport(r.id, 'reviewing')"
                     >
                         Em análise
                     </button>
                     <button
                         type="button"
-                        class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary text-xs font-semibold"
+                        class="px-3 py-1.5 rounded bg-secondary text-on-secondary text-xs font-semibold"
                         @click="updateReport(r.id, 'resolved')"
                     >
                         Resolver
@@ -92,14 +92,14 @@ function updateReport(id: number, status: string, quarantine = false) {
                     <button
                         v-if="r.drive_item"
                         type="button"
-                        class="px-3 py-1.5 rounded-lg bg-error text-on-error text-xs font-semibold"
+                        class="px-3 py-1.5 rounded bg-error text-on-error text-xs font-semibold"
                         @click="updateReport(r.id, 'resolved', true)"
                     >
                         Resolver + Quarentena
                     </button>
                     <button
                         type="button"
-                        class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low text-xs font-semibold"
+                        class="px-3 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low text-xs font-semibold"
                         @click="updateReport(r.id, 'dismissed')"
                     >
                         Arquivar

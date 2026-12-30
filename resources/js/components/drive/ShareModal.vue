@@ -86,7 +86,7 @@ async function copyUrl(share: DriveShare) {
 <template>
     <div v-if="item" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
         <div
-            class="w-full max-w-lg rounded-2xl bg-surface-container-lowest border border-outline-variant p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto"
+            class="w-full max-w-lg rounded-md bg-surface-container-lowest border border-outline-variant/50 p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto"
         >
             <div class="flex items-center justify-between">
                 <h3 class="font-display font-semibold text-lg truncate">{{ t('share.title') }}: {{ item.name }}</h3>
@@ -104,17 +104,17 @@ async function copyUrl(share: DriveShare) {
                         type="email"
                         required
                         :placeholder="t('share.emailPlaceholder')"
-                        class="flex-1 rounded-lg border border-outline-variant bg-surface px-3 py-2 text-xs"
+                        class="flex-1 rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs"
                     />
                     <select
                         v-model="emailPermission"
-                        class="rounded-lg border border-outline-variant bg-surface px-2 py-2 text-xs"
+                        class="rounded border border-outline-variant/50 bg-surface px-2 py-2 text-xs"
                     >
                         <option value="viewer">{{ t('permissions.viewer') }}</option>
                         <option value="commenter">{{ t('permissions.commenter') }}</option>
                         <option value="editor">{{ t('permissions.editor') }}</option>
                     </select>
-                    <button type="submit" class="px-3 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold">
+                    <button type="submit" class="px-3 py-2 rounded bg-primary text-on-primary text-xs font-semibold">
                         {{ t('share.addShare') }}
                     </button>
                 </div>
@@ -127,14 +127,14 @@ async function copyUrl(share: DriveShare) {
                     <select
                         v-model="teamId"
                         required
-                        class="flex-1 rounded-lg border border-outline-variant bg-surface px-3 py-2 text-xs"
+                        class="flex-1 rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs"
                     >
                         <option value="">{{ t('share.selectTeam') }}</option>
                         <option v-for="team in teams" :key="team.id" :value="team.id">{{ team.name }}</option>
                     </select>
                     <select
                         v-model="teamPermission"
-                        class="rounded-lg border border-outline-variant bg-surface px-2 py-2 text-xs"
+                        class="rounded border border-outline-variant/50 bg-surface px-2 py-2 text-xs"
                     >
                         <option value="viewer">{{ t('permissions.viewer') }}</option>
                         <option value="commenter">{{ t('permissions.commenter') }}</option>
@@ -142,7 +142,7 @@ async function copyUrl(share: DriveShare) {
                     </select>
                     <button
                         type="submit"
-                        class="px-3 py-2 rounded-lg bg-secondary text-on-secondary text-xs font-semibold"
+                        class="px-3 py-2 rounded bg-secondary text-on-secondary text-xs font-semibold"
                     >
                         {{ t('share.addShare') }}
                     </button>
@@ -150,12 +150,12 @@ async function copyUrl(share: DriveShare) {
             </form>
 
             <!-- Public Link -->
-            <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-2">
+            <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant/40 space-y-2">
                 <div class="text-xs font-semibold text-on-surface">{{ t('share.publicLink') }}</div>
                 <div class="flex gap-2">
                     <select
                         v-model="publicPermission"
-                        class="rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-xs"
+                        class="rounded border border-outline-variant/50 bg-surface px-2.5 py-1.5 text-xs"
                     >
                         <option value="viewer">{{ t('permissions.viewer') }}</option>
                         <option value="commenter">{{ t('permissions.commenter') }}</option>
@@ -163,7 +163,7 @@ async function copyUrl(share: DriveShare) {
                     </select>
                     <button
                         type="button"
-                        class="flex-1 py-1.5 px-3 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
+                        class="flex-1 py-1.5 px-3 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
                         @click="createPublicLink"
                     >
                         {{ t('share.enablePublicLink') }}
@@ -178,7 +178,7 @@ async function copyUrl(share: DriveShare) {
                 <div
                     v-for="s in shares"
                     :key="s.id"
-                    class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-outline-variant/60 bg-surface text-xs"
+                    class="flex items-center justify-between gap-2 p-2.5 rounded border border-outline-variant/40 bg-surface text-xs"
                 >
                     <div class="min-w-0 flex items-center gap-2">
                         <iconify-icon

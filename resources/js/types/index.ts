@@ -108,6 +108,11 @@ export interface DriveComment {
     author_name: string;
     user_id?: number | null;
     created_at: string;
+    edited_at?: string | null;
+    is_hidden?: boolean;
+    can_edit?: boolean;
+    can_delete?: boolean;
+    can_toggle_hidden?: boolean;
 }
 
 export interface TeamMember {

@@ -143,12 +143,15 @@ class PublicShareController extends Controller
 
         $validated = $request->validate($rules);
 
+        $sanitizedBody = trim(strip_tags($validated['body']));
+        abort_if($sanitizedBody === '', 422, 'Comment body cannot be empty.');
+
         DriveComment::create([
             'drive_item_id' => $share->drive_item_id,
             'user_id' => $request->user()?->id,
             'guest_name' => $validated['guest_name'] ?? null,
             'guest_email' => $validated['guest_email'] ?? null,
-            'body' => $validated['body'],
+            'body' => $sanitizedBody,
         ]);
 
         return back()->with('success', app()->getLocale() === 'pt-BR' ? 'Comentário adicionado.' : 'Comment added.');

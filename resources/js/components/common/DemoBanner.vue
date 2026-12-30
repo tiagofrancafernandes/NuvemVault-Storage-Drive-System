@@ -11,7 +11,7 @@ const policy = computed(() => page.props.demoPolicy);
 <template>
     <div
         v-if="isDemo"
-        class="mx-4 sm:mx-6 mt-4 flex items-start gap-2.5 px-4 py-2.5 rounded-xl bg-surface-variant/70 border border-outline-variant text-xs text-on-surface"
+        class="mx-4 sm:mx-6 mt-4 flex items-start gap-2.5 px-4 py-2.5 rounded-md bg-surface-variant/70 border border-outline-variant/50 text-xs text-on-surface"
     >
         <iconify-icon icon="mdi:information-outline" class="text-base text-primary shrink-0 mt-0.5"></iconify-icon>
         <div class="leading-relaxed">

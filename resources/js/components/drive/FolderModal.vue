@@ -51,7 +51,7 @@ function handleSubmit() {
 <template>
     <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
         <div
-            class="w-full max-w-md rounded-2xl bg-surface-container-lowest border border-outline-variant p-6 shadow-xl space-y-5"
+            class="w-full max-w-md rounded-md bg-surface-container-lowest border border-outline-variant/50 p-6 shadow-xl space-y-5"
         >
             <div class="flex items-center justify-between">
                 <h3 class="font-display font-semibold text-lg">
@@ -70,7 +70,7 @@ function handleSubmit() {
                         type="text"
                         required
                         autofocus
-                        class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                     />
                 </div>
 
@@ -81,11 +81,11 @@ function handleSubmit() {
                             v-for="opt in iconOptions"
                             :key="opt"
                             type="button"
-                            class="p-2.5 rounded-lg border flex items-center justify-center transition"
+                            class="p-2.5 rounded border flex items-center justify-center transition"
                             :class="
                                 icon === opt
                                     ? 'border-primary bg-primary/10 text-primary ring-1 ring-primary/30'
-                                    : 'border-outline-variant hover:bg-surface-container-low text-on-surface-variant'
+                                    : 'border-outline-variant/50 hover:bg-surface-container-low text-on-surface-variant'
                             "
                             @click="icon = opt"
                         >
@@ -112,14 +112,14 @@ function handleSubmit() {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
+                        class="px-4 py-2 rounded text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
                         @click="emit('close')"
                     >
                         {{ t('drive.cancel') }}
                     </button>
                     <button
                         type="submit"
-                        class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container"
+                        class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container"
                     >
                         {{ t('drive.save') }}
                     </button>

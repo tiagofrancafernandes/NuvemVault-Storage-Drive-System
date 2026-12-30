@@ -43,9 +43,9 @@ watch(() => props.url, loadDocx);
             <iconify-icon icon="mdi:loading" class="animate-spin text-xl text-primary"></iconify-icon>
             Carregando DOCX...
         </div>
-        <div v-if="error" class="p-4 rounded-lg bg-error-container text-on-error-container text-sm">
+        <div v-if="error" class="p-4 rounded bg-error-container text-on-error-container text-sm">
             {{ error }}
         </div>
-        <div ref="container" class="mx-auto max-w-4xl bg-white text-black rounded-lg shadow-sm overflow-hidden"></div>
+        <div ref="container" class="mx-auto max-w-4xl bg-white text-black rounded shadow-sm overflow-hidden"></div>
     </div>
 </template>

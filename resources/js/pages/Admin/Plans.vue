@@ -33,7 +33,7 @@ function toggleActive(plan: Plan) {
             <div
                 v-for="plan in plans"
                 :key="plan.id"
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-5 space-y-3"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-5 space-y-3"
             >
                 <div class="flex items-center justify-between">
                     <div class="font-display font-semibold text-base">{{ plan.name_pt }}</div>
@@ -61,7 +61,7 @@ function toggleActive(plan: Plan) {
 
                 <button
                     type="button"
-                    class="w-full py-1.5 rounded-lg border border-outline-variant text-xs font-semibold hover:bg-surface-container-low"
+                    class="w-full py-1.5 rounded border border-outline-variant/50 text-xs font-semibold hover:bg-surface-container-low"
                     @click="toggleActive(plan)"
                 >
                     {{ plan.is_active ? 'Desativar' : 'Ativar' }}

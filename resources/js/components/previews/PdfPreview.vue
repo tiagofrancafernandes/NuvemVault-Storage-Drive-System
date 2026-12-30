@@ -73,7 +73,7 @@ watch(() => props.url, loadPdf);
 <template>
     <div class="flex flex-col w-full h-full bg-surface-container-low">
         <div
-            class="flex items-center justify-center gap-3 px-4 py-2 border-b border-outline-variant/60 bg-surface-container-lowest text-xs"
+            class="flex items-center justify-center gap-3 px-4 py-2 border-b border-outline-variant/40 bg-surface-container-lowest text-xs"
         >
             <button
                 type="button"
@@ -107,7 +107,7 @@ watch(() => props.url, loadPdf);
                 <iconify-icon icon="mdi:loading" class="animate-spin text-xl text-primary"></iconify-icon>
                 Carregando PDF...
             </div>
-            <div v-else-if="error" class="p-4 rounded-lg bg-error-container text-on-error-container text-sm">
+            <div v-else-if="error" class="p-4 rounded bg-error-container text-on-error-container text-sm">
                 {{ error }}
             </div>
             <canvas v-show="!loading && !error" ref="canvasRef" class="shadow-md rounded bg-white max-w-full"></canvas>

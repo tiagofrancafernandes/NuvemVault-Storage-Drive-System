@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PermissionBadge from '@/components/common/PermissionBadge.vue';
 import FilePreviewModal from '@/components/previews/FilePreviewModal.vue';
+import { readPreviewParams, syncPreviewUrl } from '@/composables/usePreviewUrl';
 import type { DriveComment, DriveItem, PageProps } from '@/types';
 import { fileIcon, formatBytes } from '@/utils/format';
 
@@ -25,6 +26,30 @@ const page = usePage<PageProps>();
 const { t } = useI18n();
 const locale = computed(() => page.props.locale || 'pt-BR');
 const previewItem = ref<DriveItem | null>(null);
+const isPreviewFullscreen = ref(false);
+
+onMounted(() => {
+    const { previewUuid, isFullscreen } = readPreviewParams();
+    if (!previewUuid) {
+        return;
+    }
+
+    if (props.item.uuid === previewUuid && props.item.type === 'file') {
+        previewItem.value = props.item;
+        isPreviewFullscreen.value = isFullscreen;
+        return;
+    }
+
+    const found = props.children.find((it) => it.uuid === previewUuid && it.type === 'file');
+    if (found) {
+        previewItem.value = found;
+        isPreviewFullscreen.value = isFullscreen;
+    }
+});
+
+watch([previewItem, isPreviewFullscreen], ([item, full]) => {
+    syncPreviewUrl(item?.uuid ?? null, Boolean(item && full));
+});
 
 const commentForm = useForm({
     body: '',
@@ -43,11 +68,11 @@ function submitComment() {
     <PublicLayout>
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
             <div
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
                 <div class="flex items-center gap-4 min-w-0">
                     <div
-                        class="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0"
+                        class="w-12 h-12 rounded-md flex items-center justify-center text-white shrink-0"
                         :style="{
                             backgroundColor:
                                 item.color ||
@@ -79,7 +104,7 @@ function submitComment() {
                     <button
                         v-if="item.type === 'file'"
                         type="button"
-                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold transition"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-container-low hover:bg-surface-container text-xs font-semibold transition"
                         @click="previewItem = item"
                     >
                         <iconify-icon icon="mdi:eye-outline" class="text-base"></iconify-icon>
@@ -88,14 +113,14 @@ function submitComment() {
                     <a
                         v-if="item.type === 'file'"
                         :href="route('share.download', { token })"
-                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition"
                     >
                         <iconify-icon icon="mdi:download" class="text-base"></iconify-icon>
                         {{ t('drive.download') }}
                     </a>
                     <Link
                         :href="route('report.create', { token, item: item.uuid })"
-                        class="p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition"
+                        class="p-2 rounded text-on-surface-variant hover:text-error hover:bg-error-container/40 transition"
                         :title="t('nav.report')"
                     >
                         <iconify-icon icon="mdi:flag-outline" class="text-lg"></iconify-icon>
@@ -106,7 +131,7 @@ function submitComment() {
             <!-- Folder Children -->
             <div
                 v-if="item.type === 'folder'"
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 overflow-hidden"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 overflow-hidden"
             >
                 <div class="divide-y divide-outline-variant/40">
                     <div
@@ -156,12 +181,12 @@ function submitComment() {
             <!-- Comments section if permitted -->
             <div
                 v-if="['commenter', 'editor'].includes(share.permission)"
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-6 space-y-4"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-6 space-y-4"
             >
                 <h2 class="font-display font-semibold text-base">{{ t('drive.comments') }}</h2>
 
                 <div class="space-y-2.5">
-                    <div v-for="c in comments" :key="c.id" class="p-3 rounded-lg bg-surface-container-low">
+                    <div v-for="c in comments" :key="c.id" class="p-3 rounded bg-surface-container-low">
                         <div class="text-xs font-semibold">{{ c.author_name }}</div>
                         <p class="text-xs text-on-surface-variant mt-0.5">{{ c.body }}</p>
                     </div>
@@ -174,13 +199,13 @@ function submitComment() {
                             type="text"
                             required
                             placeholder="Seu nome"
-                            class="rounded-lg border border-outline-variant bg-surface px-3 py-2 text-xs"
+                            class="rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs"
                         />
                         <input
                             v-model="commentForm.guest_email"
                             type="email"
                             placeholder="Seu e-mail (opcional)"
-                            class="rounded-lg border border-outline-variant bg-surface px-3 py-2 text-xs"
+                            class="rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs"
                         />
                     </div>
                     <textarea
@@ -188,12 +213,12 @@ function submitComment() {
                         rows="2"
                         required
                         :placeholder="t('drive.addComment')"
-                        class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-xs"
+                        class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs"
                     ></textarea>
                     <button
                         type="submit"
                         :disabled="commentForm.processing"
-                        class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold"
+                        class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold"
                     >
                         {{ t('drive.send') }}
                     </button>
@@ -206,7 +231,11 @@ function submitComment() {
             :stream-url="previewItem ? route('share.stream', { token, item: previewItem.uuid }) : ''"
             :download-url="previewItem ? route('share.download', { token, item: previewItem.uuid }) : ''"
             :can-comment="false"
-            @close="previewItem = null"
+            v-model:fullscreen="isPreviewFullscreen"
+            @close="
+                previewItem = null;
+                isPreviewFullscreen = false;
+            "
         />
     </PublicLayout>
 </template>

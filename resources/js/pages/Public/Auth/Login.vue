@@ -22,7 +22,7 @@ function submit() {
     <PublicLayout>
         <div class="max-w-md mx-auto px-4 py-16">
             <div
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-8 shadow-sm space-y-6"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-8 shadow-sm space-y-6"
             >
                 <div class="space-y-1">
                     <h1 class="font-display text-2xl font-bold">{{ t('nav.login') }}</h1>
@@ -45,7 +45,7 @@ function submit() {
                             type="email"
                             required
                             autofocus
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                         />
                         <p v-if="form.errors.email" class="text-xs text-error">{{ form.errors.email }}</p>
                     </div>
@@ -56,7 +56,7 @@ function submit() {
                             v-model="form.password"
                             type="password"
                             required
-                            class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                            class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/25"
                         />
                     </div>
 
@@ -64,7 +64,7 @@ function submit() {
                         <input
                             v-model="form.remember"
                             type="checkbox"
-                            class="rounded border-outline-variant text-primary"
+                            class="rounded border-outline-variant/50 text-primary"
                         />
                         Manter conectado
                     </label>
@@ -72,7 +72,7 @@ function submit() {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full py-2.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition disabled:opacity-50"
+                        class="w-full py-2.5 rounded-md bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition disabled:opacity-50"
                     >
                         {{ t('nav.login') }}
                     </button>

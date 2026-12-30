@@ -17,7 +17,7 @@ const { t } = useI18n();
 <template>
     <div v-if="item" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
         <div
-            class="w-full max-w-sm rounded-2xl bg-surface-container-lowest border border-outline-variant p-6 shadow-xl space-y-4"
+            class="w-full max-w-sm rounded-md bg-surface-container-lowest border border-outline-variant/50 p-6 shadow-xl space-y-4"
         >
             <div class="flex items-center gap-3">
                 <div
@@ -35,14 +35,14 @@ const { t } = useI18n();
             <div class="flex justify-end gap-2 pt-2">
                 <button
                     type="button"
-                    class="px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
+                    class="px-4 py-2 rounded text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
                     @click="emit('close')"
                 >
                     {{ t('drive.cancel') }}
                 </button>
                 <button
                     type="button"
-                    class="px-4 py-2 rounded-lg bg-error text-on-error text-xs font-semibold hover:opacity-90"
+                    class="px-4 py-2 rounded bg-error text-on-error text-xs font-semibold hover:opacity-90"
                     @click="emit('confirm')"
                 >
                     {{ t('drive.confirm') }}

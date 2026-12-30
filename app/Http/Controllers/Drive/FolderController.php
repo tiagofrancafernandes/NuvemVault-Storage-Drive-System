@@ -11,6 +11,7 @@ use App\Services\PermissionResolverService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FolderController extends Controller
 {
@@ -84,15 +85,26 @@ class FolderController extends Controller
 
     public function tree(Request $request): JsonResponse
     {
-        $excludeUuid = $request->query('exclude');
-        $excludeItem = $excludeUuid ? DriveItem::where('uuid', $excludeUuid)->first() : null;
+        $excludeParam = $request->query('exclude');
+        $excludeUuids = is_array($excludeParam)
+            ? array_filter($excludeParam, 'is_string')
+            : (is_string($excludeParam) && $excludeParam !== '' ? [$excludeParam] : []);
 
         $folders = DriveItem::where('owner_id', $request->user()->id)
             ->where('type', DriveItemType::Folder)
             ->orderBy('name')
             ->get(['id', 'uuid', 'parent_id', 'name', 'icon', 'color']);
 
-        $excludedIds = $excludeItem ? $this->collectDescendantIds($excludeItem) : [];
+        $excludedIds = [];
+
+        if (! empty($excludeUuids)) {
+            $excludeItems = DriveItem::whereIn('uuid', $excludeUuids)->get();
+
+            foreach ($excludeItems as $excludeItem) {
+                $excludedIds = array_merge($excludedIds, $this->collectDescendantIds($excludeItem));
+            }
+            $excludedIds = array_values(array_unique($excludedIds));
+        }
 
         return response()->json([
             'folders' => $folders
@@ -129,6 +141,59 @@ class FolderController extends Controller
         ]);
 
         return back()->with('success', app()->getLocale() === 'pt-BR' ? 'Item movido com sucesso.' : 'Item moved successfully.');
+    }
+
+    public function moveBatch(Request $request, PermissionResolverService $resolver): RedirectResponse
+    {
+        $maxItems = (int) config('nuvemvault.max_batch_move_items', 100);
+
+        $validated = $request->validate([
+            'uuids' => ['required', 'array', 'min:1', "max:{$maxItems}"],
+            'uuids.*' => ['required', 'string', 'distinct', 'exists:drive_items,uuid'],
+            'destination_uuid' => ['nullable', 'string', 'exists:drive_items,uuid'],
+        ]);
+
+        $destination = null;
+
+        if (! empty($validated['destination_uuid'])) {
+            $destination = DriveItem::where('uuid', $validated['destination_uuid'])->firstOrFail();
+            abort_unless($destination->isFolder(), 422);
+            abort_unless($resolver->allows($request->user(), $destination, SharePermission::Editor), 403);
+        }
+
+        $items = DriveItem::whereIn('uuid', $validated['uuids'])->get();
+        $movedCount = 0;
+
+        DB::transaction(function () use ($items, $destination, $request, $resolver, &$movedCount): void {
+            foreach ($items as $item) {
+                $this->authorize('update', $item);
+
+                if ($destination && $item->isFolder() && $resolver->isSelfOrDescendant($destination, $item->id)) {
+                    continue;
+                }
+
+                $item->update([
+                    'parent_id' => $destination?->id,
+                ]);
+                $movedCount++;
+            }
+        });
+
+        if ($movedCount === 0) {
+            return back()->with(
+                'error',
+                app()->getLocale() === 'pt-BR'
+                    ? 'Nenhum item pôde ser movido para o destino selecionado.'
+                    : 'No items could be moved to the selected destination.'
+            );
+        }
+
+        return back()->with(
+            'success',
+            app()->getLocale() === 'pt-BR'
+                ? "{$movedCount} item(ns) movido(s) com sucesso."
+                : "{$movedCount} item(s) moved successfully."
+        );
     }
 
     /**

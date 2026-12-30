@@ -87,11 +87,11 @@ function purchaseLifetime() {
                 <div
                     v-for="plan in plans"
                     :key="plan.id"
-                    class="rounded-2xl p-5 bg-surface-container-lowest border flex flex-col gap-4"
+                    class="rounded-md p-5 bg-surface-container-lowest border flex flex-col gap-4"
                     :class="
                         quota.plan_slug === plan.slug
-                            ? 'border-primary ring-2 ring-primary/15'
-                            : 'border-outline-variant/70'
+                            ? 'border-primary ring-1 ring-primary/15'
+                            : 'border-outline-variant/45'
                     "
                 >
                     <div>
@@ -118,7 +118,7 @@ function purchaseLifetime() {
                     <button
                         type="button"
                         :disabled="quota.plan_slug === plan.slug || isDemo"
-                        class="mt-auto w-full py-2 rounded-lg text-xs font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="mt-auto w-full py-2 rounded text-xs font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
                         :class="
                             quota.plan_slug === plan.slug
                                 ? 'bg-surface-container text-on-surface-variant cursor-default'
@@ -132,7 +132,7 @@ function purchaseLifetime() {
             </div>
 
             <!-- Lifetime Storage Add-on -->
-            <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-6 space-y-5">
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-6 space-y-5">
                 <div>
                     <h2 class="font-display font-semibold text-lg">Adicionar Espaço Vitalício (Pagamento Único)</h2>
                     <p class="text-xs text-on-surface-variant">
@@ -145,11 +145,11 @@ function purchaseLifetime() {
                         v-for="preset in lifetimePresets"
                         :key="preset.megabytes"
                         type="button"
-                        class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition"
+                        class="px-3 py-1.5 rounded text-xs font-mono font-semibold border transition"
                         :class="
                             customMb === preset.megabytes
                                 ? 'bg-primary text-on-primary border-primary'
-                                : 'bg-surface-container-low text-on-surface border-outline-variant hover:bg-surface-container'
+                                : 'bg-surface-container-low text-on-surface border-outline-variant/50 hover:bg-surface-container'
                         "
                         @click="customMb = preset.megabytes"
                     >
@@ -167,7 +167,7 @@ function purchaseLifetime() {
                             type="number"
                             :min="lifetimeConfig.min_mb"
                             step="500"
-                            class="w-48 rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm font-mono tabular-nums"
+                            class="w-48 rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm font-mono tabular-nums"
                         />
                     </div>
 
@@ -187,7 +187,7 @@ function purchaseLifetime() {
                         <button
                             type="button"
                             :disabled="isDemo"
-                            class="px-5 py-2.5 rounded-xl bg-secondary text-on-secondary text-sm font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="px-5 py-2.5 rounded-md bg-secondary text-on-secondary text-sm font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                             @click="purchaseLifetime"
                         >
                             {{ isDemo ? 'Bloqueado (demo)' : `Confirmar compra (+${activeQuote.gigabytes} GB)` }}
@@ -199,7 +199,7 @@ function purchaseLifetime() {
             <!-- Lifetime Purchase History -->
             <div
                 v-if="lifetimeHistory.length"
-                class="rounded-2xl bg-surface-container-lowest border border-outline-variant/70 p-6 space-y-3"
+                class="rounded-md bg-surface-container-lowest border border-outline-variant/45 p-6 space-y-3"
             >
                 <h3 class="font-display font-semibold text-base">Histórico de Espaço Vitalício</h3>
                 <div class="divide-y divide-outline-variant/40 text-xs">

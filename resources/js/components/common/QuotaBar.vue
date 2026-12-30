@@ -22,7 +22,7 @@ const barColor = computed(() => {
 </script>
 
 <template>
-    <div v-if="quota" class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-3.5 space-y-2.5">
+    <div v-if="quota" class="rounded-md bg-surface-container-lowest border border-outline-variant/40 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-on-surface">{{ planName }}</span>
             <span class="font-mono text-on-surface-variant tabular-nums">{{ quota.usage_percent }}%</span>
@@ -62,7 +62,7 @@ const barColor = computed(() => {
 
         <Link
             :href="route('drive.billing.index')"
-            class="flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary text-xs font-semibold transition"
+            class="flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded bg-surface-container-low hover:bg-surface-container text-primary text-xs font-semibold transition"
         >
             <iconify-icon icon="mdi:database-plus" class="text-sm"></iconify-icon>
             {{ t('drive.upgradeSpace') }}

@@ -4,10 +4,12 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue';
 import ThemeToggle from '@/components/common/ThemeToggle.vue';
+import { useUiPreferences } from '@/composables/useUiPreferences';
 import type { PageProps } from '@/types';
 
 const page = usePage<PageProps>();
 const { t } = useI18n();
+const { isSidebarCollapsed, toggleSidebar } = useUiPreferences();
 const flash = computed(() => page.props.flash);
 
 function isCurrent(pattern: string): boolean {
@@ -22,131 +24,206 @@ function logout() {
 <template>
     <div class="min-h-screen flex bg-surface text-on-surface">
         <aside
-            class="w-64 shrink-0 hidden lg:flex flex-col border-r border-outline-variant/60 bg-surface-container-low p-4 gap-5"
+            :class="[
+                'shrink-0 hidden lg:flex flex-col border-r border-outline-variant/40 bg-surface-container-low transition-all duration-150 motion-reduce:transition-none',
+                {
+                    'w-60 p-3 gap-4': !isSidebarCollapsed,
+                    'w-14 p-2 gap-3 items-center': isSidebarCollapsed,
+                },
+            ]"
         >
-            <Link :href="route('admin.dashboard')" class="flex items-center gap-2.5 px-2 py-1">
-                <div class="w-9 h-9 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm">
-                    <iconify-icon icon="mdi:shield-crown" class="text-xl"></iconify-icon>
-                </div>
-                <div>
-                    <div class="font-display font-bold text-base leading-tight">{{ t('nav.admin') }}</div>
-                    <div class="text-[11px] text-on-surface-variant font-mono">/admin</div>
-                </div>
-            </Link>
+            <div
+                :class="[
+                    'flex items-center w-full',
+                    {
+                        'justify-between px-1 py-0.5': !isSidebarCollapsed,
+                        'justify-center py-0.5': isSidebarCollapsed,
+                    },
+                ]"
+            >
+                <Link :href="route('admin.dashboard')" class="flex items-center gap-2 min-w-0">
+                    <div class="w-8 h-8 rounded bg-tertiary text-on-tertiary flex items-center justify-center shrink-0">
+                        <iconify-icon icon="mdi:shield-crown" class="text-lg"></iconify-icon>
+                    </div>
+                    <div v-if="!isSidebarCollapsed" class="min-w-0">
+                        <div class="font-display font-semibold text-sm leading-tight truncate">
+                            {{ t('nav.admin') }}
+                        </div>
+                        <div class="text-[10px] text-on-surface-variant font-mono">/admin</div>
+                    </div>
+                </Link>
 
-            <nav class="flex flex-col gap-1 text-sm font-medium">
+                <button
+                    v-if="!isSidebarCollapsed"
+                    type="button"
+                    class="w-7 h-7 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25"
+                    title="Recolher menu"
+                    @click="toggleSidebar"
+                >
+                    <iconify-icon icon="mdi:dock-left" class="text-base"></iconify-icon>
+                </button>
+            </div>
+
+            <button
+                v-if="isSidebarCollapsed"
+                type="button"
+                class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25"
+                title="Expandir menu"
+                @click="toggleSidebar"
+            >
+                <iconify-icon icon="mdi:dock-right" class="text-base"></iconify-icon>
+            </button>
+
+            <nav class="flex flex-col gap-0.5 w-full text-xs font-medium">
                 <Link
                     :href="route('admin.dashboard')"
-                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition"
-                    :class="
-                        isCurrent('admin.dashboard')
-                            ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                            : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                    "
+                    :title="t('nav.adminDashboard')"
+                    :class="[
+                        'flex items-center rounded transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
+                        {
+                            'gap-2.5 px-2.5 py-2': !isSidebarCollapsed,
+                            'justify-center w-9 h-9 mx-auto': isSidebarCollapsed,
+                            'bg-surface-container-lowest text-primary font-semibold shadow-xs':
+                                isCurrent('admin.dashboard'),
+                            'text-on-surface-variant hover:bg-surface-container hover:text-on-surface':
+                                !isCurrent('admin.dashboard'),
+                        },
+                    ]"
                 >
-                    <iconify-icon icon="mdi:view-dashboard-outline" class="text-lg"></iconify-icon>
-                    {{ t('nav.adminDashboard') }}
+                    <iconify-icon icon="mdi:view-dashboard-outline" class="text-base shrink-0"></iconify-icon>
+                    <span v-if="!isSidebarCollapsed">{{ t('nav.adminDashboard') }}</span>
                 </Link>
                 <Link
                     :href="route('admin.users.index')"
-                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition"
-                    :class="
-                        isCurrent('admin.users.*')
-                            ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                            : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                    "
+                    :title="t('nav.adminUsers')"
+                    :class="[
+                        'flex items-center rounded transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
+                        {
+                            'gap-2.5 px-2.5 py-2': !isSidebarCollapsed,
+                            'justify-center w-9 h-9 mx-auto': isSidebarCollapsed,
+                            'bg-surface-container-lowest text-primary font-semibold shadow-xs':
+                                isCurrent('admin.users.*'),
+                            'text-on-surface-variant hover:bg-surface-container hover:text-on-surface':
+                                !isCurrent('admin.users.*'),
+                        },
+                    ]"
                 >
-                    <iconify-icon icon="mdi:account-cog-outline" class="text-lg"></iconify-icon>
-                    {{ t('nav.adminUsers') }}
+                    <iconify-icon icon="mdi:account-cog-outline" class="text-base shrink-0"></iconify-icon>
+                    <span v-if="!isSidebarCollapsed">{{ t('nav.adminUsers') }}</span>
                 </Link>
                 <Link
                     :href="route('admin.plans.index')"
-                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition"
-                    :class="
-                        isCurrent('admin.plans.*')
-                            ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                            : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                    "
+                    :title="t('nav.adminPlans')"
+                    :class="[
+                        'flex items-center rounded transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
+                        {
+                            'gap-2.5 px-2.5 py-2': !isSidebarCollapsed,
+                            'justify-center w-9 h-9 mx-auto': isSidebarCollapsed,
+                            'bg-surface-container-lowest text-primary font-semibold shadow-xs':
+                                isCurrent('admin.plans.*'),
+                            'text-on-surface-variant hover:bg-surface-container hover:text-on-surface':
+                                !isCurrent('admin.plans.*'),
+                        },
+                    ]"
                 >
-                    <iconify-icon icon="mdi:layers-outline" class="text-lg"></iconify-icon>
-                    {{ t('nav.adminPlans') }}
+                    <iconify-icon icon="mdi:layers-outline" class="text-base shrink-0"></iconify-icon>
+                    <span v-if="!isSidebarCollapsed">{{ t('nav.adminPlans') }}</span>
                 </Link>
                 <Link
                     :href="route('admin.reports.index')"
-                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition"
-                    :class="
-                        isCurrent('admin.reports.*')
-                            ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                            : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                    "
+                    :title="t('nav.adminReports')"
+                    :class="[
+                        'flex items-center rounded transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
+                        {
+                            'gap-2.5 px-2.5 py-2': !isSidebarCollapsed,
+                            'justify-center w-9 h-9 mx-auto': isSidebarCollapsed,
+                            'bg-surface-container-lowest text-primary font-semibold shadow-xs':
+                                isCurrent('admin.reports.*'),
+                            'text-on-surface-variant hover:bg-surface-container hover:text-on-surface':
+                                !isCurrent('admin.reports.*'),
+                        },
+                    ]"
                 >
-                    <iconify-icon icon="mdi:alert-octagon-outline" class="text-lg"></iconify-icon>
-                    {{ t('nav.adminReports') }}
+                    <iconify-icon icon="mdi:alert-octagon-outline" class="text-base shrink-0"></iconify-icon>
+                    <span v-if="!isSidebarCollapsed">{{ t('nav.adminReports') }}</span>
                 </Link>
                 <Link
                     :href="route('admin.virus-scans.index')"
-                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition"
-                    :class="
-                        isCurrent('admin.virus-scans.*')
-                            ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                            : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                    "
+                    :title="t('nav.adminVirusScans')"
+                    :class="[
+                        'flex items-center rounded transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
+                        {
+                            'gap-2.5 px-2.5 py-2': !isSidebarCollapsed,
+                            'justify-center w-9 h-9 mx-auto': isSidebarCollapsed,
+                            'bg-surface-container-lowest text-primary font-semibold shadow-xs':
+                                isCurrent('admin.virus-scans.*'),
+                            'text-on-surface-variant hover:bg-surface-container hover:text-on-surface':
+                                !isCurrent('admin.virus-scans.*'),
+                        },
+                    ]"
                 >
-                    <iconify-icon icon="mdi:bug-check-outline" class="text-lg"></iconify-icon>
-                    {{ t('nav.adminVirusScans') }}
+                    <iconify-icon icon="mdi:bug-check-outline" class="text-base shrink-0"></iconify-icon>
+                    <span v-if="!isSidebarCollapsed">{{ t('nav.adminVirusScans') }}</span>
                 </Link>
             </nav>
 
-            <div class="mt-auto space-y-2">
+            <div class="mt-auto w-full space-y-2">
                 <Link
                     :href="route('drive.index')"
-                    class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-semibold hover:bg-surface-container transition"
+                    :title="t('nav.myDrive')"
+                    :class="[
+                        'flex items-center justify-center rounded border border-outline-variant/50 bg-surface-container-lowest text-xs font-semibold hover:bg-surface-container transition-colors duration-150',
+                        {
+                            'gap-2 w-full py-1.5 px-3': !isSidebarCollapsed,
+                            'w-9 h-9 mx-auto': isSidebarCollapsed,
+                        },
+                    ]"
                 >
-                    <iconify-icon icon="mdi:folder-open" class="text-base text-primary"></iconify-icon>
-                    {{ t('nav.myDrive') }}
+                    <iconify-icon icon="mdi:folder-open" class="text-base text-primary shrink-0"></iconify-icon>
+                    <span v-if="!isSidebarCollapsed">{{ t('nav.myDrive') }}</span>
                 </Link>
             </div>
         </aside>
 
         <div class="flex-1 min-w-0 flex flex-col">
             <header
-                class="sticky top-0 z-20 h-16 px-4 sm:px-6 border-b border-outline-variant/60 bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-between gap-4"
+                class="sticky top-0 z-20 h-14 px-4 sm:px-5 border-b border-outline-variant/40 bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-between gap-3"
             >
-                <div class="font-display font-semibold text-base text-on-surface">
+                <div class="font-display font-semibold text-sm text-on-surface">
                     <slot name="title">{{ t('nav.admin') }}</slot>
                 </div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2">
                     <ThemeToggle />
                     <LanguageSwitcher />
                     <button
                         type="button"
-                        class="p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition"
+                        class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-error/25"
                         :title="t('nav.logout')"
                         @click="logout"
                     >
-                        <iconify-icon icon="mdi:logout" class="text-lg"></iconify-icon>
+                        <iconify-icon icon="mdi:logout" class="text-base"></iconify-icon>
                     </button>
                 </div>
             </header>
 
-            <div v-if="flash.success || flash.error" class="px-4 sm:px-6 pt-4">
+            <div v-if="flash.success || flash.error" class="px-4 sm:px-5 pt-3">
                 <div
                     v-if="flash.success"
-                    class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary-container/50 text-on-secondary-container text-sm font-medium"
+                    class="flex items-center gap-2 px-3.5 py-2 rounded bg-secondary-container/50 text-on-secondary-container text-xs font-medium"
                 >
-                    <iconify-icon icon="mdi:check-circle" class="text-lg"></iconify-icon>
+                    <iconify-icon icon="mdi:check-circle" class="text-base"></iconify-icon>
                     {{ flash.success }}
                 </div>
                 <div
                     v-if="flash.error"
-                    class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-error-container/60 text-on-error-container text-sm font-medium"
+                    class="flex items-center gap-2 px-3.5 py-2 rounded bg-error-container/60 text-on-error-container text-xs font-medium"
                 >
-                    <iconify-icon icon="mdi:alert-circle" class="text-lg"></iconify-icon>
+                    <iconify-icon icon="mdi:alert-circle" class="text-base"></iconify-icon>
                     {{ flash.error }}
                 </div>
             </div>
 
-            <main class="flex-1 p-4 sm:p-6">
+            <main class="flex-1 p-4 sm:p-5">
                 <slot />
             </main>
         </div>

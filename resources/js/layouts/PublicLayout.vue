@@ -14,13 +14,11 @@ const user = computed(() => page.props.auth.user);
 <template>
     <div class="min-h-screen flex flex-col bg-surface text-on-surface">
         <header
-            class="sticky top-0 z-30 border-b border-outline-variant/60 bg-surface-container-lowest/90 backdrop-blur-md"
+            class="sticky top-0 z-30 border-b border-outline-variant/40 bg-surface-container-lowest/90 backdrop-blur-md"
         >
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
                 <Link :href="route('home')" class="flex items-center gap-2.5 shrink-0">
-                    <div
-                        class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm"
-                    >
+                    <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
                         <iconify-icon icon="mdi:cloud-lock" class="text-xl"></iconify-icon>
                     </div>
                     <span class="font-display font-bold text-lg tracking-tight">{{ t('brand') }}</span>
@@ -46,14 +44,14 @@ const user = computed(() => page.props.auth.user);
                         <Link
                             v-if="user.is_superadmin"
                             :href="route('admin.dashboard')"
-                            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-outline-variant hover:bg-surface-container-low transition"
+                            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border border-outline-variant/50 hover:bg-surface-container-low transition"
                         >
                             <iconify-icon icon="mdi:shield-crown-outline" class="text-sm"></iconify-icon>
                             {{ t('nav.admin') }}
                         </Link>
                         <Link
                             :href="route('drive.index')"
-                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition"
                         >
                             <iconify-icon icon="mdi:folder-open" class="text-base"></iconify-icon>
                             {{ t('nav.myDrive') }}
@@ -62,13 +60,13 @@ const user = computed(() => page.props.auth.user);
                     <template v-else>
                         <Link
                             :href="route('login')"
-                            class="px-3 py-1.5 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container-low transition"
+                            class="px-3 py-1.5 rounded text-sm font-medium text-on-surface hover:bg-surface-container-low transition"
                         >
                             {{ t('nav.login') }}
                         </Link>
                         <Link
                             :href="route('register')"
-                            class="inline-flex items-center px-4 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition"
+                            class="inline-flex items-center px-4 py-2 rounded bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition"
                         >
                             {{ t('nav.register') }}
                         </Link>
@@ -81,7 +79,7 @@ const user = computed(() => page.props.auth.user);
             <slot />
         </main>
 
-        <footer class="border-t border-outline-variant/60 bg-surface-container-low py-8 mt-16">
+        <footer class="border-t border-outline-variant/40 bg-surface-container-low py-8 mt-16">
             <div
                 class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant"
             >
