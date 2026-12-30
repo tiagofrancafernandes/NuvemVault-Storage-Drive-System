@@ -48,6 +48,10 @@ const ctx = ref<{ visible: boolean; x: number; y: number; item: DriveItem | null
 });
 
 const canWriteHere = computed(() => props.currentPermission === 'editor' || props.currentPermission === 'owner');
+const demoPolicy = computed(() => page.props.demoPolicy);
+const acceptAttr = computed(() =>
+    demoPolicy.value ? demoPolicy.value.allowed_extensions.map((ext) => `.${ext}`).join(',') : undefined
+);
 
 function triggerSearch() {
     router.get(
@@ -65,8 +69,29 @@ function handleFileUpload(event: Event) {
     const input = event.target as HTMLInputElement;
     if (!input.files || !input.files.length) return;
 
+    const selectedFiles = Array.from(input.files);
+
+    if (demoPolicy.value) {
+        const maxBytes = demoPolicy.value.max_upload_size_mb * 1024 * 1024;
+        const allowed = new Set(demoPolicy.value.allowed_extensions.map((e) => e.toLowerCase()));
+
+        for (const file of selectedFiles) {
+            const ext = file.name.split('.').pop()?.toLowerCase() || '';
+            if (!allowed.has(ext)) {
+                alert(`Extensão ".${ext}" não permitida na conta demo.`);
+                if (fileInput.value) fileInput.value.value = '';
+                return;
+            }
+            if (file.size > maxBytes) {
+                alert(`Arquivo "${file.name}" excede o limite demo de ${demoPolicy.value.max_upload_size_mb} MB.`);
+                if (fileInput.value) fileInput.value.value = '';
+                return;
+            }
+        }
+    }
+
     const formData = new FormData();
-    Array.from(input.files).forEach((f) => formData.append('files[]', f));
+    selectedFiles.forEach((f) => formData.append('files[]', f));
     if (props.currentFolder) {
         formData.append('parent_uuid', props.currentFolder.uuid);
     }
@@ -171,7 +196,7 @@ function handleContextAction(action: string, item: DriveItem | null) {
 <template>
     <DriveLayout>
         <template #sidebar-actions>
-            <input ref="fileInput" type="file" multiple class="hidden" @change="handleFileUpload" />
+            <input ref="fileInput" type="file" multiple :accept="acceptAttr" class="hidden" @change="handleFileUpload" />
             <div v-if="canWriteHere" class="flex flex-col gap-2">
                 <button
                     type="button"

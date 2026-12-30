@@ -149,7 +149,11 @@ class PermissionResolverService
 
     public function allows(?User $user, DriveItem $item, SharePermission $required, ?string $publicToken = null): bool
     {
-        if ($item->is_quarantined && ! $user?->isSuperadmin()) {
+        if ($user?->isSuperadmin()) {
+            return true;
+        }
+
+        if ($item->is_quarantined) {
             return false;
         }
 

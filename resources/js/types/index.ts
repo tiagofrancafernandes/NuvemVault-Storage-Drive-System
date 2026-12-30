@@ -9,6 +9,7 @@ export interface AuthUser {
     email: string;
     role: 'user' | 'superadmin';
     status: 'active' | 'suspended';
+    is_demo: boolean;
     locale: Locale;
     theme: Theme;
     is_superadmin: boolean;
@@ -140,6 +141,11 @@ export interface LifetimeQuote {
     currency: string;
 }
 
+export interface DemoPolicy {
+    max_upload_size_mb: number;
+    allowed_extensions: string[];
+}
+
 export interface PageProps {
     locale: Locale;
     supportedLocales: Locale[];
@@ -147,6 +153,7 @@ export interface PageProps {
     auth: {
         user: AuthUser | null;
     };
+    demoPolicy: DemoPolicy | null;
     quota: QuotaSummary | null;
     flash: {
         success: string | null;

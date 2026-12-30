@@ -41,6 +41,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo Account Policy
+    |--------------------------------------------------------------------------
+    */
+    'demo' => [
+        'email' => env('DEMO_USER_EMAIL', 'demo@mail.com'),
+        'password' => env('DEMO_USER_PASSWORD', 'password'),
+        'max_upload_size_mb' => (int) env('DEMO_MAX_UPLOAD_MB', 5),
+        'allowed_extensions' => [
+            'pdf',
+            'docx',
+            'xlsx',
+            'csv',
+            'pptx',
+            'png',
+            'jpg',
+            'jpeg',
+            'webp',
+            'txt',
+            'mp4',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | ClamAV Virus Scanning
     |--------------------------------------------------------------------------
     */

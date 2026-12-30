@@ -168,15 +168,17 @@ AWS_USE_PATH_STYLE_ENDPOINT=false
 
 ---
 
-## Seeded Demo Accounts
+## Seeded Accounts
 
-Running `php artisan migrate --seed` creates the following accounts (all use password `password`):
+Running `php artisan migrate --seed` executes:
+- **`PlanSeeder`** — creates the 4 plans (`free`, `starter`, `pro`, `business`).
+- **`InitialUsersSeeder`** — creates only the initial **Superadmin** account.
+- **`DemoDataSeeder`** — runs **only** when `APP_ENV` is `local` or `testing`. Every run **hard-deletes** all previous files/items/teams owned by the demo user (including physical files on disk) and recreates a clean demo workspace with real sample files (`csv`, `txt`, `pdf`, `png`).
 
 | Role | Email | Password | Notes |
 | --- | --- | --- | --- |
-| **Superadmin** | `admin@nuvemvault.local` | `password` | Full access to `/admin` and `/drive` |
-| **User (Pro)** | `demo@nuvemvault.local` | `password` | Pro plan + 15 GB lifetime storage, 3 pinned folders, sample Team & symlink |
-| **User (Free)** | `carlos@nuvemvault.local` | `password` | Free plan (5 GB), member of demo Team |
+| **Superadmin** | `admin@mail.com` | `power@123` | Full access to `/admin` and `/drive` |
+| **Demo User** | `demo@mail.com` | `password` | Seeded only in `local`/`testing`; `is_demo = true` (restricted uploads ≤ 5 MB, no plan changes, no lifetime purchases, no permanent trash deletion) |
 
 ---
 

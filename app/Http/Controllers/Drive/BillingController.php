@@ -42,6 +42,15 @@ class BillingController extends Controller
 
     public function subscribe(Request $request, PaymentGatewayInterface $gateway): RedirectResponse
     {
+        if ($request->user()->isDemo()) {
+            return back()->with(
+                'error',
+                app()->getLocale() === 'pt-BR'
+                    ? 'Alteração de plano desabilitada para contas de demonstração.'
+                    : 'Plan changes are disabled for demo accounts.'
+            );
+        }
+
         $validated = $request->validate([
             'plan_slug' => ['required', 'string', 'exists:plans,slug'],
         ]);
@@ -80,6 +89,15 @@ class BillingController extends Controller
         LifetimePricingService $pricing,
         PaymentGatewayInterface $gateway
     ): RedirectResponse {
+        if ($request->user()->isDemo()) {
+            return back()->with(
+                'error',
+                app()->getLocale() === 'pt-BR'
+                    ? 'Compra de espaço vitalício desabilitada para contas de demonstração.'
+                    : 'Lifetime storage purchases are disabled for demo accounts.'
+            );
+        }
+
         $minMb = (int) config('nuvemvault.lifetime_storage.min_mb', 500);
 
         $validated = $request->validate([

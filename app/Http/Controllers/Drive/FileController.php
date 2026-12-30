@@ -26,11 +26,22 @@ class FileController extends Controller
         QuotaService $quota,
         FileStorageService $storage
     ): RedirectResponse {
-        $maxKb = (int) config('nuvemvault.max_upload_size_mb', 512) * 1024;
+        $user = $request->user();
+        $maxMb = $user->isDemo()
+            ? (int) config('nuvemvault.demo.max_upload_size_mb', 5)
+            : (int) config('nuvemvault.max_upload_size_mb', 512);
+        $maxKb = $maxMb * 1024;
+
+        $fileRules = ['required', 'file', "max:{$maxKb}"];
+
+        if ($user->isDemo()) {
+            $allowed = (array) config('nuvemvault.demo.allowed_extensions', []);
+            $fileRules[] = 'extensions:' . implode(',', $allowed);
+        }
 
         $validated = $request->validate([
             'files' => ['required', 'array', 'min:1'],
-            'files.*' => ['required', 'file', "max:{$maxKb}"],
+            'files.*' => $fileRules,
             'parent_uuid' => ['nullable', 'string', 'exists:drive_items,uuid'],
         ]);
 

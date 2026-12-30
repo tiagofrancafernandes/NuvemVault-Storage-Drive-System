@@ -91,7 +91,7 @@ class PublicShareController extends Controller
         FileStorageService $storage
     ): StreamedResponse {
         $share = $this->findActiveShare($token);
-        $target = $item ?? $share->driveItem;
+        $target = ($item && $item->exists) ? $item : $share->driveItem;
 
         abort_if(! $target || $target->trashed() || $target->is_quarantined, 404);
         abort_unless($resolver->allows($request->user(), $target, SharePermission::Viewer, $token), 403);
@@ -113,7 +113,7 @@ class PublicShareController extends Controller
         FileStorageService $storage
     ): StreamedResponse {
         $share = $this->findActiveShare($token);
-        $target = $item ?? $share->driveItem;
+        $target = ($item && $item->exists) ? $item : $share->driveItem;
 
         abort_if(! $target || $target->trashed() || $target->is_quarantined, 404);
         abort_unless($resolver->allows($request->user(), $target, SharePermission::Viewer, $token), 403);

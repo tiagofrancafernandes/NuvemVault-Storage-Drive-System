@@ -39,11 +39,16 @@ class HandleInertiaRequests extends Middleware
                     'email' => $user->email,
                     'role' => $user->role?->value ?? 'user',
                     'status' => $user->status,
+                    'is_demo' => $user->isDemo(),
                     'locale' => $user->locale,
                     'theme' => $user->theme,
                     'is_superadmin' => $user->isSuperadmin(),
                 ] : null,
             ],
+            'demoPolicy' => $user?->isDemo() ? [
+                'max_upload_size_mb' => (int) config('nuvemvault.demo.max_upload_size_mb', 5),
+                'allowed_extensions' => config('nuvemvault.demo.allowed_extensions', []),
+            ] : null,
             'quota' => $quota,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),

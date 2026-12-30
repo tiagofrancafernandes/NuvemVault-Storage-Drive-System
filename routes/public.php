@@ -5,6 +5,7 @@ use App\Http\Controllers\Public\AuthController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\LocaleController;
 use App\Http\Controllers\Public\PublicShareController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -24,6 +25,12 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+    $request->fulfill();
+
+    return redirect()->route('drive.index');
+})->middleware(['auth', 'signed'])->name('verification.verify');
 
 // Public shared links (/s/{token})
 Route::prefix('s')->name('share.')->group(function () {

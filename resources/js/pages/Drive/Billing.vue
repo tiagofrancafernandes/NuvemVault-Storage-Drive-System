@@ -34,6 +34,7 @@ const props = defineProps<{
 const page = usePage<PageProps>();
 const { t } = useI18n();
 const locale = computed(() => page.props.locale || 'pt-BR');
+const isDemo = computed(() => Boolean(page.props.auth.user?.is_demo));
 const customMb = ref(15360);
 
 const activeQuote = computed(() => {
@@ -116,8 +117,8 @@ function purchaseLifetime() {
 
                     <button
                         type="button"
-                        :disabled="quota.plan_slug === plan.slug"
-                        class="mt-auto w-full py-2 rounded-lg text-xs font-semibold transition"
+                        :disabled="quota.plan_slug === plan.slug || isDemo"
+                        class="mt-auto w-full py-2 rounded-lg text-xs font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
                         :class="
                             quota.plan_slug === plan.slug
                                 ? 'bg-surface-container text-on-surface-variant cursor-default'
@@ -125,7 +126,7 @@ function purchaseLifetime() {
                         "
                         @click="subscribe(plan.slug)"
                     >
-                        {{ quota.plan_slug === plan.slug ? 'Plano ativo' : 'Selecionar' }}
+                        {{ quota.plan_slug === plan.slug ? 'Plano ativo' : isDemo ? 'Bloqueado (demo)' : 'Selecionar' }}
                     </button>
                 </div>
             </div>
@@ -185,10 +186,11 @@ function purchaseLifetime() {
                         </div>
                         <button
                             type="button"
-                            class="px-5 py-2.5 rounded-xl bg-secondary text-on-secondary text-sm font-semibold hover:opacity-90 transition"
+                            :disabled="isDemo"
+                            class="px-5 py-2.5 rounded-xl bg-secondary text-on-secondary text-sm font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                             @click="purchaseLifetime"
                         >
-                            Confirmar compra (+{{ activeQuote.gigabytes }} GB)
+                            {{ isDemo ? 'Bloqueado (demo)' : `Confirmar compra (+${activeQuote.gigabytes} GB)` }}
                         </button>
                     </div>
                 </div>

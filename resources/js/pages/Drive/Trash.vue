@@ -27,6 +27,7 @@ defineProps<{
 const page = usePage<PageProps>();
 const { t } = useI18n();
 const locale = computed(() => page.props.locale || 'pt-BR');
+const isDemo = computed(() => Boolean(page.props.auth.user?.is_demo));
 
 function restore(uuid: string) {
     router.post(route('drive.trash.restore', uuid));
@@ -58,7 +59,8 @@ function emptyTrash() {
                 <button
                     v-if="items.length"
                     type="button"
-                    class="px-4 py-2 rounded-lg bg-error text-on-error text-xs font-semibold hover:opacity-90 transition"
+                    :disabled="isDemo"
+                    class="px-4 py-2 rounded-lg bg-error text-on-error text-xs font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     @click="emptyTrash"
                 >
                     {{ t('drive.emptyTrash') }}
@@ -107,7 +109,8 @@ function emptyTrash() {
                             </button>
                             <button
                                 type="button"
-                                class="px-3 py-1.5 rounded-lg text-error hover:bg-error-container/50 text-xs font-semibold"
+                                :disabled="isDemo"
+                                class="px-3 py-1.5 rounded-lg text-error hover:bg-error-container/50 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
                                 @click="forceDelete(item.uuid, item.name)"
                             >
                                 {{ t('drive.deleteForever') }}

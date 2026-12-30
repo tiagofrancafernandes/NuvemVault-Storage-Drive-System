@@ -72,6 +72,15 @@ class TrashController extends Controller
 
     public function forceDelete(Request $request, string $uuid, FileStorageService $storage): RedirectResponse
     {
+        if ($request->user()->isDemo()) {
+            return back()->with(
+                'error',
+                app()->getLocale() === 'pt-BR'
+                    ? 'Exclusão definitiva desabilitada para contas de demonstração.'
+                    : 'Permanent deletion is disabled for demo accounts.'
+            );
+        }
+
         $item = DriveItem::onlyTrashed()->where('uuid', $uuid)->firstOrFail();
         $this->authorize('forceDelete', $item);
 
@@ -83,6 +92,15 @@ class TrashController extends Controller
 
     public function empty(Request $request, FileStorageService $storage): RedirectResponse
     {
+        if ($request->user()->isDemo()) {
+            return back()->with(
+                'error',
+                app()->getLocale() === 'pt-BR'
+                    ? 'Esvaziar lixeira está desabilitado para contas de demonstração.'
+                    : 'Emptying trash is disabled for demo accounts.'
+            );
+        }
+
         $items = DriveItem::onlyTrashed()
             ->where('owner_id', $request->user()->id)
             ->get();

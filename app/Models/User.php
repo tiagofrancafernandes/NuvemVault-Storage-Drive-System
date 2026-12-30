@@ -20,6 +20,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $attributes = [
         'role' => 'user',
         'status' => 'active',
+        'is_demo' => false,
         'locale' => 'pt-BR',
         'theme' => 'light',
     ];
@@ -30,6 +31,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'role',
         'status',
+        'is_demo',
         'locale',
         'theme',
         'courtesy_storage_bytes',
@@ -49,6 +51,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
+            'is_demo' => 'boolean',
             'courtesy_storage_bytes' => 'integer',
             'lifetime_storage_bytes' => 'integer',
             'suspended_at' => 'datetime',
@@ -63,6 +66,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isSuspended(): bool
     {
         return $this->status === 'suspended' || $this->suspended_at !== null;
+    }
+
+    public function isDemo(): bool
+    {
+        return (bool) $this->is_demo;
     }
 
     public function driveItems(): HasMany

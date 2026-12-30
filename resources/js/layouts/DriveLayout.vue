@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue';
 import ThemeToggle from '@/components/common/ThemeToggle.vue';
 import QuotaBar from '@/components/common/QuotaBar.vue';
+import DemoBanner from '@/components/common/DemoBanner.vue';
 import type { PageProps } from '@/types';
 
 const page = usePage<PageProps>();
@@ -153,6 +154,8 @@ function logout() {
                     </button>
                 </div>
             </header>
+
+            <DemoBanner />
 
             <!-- Flash Messages -->
             <div v-if="flash.success || flash.error" class="px-4 sm:px-6 pt-4">
