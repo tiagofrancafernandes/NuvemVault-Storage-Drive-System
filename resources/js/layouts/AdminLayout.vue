@@ -57,7 +57,7 @@ function logout() {
                     v-if="!isSidebarCollapsed"
                     type="button"
                     class="w-7 h-7 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25"
-                    title="Recolher menu"
+                    :title="t('ui.collapseMenu')"
                     @click="toggleSidebar"
                 >
                     <iconify-icon icon="mdi:dock-left" class="text-base"></iconify-icon>
@@ -68,7 +68,7 @@ function logout() {
                 v-if="isSidebarCollapsed"
                 type="button"
                 class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25"
-                title="Expandir menu"
+                :title="t('ui.expandMenu')"
                 @click="toggleSidebar"
             >
                 <iconify-icon icon="mdi:dock-right" class="text-base"></iconify-icon>

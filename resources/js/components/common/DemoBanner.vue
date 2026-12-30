@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n';
 import type { PageProps } from '@/types';
 
 const page = usePage<PageProps>();
+const { t } = useI18n();
 const isDemo = computed(() => Boolean(page.props.auth.user?.is_demo));
 const policy = computed(() => page.props.demoPolicy);
 </script>
@@ -15,10 +17,15 @@ const policy = computed(() => page.props.demoPolicy);
     >
         <iconify-icon icon="mdi:information-outline" class="text-base text-primary shrink-0 mt-0.5"></iconify-icon>
         <div class="leading-relaxed">
-            <strong class="font-semibold">Conta de demonstração:</strong>
-            alteração de plano, compra de espaço vitalício e exclusão definitiva da lixeira estão desabilitadas.
+            <strong class="font-semibold">{{ t('ui.demoTitle') }}</strong>
+            {{ t('ui.demoBody') }}
             <span v-if="policy" class="font-mono">
-                Uploads permitidos: até {{ policy.max_upload_size_mb }} MB ({{ policy.allowed_extensions.join(', ') }}).
+                {{
+                    t('ui.demoUploadPolicy', {
+                        max: policy.max_upload_size_mb,
+                        extensions: policy.allowed_extensions.join(', '),
+                    })
+                }}
             </span>
         </div>
     </div>

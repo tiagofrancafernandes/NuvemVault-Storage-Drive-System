@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+
 defineProps<{
     isSelectionMode: boolean;
     selectedCount: number;
@@ -12,6 +14,8 @@ const emit = defineEmits<{
     moveSelected: [];
     cancel: [];
 }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -23,7 +27,7 @@ const emit = defineEmits<{
             @click="emit('enterSelection')"
         >
             <iconify-icon icon="mdi:checkbox-multiple-blank-outline" class="text-sm"></iconify-icon>
-            <span>Select</span>
+            <span>{{ t('selection.select') }}</span>
         </button>
 
         <button
@@ -33,7 +37,7 @@ const emit = defineEmits<{
             @click="emit('selectBatch')"
         >
             <iconify-icon icon="mdi:select-all" class="text-sm"></iconify-icon>
-            <span>Select {{ maxSelect }}</span>
+            <span>{{ t('selection.selectBatch', { max: maxSelect }) }}</span>
         </button>
     </div>
 
@@ -41,7 +45,9 @@ const emit = defineEmits<{
         v-else
         class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-variant/70 border border-outline-variant/45 text-xs"
     >
-        <span class="font-mono font-semibold text-primary tabular-nums">{{ selectedCount }} de {{ maxSelect }}</span>
+        <span class="font-mono font-semibold text-primary tabular-nums">
+            {{ t('selection.counter', { count: selectedCount, max: maxSelect }) }}
+        </span>
 
         <button
             type="button"
@@ -50,7 +56,7 @@ const emit = defineEmits<{
             @click="emit('moveSelected')"
         >
             <iconify-icon icon="mdi:folder-move-outline" class="text-sm"></iconify-icon>
-            <span>Mover selecionados</span>
+            <span>{{ t('selection.moveSelected') }}</span>
         </button>
 
         <button
@@ -58,7 +64,7 @@ const emit = defineEmits<{
             class="inline-flex items-center h-6 px-2 rounded-sm text-[11px] font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25"
             @click="emit('cancel')"
         >
-            Cancelar
+            {{ t('drive.cancel') }}
         </button>
     </div>
 </template>

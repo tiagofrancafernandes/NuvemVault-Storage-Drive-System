@@ -97,7 +97,7 @@ function confirmDelete() {
                 <button
                     type="button"
                     class="inline-flex items-center gap-1 h-6 px-1.5 rounded bg-surface-container-low text-[10px] font-medium text-on-surface-variant hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25"
-                    :title="commentSort === 'latest' ? 'Exibindo mais recentes' : 'Exibindo mais antigos'"
+                    :title="commentSort === 'latest' ? t('comments.showingLatest') : t('comments.showingOldest')"
                     @click="handleSortToggle"
                 >
                     <iconify-icon
@@ -108,7 +108,7 @@ function confirmDelete() {
                         "
                         class="text-xs"
                     ></iconify-icon>
-                    <span>{{ commentSort === 'latest' ? 'Recentes' : 'Antigos' }}</span>
+                    <span>{{ commentSort === 'latest' ? t('comments.latest') : t('comments.oldest') }}</span>
                 </button>
 
                 <div class="inline-flex items-center rounded bg-surface-container-low p-0.5 text-[10px] font-mono">
@@ -116,7 +116,7 @@ function confirmDelete() {
                         v-for="opt in ['md', 'lg', 'xl'] as CommentDrawerSize[]"
                         :key="opt"
                         type="button"
-                        :title="`Largura ${opt.toUpperCase()}`"
+                        :title="t('comments.widthLabel', { size: opt.toUpperCase() })"
                         :class="[
                             'px-1.5 py-0.5 rounded-sm uppercase transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
                             {
@@ -151,11 +151,11 @@ function confirmDelete() {
                 class="w-full py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-[11px] font-semibold text-primary transition-colors disabled:opacity-50"
                 @click="emit('loadMore')"
             >
-                {{ loadingMore ? 'Carregando...' : 'Carregar anteriores' }}
+                {{ loadingMore ? t('comments.loading') : t('comments.loadPrevious') }}
             </button>
 
             <div v-if="!comments.length" class="text-xs text-on-surface-variant text-center py-8">
-                Nenhum comentário ainda.
+                {{ t('comments.empty') }}
             </div>
             <div
                 v-for="c in comments"
@@ -166,69 +166,63 @@ function confirmDelete() {
                         'bg-surface-container-low/60 border-dashed border-outline-variant/60 opacity-80': c.is_hidden,
                         'bg-surface-container-low border-transparent': !c.is_hidden,
                     },
-                    'group',
                 ]"
             >
-                <div
-                    class="flex items-start justify-between gap-2 border-b-[0.1rem] border-dashed border-outline-variant/70 pb-1"
-                >
+                <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-xs font-semibold text-on-surface truncate">{{ c.author_name }}</span>
+                            <span
+                                class="text-xs font-semibold text-on-surface truncate"
+                                :title="t('comments.createdAt', { date: formatDate(c.created_at, locale) })"
+                            >
+                                {{ c.author_name }}
+                            </span>
                             <span
                                 v-if="c.is_hidden"
                                 class="px-1.5 py-0.5 rounded-sm bg-tertiary-container/20 text-tertiary text-[9px] font-semibold"
                             >
-                                Oculto
+                                {{ t('comments.hiddenBadge') }}
                             </span>
                         </div>
-                        <div class="text-[10px] text-on-surface-variant italic flex gap-x-2">
-                            <span class="text-[10px]" :title="`Created at ${c.created_at}`">
-                                {{ formatDate(c.created_at, locale) }}
-                            </span>
-                            <span
-                                v-if="c.edited_at"
-                                class="text-[10px] text-on-surface-variant italic"
-                                :title="`Edited at ${c.edited_at}`"
-                            >
-                                Editado em {{ formatDate(c.edited_at, locale) }}
-                            </span>
+                        <div v-if="c.edited_at" class="text-[10px] text-on-surface-variant italic">
+                            {{ t('comments.editedAt', { date: formatDate(c.edited_at, locale) }) }}
                         </div>
                     </div>
 
-                    <div class="inline-flex items-center gap-0.5 shrink-0">
-                        <template v-if="c.can_edit || c.can_delete || c.can_toggle_hidden">
-                            <button
-                                v-if="c.can_toggle_hidden"
-                                type="button"
-                                class="invisible group-hover:visible w-6 h-6 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-tertiary hover:bg-surface-container transition-colors"
-                                :title="c.is_hidden ? 'Reexibir comentário' : 'Ocultar comentário'"
-                                @click="emit('toggleHidden', c.id)"
-                            >
-                                <iconify-icon
-                                    :icon="c.is_hidden ? 'mdi:eye-outline' : 'mdi:eye-off-outline'"
-                                    class="text-xs"
-                                ></iconify-icon>
-                            </button>
-                            <button
-                                v-if="c.can_edit"
-                                type="button"
-                                class="invisible group-hover:visible w-6 h-6 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"
-                                title="Editar comentário"
-                                @click="startEdit(c)"
-                            >
-                                <iconify-icon icon="mdi:pencil-outline" class="text-xs"></iconify-icon>
-                            </button>
-                            <button
-                                v-if="c.can_delete"
-                                type="button"
-                                class="invisible group-hover:visible w-6 h-6 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors"
-                                title="Excluir comentário"
-                                @click="pendingDelete = c"
-                            >
-                                <iconify-icon icon="mdi:delete-outline" class="text-xs"></iconify-icon>
-                            </button>
-                        </template>
+                    <div
+                        v-if="c.can_edit || c.can_delete || c.can_toggle_hidden"
+                        class="inline-flex items-center gap-0.5 shrink-0"
+                    >
+                        <button
+                            v-if="c.can_toggle_hidden"
+                            type="button"
+                            class="w-6 h-6 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-tertiary hover:bg-surface-container transition-colors"
+                            :title="c.is_hidden ? t('comments.show') : t('comments.hide')"
+                            @click="emit('toggleHidden', c.id)"
+                        >
+                            <iconify-icon
+                                :icon="c.is_hidden ? 'mdi:eye-outline' : 'mdi:eye-off-outline'"
+                                class="text-xs"
+                            ></iconify-icon>
+                        </button>
+                        <button
+                            v-if="c.can_edit"
+                            type="button"
+                            class="w-6 h-6 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"
+                            :title="t('comments.edit')"
+                            @click="startEdit(c)"
+                        >
+                            <iconify-icon icon="mdi:pencil-outline" class="text-xs"></iconify-icon>
+                        </button>
+                        <button
+                            v-if="c.can_delete"
+                            type="button"
+                            class="w-6 h-6 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors"
+                            :title="t('comments.delete')"
+                            @click="pendingDelete = c"
+                        >
+                            <iconify-icon icon="mdi:delete-outline" class="text-xs"></iconify-icon>
+                        </button>
                     </div>
                 </div>
 
@@ -237,7 +231,7 @@ function confirmDelete() {
                     <textarea
                         v-model="editingBody"
                         rows="3"
-                        class="w-full rounded border border-outline-variant/50 bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary/25 resize-y min-h-48 max-h-96"
+                        class="w-full rounded border border-outline-variant/50 bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary/25 resize-none"
                         @keydown.ctrl.enter.prevent="saveEdit(c.id)"
                         @keydown.meta.enter.prevent="saveEdit(c.id)"
                     ></textarea>
@@ -247,14 +241,14 @@ function confirmDelete() {
                             class="px-2.5 py-1 rounded text-[11px] font-medium text-on-surface-variant hover:bg-surface-container"
                             @click="cancelEdit"
                         >
-                            Cancelar
+                            {{ t('comments.cancel') }}
                         </button>
                         <button
                             type="button"
                             class="px-2.5 py-1 rounded bg-primary text-on-primary text-[11px] font-semibold"
                             @click="saveEdit(c.id)"
                         >
-                            Salvar
+                            {{ t('comments.save') }}
                         </button>
                     </div>
                 </div>
@@ -275,7 +269,7 @@ function confirmDelete() {
                 class="w-full py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-[11px] font-semibold text-primary transition-colors disabled:opacity-50"
                 @click="emit('loadMore')"
             >
-                {{ loadingMore ? 'Carregando...' : 'Carregar mais' }}
+                {{ loadingMore ? t('comments.loading') : t('comments.loadMore') }}
             </button>
         </div>
 
@@ -291,7 +285,7 @@ function confirmDelete() {
                         :icon="showCommentHints ? 'mdi:eye-off-outline' : 'mdi:help-circle-outline'"
                         class="text-xs"
                     ></iconify-icon>
-                    <span>{{ showCommentHints ? 'Ocultar dicas' : 'Mostrar dicas' }}</span>
+                    <span>{{ showCommentHints ? t('comments.hideHints') : t('comments.showHints') }}</span>
                 </button>
             </div>
 
@@ -303,17 +297,19 @@ function confirmDelete() {
                     <kbd class="px-1 py-0.5 rounded-sm bg-surface-container-high font-mono">Enter</kbd>
                     /
                     <kbd class="px-1 py-0.5 rounded-sm bg-surface-container-high font-mono">Shift+Enter</kbd>
-                    quebra linha ·
+                    {{ t('comments.hintNewline') }} ·
                     <kbd class="px-1 py-0.5 rounded-sm bg-surface-container-high font-mono">Ctrl+Enter</kbd>
-                    envia
+                    {{ t('comments.hintSend') }}
                 </div>
-                <div class="font-mono text-[10px]">**negrito** · *itálico* · ~~tachado~~ · `código` · - lista</div>
+                <div class="font-mono text-[10px]">
+                    {{ t('comments.markdownHint') }}
+                </div>
             </div>
 
             <textarea
                 v-model="draft"
                 rows="3"
-                class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary/25 resize-y min-h-24 max-h-96"
+                class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary/25 resize-none"
                 :placeholder="t('drive.addComment')"
                 @keydown.ctrl.enter.prevent="submit"
                 @keydown.meta.enter.prevent="submit"
@@ -345,11 +341,11 @@ function confirmDelete() {
                 >
                     <iconify-icon icon="mdi:delete-alert-outline" class="text-lg"></iconify-icon>
                 </div>
-                <h3 class="font-display font-semibold text-sm text-on-surface">Excluir comentário?</h3>
+                <h3 class="font-display font-semibold text-sm text-on-surface">{{ t('comments.deleteTitle') }}</h3>
             </div>
 
             <p class="text-xs text-on-surface-variant leading-relaxed">
-                Tem certeza que deseja excluir este comentário? Esta ação não pode ser desfeita na interface.
+                {{ t('comments.deleteBody') }}
             </p>
 
             <div class="flex justify-end gap-2">
@@ -358,14 +354,14 @@ function confirmDelete() {
                     class="px-3.5 py-1.5 rounded text-xs font-semibold text-on-surface-variant hover:bg-surface-container-low"
                     @click="pendingDelete = null"
                 >
-                    Cancelar
+                    {{ t('comments.cancel') }}
                 </button>
                 <button
                     type="button"
                     class="px-3.5 py-1.5 rounded bg-error text-on-error text-xs font-semibold hover:opacity-90"
                     @click="confirmDelete"
                 >
-                    Excluir
+                    {{ t('comments.confirmDelete') }}
                 </button>
             </div>
         </div>

@@ -76,7 +76,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                         {{ t('drive.newSymlink') }}
                     </button>
                 </template>
-                <div v-else class="px-3.5 py-2 text-on-surface-variant italic">Somente leitura</div>
+                <div v-else class="px-3.5 py-2 text-on-surface-variant italic">{{ t('ui.readOnly') }}</div>
 
                 <template v-if="hasSelectableItems || isSelectionMode">
                     <div class="my-1 border-t border-outline-variant/40"></div>
@@ -87,7 +87,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                             @click="emit('action', 'enter-selection', null)"
                         >
                             <iconify-icon icon="mdi:checkbox-multiple-blank-outline" class="text-base"></iconify-icon>
-                            Select
+                            {{ t('selection.select') }}
                         </button>
                         <button
                             type="button"
@@ -95,7 +95,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                             @click="emit('action', 'select-batch', null)"
                         >
                             <iconify-icon icon="mdi:select-all" class="text-base"></iconify-icon>
-                            Select {{ maxSelect }}
+                            {{ t('selection.selectBatch', { max: maxSelect }) }}
                         </button>
                     </template>
                     <template v-else>
@@ -106,7 +106,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                             @click="emit('action', 'move-selected', null)"
                         >
                             <iconify-icon icon="mdi:folder-move-outline" class="text-base"></iconify-icon>
-                            Mover selecionados ({{ selectedCount }})
+                            {{ t('selection.moveSelectedCount', { count: selectedCount }) }}
                         </button>
                         <button
                             v-else
@@ -115,7 +115,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                             @click="emit('action', 'select-batch', null)"
                         >
                             <iconify-icon icon="mdi:select-all" class="text-base"></iconify-icon>
-                            Select {{ maxSelect }}
+                            {{ t('selection.selectBatch', { max: maxSelect }) }}
                         </button>
                         <button
                             type="button"
@@ -123,7 +123,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                             @click="emit('action', 'cancel-selection', null)"
                         >
                             <iconify-icon icon="mdi:close-circle-outline" class="text-base"></iconify-icon>
-                            Cancelar seleção
+                            {{ t('selection.cancel') }}
                         </button>
                     </template>
                 </template>
@@ -138,7 +138,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                         @click="emit('action', 'move-selected', item)"
                     >
                         <iconify-icon icon="mdi:folder-move-outline" class="text-base"></iconify-icon>
-                        Mover selecionados ({{ selectedCount }})
+                        {{ t('selection.moveSelectedCount', { count: selectedCount }) }}
                     </button>
                     <button
                         type="button"
@@ -146,7 +146,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                         @click="emit('action', 'cancel-selection', item)"
                     >
                         <iconify-icon icon="mdi:close-circle-outline" class="text-base"></iconify-icon>
-                        Cancelar seleção
+                        {{ t('selection.cancel') }}
                     </button>
                     <div class="my-1 border-t border-outline-variant/40"></div>
                 </template>
@@ -167,7 +167,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                     @click="emit('action', 'open', item)"
                 >
                     <iconify-icon icon="mdi:folder-open-outline" class="text-base text-primary"></iconify-icon>
-                    Abrir pasta
+                    {{ t('ui.openFolder') }}
                 </button>
                 <button
                     v-if="item.type === 'file'"
@@ -211,7 +211,7 @@ const isOwner = computed(() => props.item?.permission === 'owner');
                             :icon="isItemSelected ? 'mdi:checkbox-marked' : 'mdi:checkbox-blank-outline'"
                             class="text-base text-primary"
                         ></iconify-icon>
-                        {{ isItemSelected ? 'Desmarcar' : 'Selecionar' }}
+                        {{ isItemSelected ? t('selection.unselect') : t('selection.select') }}
                     </button>
                     <button
                         type="button"

@@ -48,13 +48,13 @@ function handleSubmit() {
 
             <form class="space-y-4" @submit.prevent="handleSubmit">
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-on-surface-variant">Arquivo ou pasta alvo</label>
+                    <label class="text-xs font-semibold text-on-surface-variant">{{ t('ui.symlinkTarget') }}</label>
                     <select
                         v-model="targetUuid"
                         required
                         class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     >
-                        <option value="">Selecione...</option>
+                        <option value="">{{ t('ui.selectOption') }}</option>
                         <option v-for="it in linkable" :key="it.uuid" :value="it.uuid">
                             [{{ it.type === 'folder' ? 'Pasta' : 'Arquivo' }}] {{ it.name }}
                         </option>
@@ -62,11 +62,11 @@ function handleSubmit() {
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-on-surface-variant">Nome do atalho (opcional)</label>
+                    <label class="text-xs font-semibold text-on-surface-variant">{{ t('ui.symlinkAlias') }}</label>
                     <input
                         v-model="aliasName"
                         type="text"
-                        placeholder="Ex: Atalho — Proposta"
+                        :placeholder="t('ui.symlinkPlaceholder')"
                         class="w-full rounded border border-outline-variant/50 bg-surface px-3 py-2 text-sm"
                     />
                 </div>

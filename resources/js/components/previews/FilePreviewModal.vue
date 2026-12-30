@@ -377,7 +377,7 @@ onBeforeUnmount(() => {
                         class="w-full h-full flex flex-col items-center justify-center bg-surface-container-low text-on-surface-variant gap-3 p-8"
                     >
                         <iconify-icon icon="mdi:file-outline" class="text-5xl"></iconify-icon>
-                        <p class="text-sm font-medium">Preview não disponível para este formato.</p>
+                        <p class="text-sm font-medium">{{ t('preview.unsupported') }}</p>
                         <a
                             :href="downloadUrl"
                             class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold"

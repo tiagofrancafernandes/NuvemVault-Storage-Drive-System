@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import JSZip from 'jszip';
+
+const { t } = useI18n();
 
 const props = defineProps<{
     url: string;
@@ -113,7 +116,9 @@ watch(() => props.url, loadPptx);
                 >
                     {{ line }}
                 </p>
-                <p v-if="!activeSlide.texts.length" class="text-sm text-slate-400 italic">Slide sem texto extraível.</p>
+                <p v-if="!activeSlide.texts.length" class="text-sm text-slate-400 italic">
+                    {{ t('preview.pptxEmpty') }}
+                </p>
             </div>
         </div>
     </div>

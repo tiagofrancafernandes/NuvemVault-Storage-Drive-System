@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { useUiPreferences } from '@/composables/useUiPreferences';
 
+const { t } = useI18n();
 const { driveViewMode, showGridPreviews, setDriveViewMode, toggleGridPreviews } = useUiPreferences();
 </script>
 
@@ -9,7 +11,7 @@ const { driveViewMode, showGridPreviews, setDriveViewMode, toggleGridPreviews } 
         <button
             v-if="driveViewMode === 'grid'"
             type="button"
-            :title="showGridPreviews ? 'Ocultar miniaturas' : 'Exibir miniaturas'"
+            :title="showGridPreviews ? t('ui.hideThumbnails') : t('ui.showThumbnails')"
             :class="[
                 'w-7 h-7 rounded inline-flex items-center justify-center transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
                 {
@@ -32,7 +34,7 @@ const { driveViewMode, showGridPreviews, setDriveViewMode, toggleGridPreviews } 
         >
             <button
                 type="button"
-                title="Lista / Tabela"
+                :title="t('ui.listView')"
                 :class="[
                     'w-7 h-7 rounded-sm inline-flex items-center justify-center transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
                     {
@@ -47,7 +49,7 @@ const { driveViewMode, showGridPreviews, setDriveViewMode, toggleGridPreviews } 
 
             <button
                 type="button"
-                title="Grade / Cards"
+                :title="t('ui.gridView')"
                 :class="[
                     'w-7 h-7 rounded-sm inline-flex items-center justify-center transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary/25',
                     {
