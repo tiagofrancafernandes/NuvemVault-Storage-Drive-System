@@ -125,5 +125,38 @@
         "error": "Error",
         "active": "Active",
         "suspended": "Suspended"
+    },
+    "errors": {
+        "goToDrive": "Go to My Drive",
+        "goHome": "Back to home",
+        "goBack": "Go back",
+        "403": {
+            "title": "Access denied",
+            "description": "You do not have permission to access this resource or area."
+        },
+        "404": {
+            "title": "Page not found",
+            "description": "The file, folder, or link you requested does not exist or was removed."
+        },
+        "419": {
+            "title": "Session expired",
+            "description": "Your session expired due to inactivity. Refresh the page and try again."
+        },
+        "429": {
+            "title": "Too many requests",
+            "description": "Please wait a moment before trying again."
+        },
+        "500": {
+            "title": "Internal server error",
+            "description": "An unexpected problem occurred. Please try again shortly."
+        },
+        "503": {
+            "title": "Service unavailable",
+            "description": "NuvemVault is temporarily undergoing maintenance. Check back soon."
+        },
+        "default": {
+            "title": "Something went wrong",
+            "description": "We could not complete your request right now."
+        }
     }
 }

@@ -125,5 +125,38 @@
         "error": "Erro",
         "active": "Ativo",
         "suspended": "Suspenso"
+    },
+    "errors": {
+        "goToDrive": "Ir para o Meu Drive",
+        "goHome": "Voltar ao início",
+        "goBack": "Voltar",
+        "403": {
+            "title": "Acesso negado",
+            "description": "Você não tem permissão para acessar este recurso ou área."
+        },
+        "404": {
+            "title": "Página não encontrada",
+            "description": "O arquivo, pasta ou link que você procurou não existe ou foi removido."
+        },
+        "419": {
+            "title": "Sessão expirada",
+            "description": "Sua sessão expirou por inatividade. Atualize a página e tente novamente."
+        },
+        "429": {
+            "title": "Muitas requisições",
+            "description": "Aguarde alguns instantes antes de tentar novamente."
+        },
+        "500": {
+            "title": "Erro interno do servidor",
+            "description": "Ocorreu um problema inesperado. Nossa equipe já está de olho."
+        },
+        "503": {
+            "title": "Serviço em manutenção",
+            "description": "O NuvemVault está temporariamente indisponível. Volte em instantes."
+        },
+        "default": {
+            "title": "Algo deu errado",
+            "description": "Não foi possível concluir sua solicitação agora."
+        }
     }
 }
