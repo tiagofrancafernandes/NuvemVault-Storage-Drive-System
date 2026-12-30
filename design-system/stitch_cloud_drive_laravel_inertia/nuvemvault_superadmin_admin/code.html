@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NuvemVault — Superadmin (/admin)</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            'light-primary': '#0037B0',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#1D4ED8',
+                            'light-on-primary-container': '#CAD3FF',
+                            'light-secondary': '#006C4A',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#82F5C1',
+                            'light-on-secondary-container': '#00714E',
+                            'light-tertiary': '#7F2500',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#A73400',
+                            'light-on-tertiary-container': '#FFC9B7',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-background': '#F7F9FC',
+                            'light-on-background': '#191C1E',
+                            'light-surface': '#F7F9FC',
+                            'light-surface-dim': '#D8DADD',
+                            'light-surface-bright': '#F7F9FC',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F2F4F7',
+                            'light-surface-container': '#ECEEF1',
+                            'light-surface-container-high': '#E6E8EB',
+                            'light-surface-container-highest': '#E0E3E6',
+                            'light-on-surface': '#191C1E',
+                            'light-surface-variant': '#E0E1F4',
+                            'light-on-surface-variant': '#434655',
+                            'light-outline': '#747686',
+                            'light-outline-variant': '#C4C5D7',
+                            'light-inverse-surface': '#2D3133',
+                            'light-inverse-on-surface': '#EFF1F4',
+                            'light-inverse-primary': '#B7C4FF',
+                            'dark-primary': '#B7C4FF',
+                            'dark-on-primary': '#002682',
+                            'dark-primary-container': '#1D4ED8',
+                            'dark-on-primary-container': '#CAD3FF',
+                            'dark-secondary': '#68DBA9',
+                            'dark-on-secondary': '#003825',
+                            'dark-secondary-container': '#25A475',
+                            'dark-on-secondary-container': '#002114',
+                            'dark-tertiary': '#FFB59C',
+                            'dark-on-tertiary': '#5C1900',
+                            'dark-tertiary-container': '#A73400',
+                            'dark-on-tertiary-container': '#FFC9B7',
+                            'dark-error': '#FFB4AB',
+                            'dark-on-error': '#690005',
+                            'dark-error-container': '#93000A',
+                            'dark-on-error-container': '#FFDAD6',
+                            'dark-background': '#101416',
+                            'dark-on-background': '#E0E3E6',
+                            'dark-surface': '#101416',
+                            'dark-surface-dim': '#101416',
+                            'dark-surface-bright': '#363A3C',
+                            'dark-surface-container-lowest': '#0B0F11',
+                            'dark-surface-container-low': '#191C1E',
+                            'dark-surface-container': '#1D2022',
+                            'dark-surface-container-high': '#272A2D',
+                            'dark-surface-container-highest': '#323538',
+                            'dark-on-surface': '#E0E3E6',
+                            'dark-surface-variant': '#434655',
+                            'dark-on-surface-variant': '#C4C5D7',
+                            'dark-outline': '#8E90A0',
+                            'dark-outline-variant': '#434655',
+                            'dark-inverse-surface': '#E0E3E6',
+                            'dark-inverse-on-surface': '#2D3133',
+                            'dark-inverse-primary': '#2151DA',
+                        },
+                        borderRadius: {
+                            sm: '6px',
+                            DEFAULT: '8px',
+                            md: '10px',
+                            lg: '14px',
+                            xl: '20px',
+                            full: '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            section: '48px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            display: ['"Outfit"', 'sans-serif'],
+                            headline: ['"Outfit"', 'sans-serif'],
+                            title: ['"Outfit"', 'sans-serif'],
+                            body: ['"Geist"', 'sans-serif'],
+                            label: ['"Geist"', 'sans-serif'],
+                            mono: ['"Geist Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                            'display-lg-mobile': [
+                                '28px',
+                                { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' },
+                            ],
+                            'headline-lg': [
+                                '26px',
+                                { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' },
+                            ],
+                            'headline-md': [
+                                '20px',
+                                { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' },
+                            ],
+                            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+                            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+                            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+                            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                        },
+                        transitionDuration: {
+                            'state-change': '120ms',
+                            'surface-enter': '220ms',
+                            'surface-exit': '150ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'surface-enter': '0ms',
+                            'surface-exit': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+        </script>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+            [hidden] {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+        <!-- Root App Shell -->
+        <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <!-- Left Superadmin Navigation Rail -->
+            <aside
+                class="w-64 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col justify-between min-h-[1024px]"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="flex flex-col gap-gutter-lg">
+                    <!-- Brand Header -->
+                    <div class="flex items-center justify-between px-gutter-xs">
+                        <div class="flex items-center gap-gutter-sm">
+                            <div
+                                class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center"
+                            >
+                                <span class="material-symbols-outlined text-title-md">admin_panel_settings</span>
+                            </div>
+                            <div>
+                                <span class="font-headline text-title-md text-light-on-surface block leading-tight">
+                                    NuvemVault
+                                </span>
+                                <span class="font-mono text-mono-sm text-light-primary block leading-tight">
+                                    /admin • Master
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Tabs -->
+                    <nav aria-label="Superadmin Navigation" class="flex flex-col gap-gutter-xs">
+                        <button
+                            type="button"
+                            data-admin-tab="users"
+                            class="admin-nav-btn w-full flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg text-left"
+                        >
+                            <span class="flex items-center gap-gutter-sm">
+                                <span class="material-symbols-outlined text-title-md">manage_accounts</span>
+                                <span data-design-text-token="label-lg" data-i18n="navUsers">Users &amp; Storage</span>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-admin-tab="reports"
+                            class="admin-nav-btn w-full flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="flex items-center gap-gutter-sm">
+                                <span class="material-symbols-outlined text-title-md">gavel</span>
+                                <span data-design-text-token="label-lg" data-i18n="navReports">DMCA &amp; Abuse</span>
+                            </span>
+                            <span
+                                class="px-gutter-xs py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-mono text-mono-sm"
+                            >
+                                3
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-admin-tab="antivirus"
+                            class="admin-nav-btn w-full flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="flex items-center gap-gutter-sm">
+                                <span class="material-symbols-outlined text-title-md">security</span>
+                                <span data-design-text-token="label-lg" data-i18n="navVirus">Virus Scanner</span>
+                            </span>
+                            <span
+                                class="px-gutter-xs py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm"
+                            >
+                                2
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-admin-tab="plans"
+                            class="admin-nav-btn w-full flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="flex items-center gap-gutter-sm">
+                                <span class="material-symbols-outlined text-title-md">layers</span>
+                                <span data-design-text-token="label-lg" data-i18n="navPlans">Plans &amp; Lifetime</span>
+                            </span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- System Health Card -->
+                <div
+                    class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs"
+                >
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-md text-light-on-surface" data-i18n="clusterTitle">
+                            Storage Cluster
+                        </span>
+                        <span class="font-mono text-mono-sm text-light-secondary">99.98%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                        <div class="h-full bg-light-secondary rounded-full" style="width: 62%"></div>
+                    </div>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18.6 TB / 30.0 TB</p>
+                </div>
+            </aside>
+
+            <!-- Main Content Column -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <!-- Top Header -->
+                <header
+                    class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md"
+                >
+                    <div>
+                        <h1
+                            class="font-headline text-headline-lg text-light-on-surface"
+                            id="admin-page-title"
+                            data-i18n="pageTitle"
+                        >
+                            User &amp; Storage Management
+                        </h1>
+                        <p class="font-body text-body-sm text-light-on-surface-variant" data-i18n="pageSubtitle">
+                            Manage quotas, courtesy storage grants, lifetime plans, renewals, and account moderation.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-md">
+                        <!-- Language Switcher -->
+                        <div
+                            class="inline-flex items-center rounded bg-light-surface-container-low border border-light-outline-variant p-0.5"
+                            role="group"
+                            aria-label="Language"
+                        >
+                            <button
+                                type="button"
+                                id="a-lang-en"
+                                class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm shadow-sm"
+                            >
+                                en-US
+                            </button>
+                            <button
+                                type="button"
+                                id="a-lang-pt"
+                                class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface"
+                            >
+                                pt-BR
+                            </button>
+                        </div>
+
+                        <!-- Primary CTA: Manual Storage Grant -->
+                        <!-- COMPONENT: button-with-icon -->
+                        <button
+                            id="btn-open-grant"
+                            data-component-id="button-with-icon"
+                            data-component-type="button"
+                            data-component-variant="with-icon"
+                            type="button"
+                            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                            <span data-design-text-token="label-lg" data-i18n="grantBtn">Grant Storage / Plan</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Main Body -->
+                <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+                    <!-- KPI Summary Row (4 cards) -->
+                    <section
+                        aria-label="Platform metrics"
+                        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"
+                    >
+                        <!-- COMPONENT: card-elevated -->
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full"
+                        >
+                            <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="kpiUsers">
+                                Total Accounts
+                            </span>
+                            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,482</span>
+                            <span class="font-mono text-mono-sm text-light-secondary">+38 this week</span>
+                        </article>
+
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full"
+                        >
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant"
+                                data-i18n="kpiAllocated"
+                            >
+                                Allocated Storage
+                            </span>
+                            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">
+                                18.6 TB
+                            </span>
+                            <span class="font-mono text-mono-sm text-light-on-surface-variant">
+                                1.2 TB courtesy / lifetime
+                            </span>
+                        </article>
+
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full"
+                        >
+                            <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="kpiReports">
+                                Open Moderation Cases
+                            </span>
+                            <span class="font-headline text-headline-lg text-light-error tabular-nums">3</span>
+                            <span class="font-mono text-mono-sm text-light-error">2 DMCA • 1 Abuse</span>
+                        </article>
+
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full"
+                        >
+                            <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="kpiScans">
+                                Virus Scan Queue
+                            </span>
+                            <span class="font-headline text-headline-lg text-light-primary tabular-nums">2 Active</span>
+                            <span class="font-mono text-mono-sm text-light-secondary">0 threats pending</span>
+                        </article>
+                    </section>
+
+                    <!-- TAB 1: Users & Storage Management -->
+                    <section id="tab-users" class="admin-panel flex flex-col gap-gutter-md">
+                        <!-- Search & Filter Toolbar -->
+                        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                            <div class="relative flex-1 max-w-sm">
+                                <span
+                                    class="material-symbols-outlined text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-title-md"
+                                >
+                                    search
+                                </span>
+                                <input
+                                    type="search"
+                                    id="admin-user-search"
+                                    placeholder="Filter by name, email, or plan..."
+                                    class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                                />
+                            </div>
+
+                            <div class="flex items-center gap-gutter-xs">
+                                <span class="font-label text-label-sm text-light-on-surface-variant">Filter:</span>
+                                <select
+                                    aria-label="Filter user status"
+                                    class="rounded border-light-outline-variant bg-light-surface-container-lowest text-body-sm font-label text-light-on-surface"
+                                >
+                                    <option value="all">All Accounts</option>
+                                    <option value="active">Active</option>
+                                    <option value="suspended">Suspended</option>
+                                    <option value="lifetime">With Lifetime Pack</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- COMPONENT: table-interactive -->
+                        <div
+                            data-component-id="table-interactive"
+                            data-component-type="table"
+                            data-component-variant="interactive"
+                            class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden"
+                        >
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                                    <tr>
+                                        <th
+                                            scope="col"
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            <span data-design-text-token="label-md">User</span>
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            <span data-design-text-token="label-md">Plan &amp; Lifetime</span>
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            <span data-design-text-token="label-md">Storage Usage</span>
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            <span data-design-text-token="label-md">Renewal Date</span>
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            <span data-design-text-token="label-md">Status</span>
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            <span data-design-text-token="label-md">Actions</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-light-outline-variant">
+                                    <tr
+                                        class="hover:bg-light-surface-container-low transition-colors duration-state-change"
+                                    >
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <p class="font-label text-label-lg text-light-on-surface">Marina Costa</p>
+                                            <p class="font-mono text-mono-sm text-light-on-surface-variant">
+                                                marina@estudio.br
+                                            </p>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                            >
+                                                Pro (100 GB)
+                                            </span>
+                                            <span class="block font-mono text-mono-sm text-light-secondary mt-0.5">
+                                                +15 GB Lifetime
+                                            </span>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <div class="w-36 flex flex-col gap-1">
+                                                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">
+                                                    12.4 / 115 GB
+                                                </span>
+                                                <div
+                                                    class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden"
+                                                >
+                                                    <div
+                                                        class="h-full bg-light-primary rounded-full"
+                                                        style="width: 11%"
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"
+                                        >
+                                            2027-01-15
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+                                            >
+                                                Active
+                                            </span>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm text-right">
+                                            <div class="inline-flex items-center gap-gutter-xs">
+                                                <button
+                                                    type="button"
+                                                    class="grant-user-btn px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container"
+                                                    data-user="Marina Costa"
+                                                >
+                                                    Adjust
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error"
+                                                >
+                                                    Suspend
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <tr
+                                        class="hover:bg-light-surface-container-low transition-colors duration-state-change"
+                                    >
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <p class="font-label text-label-lg text-light-on-surface">Rafael Mendes</p>
+                                            <p class="font-mono text-mono-sm text-light-on-surface-variant">
+                                                rafael@agencia.io
+                                            </p>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                            >
+                                                Business (500 GB)
+                                            </span>
+                                            <span
+                                                class="block font-mono text-mono-sm text-light-on-surface-variant mt-0.5"
+                                            >
+                                                +50 GB Courtesy
+                                            </span>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <div class="w-36 flex flex-col gap-1">
+                                                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">
+                                                    418 / 550 GB
+                                                </span>
+                                                <div
+                                                    class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden"
+                                                >
+                                                    <div
+                                                        class="h-full bg-light-primary rounded-full"
+                                                        style="width: 76%"
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"
+                                        >
+                                            2027-02-01
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+                                            >
+                                                Active
+                                            </span>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm text-right">
+                                            <div class="inline-flex items-center gap-gutter-xs">
+                                                <button
+                                                    type="button"
+                                                    class="grant-user-btn px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container"
+                                                    data-user="Rafael Mendes"
+                                                >
+                                                    Adjust
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error"
+                                                >
+                                                    Suspend
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <tr
+                                        class="hover:bg-light-surface-container-low transition-colors duration-state-change"
+                                    >
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <p class="font-label text-label-lg text-light-on-surface">
+                                                Carlos Nogueira
+                                            </p>
+                                            <p class="font-mono text-mono-sm text-light-on-surface-variant">
+                                                carlos.n@mail.com
+                                            </p>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"
+                                            >
+                                                Free (2 GB)
+                                            </span>
+                                            <span
+                                                class="block font-mono text-mono-sm text-light-on-surface-variant mt-0.5"
+                                            >
+                                                No add-ons
+                                            </span>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <div class="w-36 flex flex-col gap-1">
+                                                <span class="font-mono text-mono-sm text-light-error tabular-nums">
+                                                    1.95 / 2.0 GB
+                                                </span>
+                                                <div
+                                                    class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden"
+                                                >
+                                                    <div
+                                                        class="h-full bg-light-error rounded-full"
+                                                        style="width: 97%"
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant"
+                                        >
+                                            —
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm"
+                                            >
+                                                Suspended
+                                            </span>
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm text-right">
+                                            <div class="inline-flex items-center gap-gutter-xs">
+                                                <button
+                                                    type="button"
+                                                    class="grant-user-btn px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container"
+                                                    data-user="Carlos Nogueira"
+                                                >
+                                                    Adjust
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="px-gutter-sm py-1 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm"
+                                                >
+                                                    Reactivate
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: DMCA & Abuse Reports -->
+                    <section id="tab-reports" class="admin-panel flex flex-col gap-gutter-md" hidden>
+                        <div
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden"
+                        >
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                                    <tr>
+                                        <th
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            Case ID
+                                        </th>
+                                        <th
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            Category
+                                        </th>
+                                        <th
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            Target Folder / File
+                                        </th>
+                                        <th
+                                            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            Reported Account
+                                        </th>
+                                        <th
+                                            class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant"
+                                        >
+                                            Moderation
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-light-outline-variant">
+                                    <tr>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface"
+                                        >
+                                            #DMCA-409
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm"
+                                            >
+                                                Copyright (DMCA)
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"
+                                        >
+                                            /Public/Courses_Bundle.zip
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant"
+                                        >
+                                            carlos.n@mail.com
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm text-right">
+                                            <button
+                                                type="button"
+                                                class="px-gutter-sm py-1 rounded bg-light-error text-light-on-error font-label text-label-sm"
+                                            >
+                                                Quarantine &amp; Suspend
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface"
+                                        >
+                                            #ABUSE-118
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm"
+                                            >
+                                                Illegal Content
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"
+                                        >
+                                            /Shared/Anon_Drop_02
+                                        </td>
+                                        <td
+                                            class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant"
+                                        >
+                                            temp92@proton.me
+                                        </td>
+                                        <td class="px-gutter-md py-gutter-sm text-right">
+                                            <button
+                                                type="button"
+                                                class="px-gutter-sm py-1 rounded bg-light-error text-light-on-error font-label text-label-sm"
+                                            >
+                                                Ban Account
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- TAB 3: Antivirus Scan Queue -->
+                    <section id="tab-antivirus" class="admin-panel flex flex-col gap-gutter-md" hidden>
+                        <div
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-wrap items-end gap-gutter-md"
+                        >
+                            <div class="flex-1 min-w-64">
+                                <label
+                                    for="scan-target"
+                                    class="block font-label text-label-md text-light-on-surface mb-gutter-xs"
+                                >
+                                    Trigger Virus Scan (by Folder Path or User Email)
+                                </label>
+                                <input
+                                    id="scan-target"
+                                    type="text"
+                                    placeholder="/drive/Rafael_Mendes/Uploads_2026"
+                                    class="w-full rounded border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface"
+                                />
+                            </div>
+                            <button
+                                type="button"
+                                class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+                            >
+                                Run Folder Scan
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- TAB 4: Plans & Lifetime Rules -->
+                    <section id="tab-plans" class="admin-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md" hidden>
+                        <article
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"
+                        >
+                            <h2 class="font-headline text-title-md text-light-on-surface">
+                                Monthly Subscription Tiers (Free + 3 Paid)
+                            </h2>
+                            <ul
+                                class="font-body text-body-md text-light-on-surface-variant flex flex-col gap-gutter-xs"
+                            >
+                                <li>• Free: 2 GB included at signup</li>
+                                <li>• Starter: 15 GB / month</li>
+                                <li>• Pro: 100 GB / month</li>
+                                <li>• Business: 500 GB / month + Team audit</li>
+                            </ul>
+                        </article>
+                        <article
+                            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"
+                        >
+                            <h2 class="font-headline text-title-md text-light-on-surface">
+                                Lifetime Storage Volume Discounts
+                            </h2>
+                            <p class="font-body text-body-md text-light-on-surface-variant">
+                                Options: 500 MB, 1 GB, 1.5 GB, 3 GB, 5 GB, 15 GB (10% off), 30 GB (18% off), 50 GB+ (25%
+                                off) or custom GB.
+                            </p>
+                        </article>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- MODAL: Grant Courtesy Storage / Apply Lifetime Plan / Renewal Date -->
+        <!-- COMPONENT: modal-standard -->
+        <dialog
+            id="grant-modal"
+            data-component-id="modal-standard"
+            data-component-type="modal"
+            data-component-variant="standard"
+            aria-labelledby="grant-modal-title"
+            class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-gutter-lg max-w-lg w-full shadow-xl backdrop:bg-light-inverse-surface/50"
+        >
+            <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+                <div>
+                    <h2
+                        id="grant-modal-title"
+                        data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-light-on-surface"
+                    >
+                        Adjust Storage &amp; Plan
+                    </h2>
+                    <p
+                        id="grant-modal-user"
+                        data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-light-on-surface-variant"
+                    >
+                        Marina Costa (marina@estudio.br)
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="close-grant-modal"
+                    aria-label="Close dialog"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"
+                >
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+                <div>
+                    <label
+                        for="grant-courtesy"
+                        class="block font-label text-label-md text-light-on-surface mb-gutter-xs"
+                    >
+                        Manual / Courtesy Storage Release (GB)
+                    </label>
+                    <input
+                        id="grant-courtesy"
+                        type="number"
+                        value="10"
+                        class="w-full rounded border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface"
+                    />
+                </div>
+                <div>
+                    <label
+                        for="grant-lifetime"
+                        class="block font-label text-label-md text-light-on-surface mb-gutter-xs"
+                    >
+                        Apply Lifetime Pack
+                    </label>
+                    <select
+                        id="grant-lifetime"
+                        class="w-full rounded border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface"
+                    >
+                        <option value="none">None</option>
+                        <option value="500mb">500 MB Lifetime</option>
+                        <option value="5gb">5 GB Lifetime</option>
+                        <option value="15gb" selected>15 GB Lifetime (10% volume discount)</option>
+                        <option value="50gb">50 GB Lifetime (25% volume discount)</option>
+                    </select>
+                </div>
+                <div>
+                    <label
+                        for="grant-renewal"
+                        class="block font-label text-label-md text-light-on-surface mb-gutter-xs"
+                    >
+                        Plan Renewal Date
+                    </label>
+                    <input
+                        id="grant-renewal"
+                        type="date"
+                        value="2027-01-15"
+                        class="w-full rounded border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface"
+                    />
+                </div>
+            </div>
+
+            <footer
+                class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant"
+            >
+                <button
+                    type="button"
+                    id="cancel-grant-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg"
+                >
+                    Cancel
+                </button>
+                <button
+                    type="button"
+                    id="save-grant-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+                >
+                    Save Changes
+                </button>
+            </footer>
+        </dialog>
+
+        <script>
+            (function () {
+                const titles = {
+                    users: 'User & Storage Management',
+                    reports: 'DMCA & Abuse Moderation',
+                    antivirus: 'Antivirus Scan Queue',
+                    plans: 'Subscription & Lifetime Plans',
+                };
+
+                document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.dataset.adminTab;
+                        document.getElementById('admin-page-title').textContent = titles[target];
+                        document.querySelectorAll('.admin-nav-btn').forEach((b) => {
+                            const active = b.dataset.adminTab === target;
+                            b.classList.toggle('bg-light-surface-variant', active);
+                            b.classList.toggle('text-light-primary', active);
+                            b.classList.toggle('text-light-on-surface-variant', !active);
+                        });
+                        document.querySelectorAll('.admin-panel').forEach((p) => {
+                            p.hidden = p.id !== 'tab-' + target;
+                        });
+                    });
+                });
+
+                const grantModal = document.getElementById('grant-modal');
+                document.getElementById('btn-open-grant').addEventListener('click', () => grantModal.showModal());
+                document.querySelectorAll('.grant-user-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('grant-modal-user').textContent = btn.dataset.user;
+                        grantModal.showModal();
+                    });
+                });
+                document.getElementById('close-grant-modal').addEventListener('click', () => grantModal.close());
+                document.getElementById('cancel-grant-modal').addEventListener('click', () => grantModal.close());
+                document.getElementById('save-grant-modal').addEventListener('click', () => grantModal.close());
+            })();
+        </script>
+    </body>
+</html>

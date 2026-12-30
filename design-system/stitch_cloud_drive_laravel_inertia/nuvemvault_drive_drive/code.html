@@ -1,0 +1,2889 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NuvemVault — Drive (/drive)</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            'light-primary': '#0037B0',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#1D4ED8',
+                            'light-on-primary-container': '#CAD3FF',
+                            'light-secondary': '#006C4A',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#82F5C1',
+                            'light-on-secondary-container': '#00714E',
+                            'light-tertiary': '#7F2500',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#A73400',
+                            'light-on-tertiary-container': '#FFC9B7',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-background': '#F7F9FC',
+                            'light-on-background': '#191C1E',
+                            'light-surface': '#F7F9FC',
+                            'light-surface-dim': '#D8DADD',
+                            'light-surface-bright': '#F7F9FC',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F2F4F7',
+                            'light-surface-container': '#ECEEF1',
+                            'light-surface-container-high': '#E6E8EB',
+                            'light-surface-container-highest': '#E0E3E6',
+                            'light-on-surface': '#191C1E',
+                            'light-surface-variant': '#E0E1F4',
+                            'light-on-surface-variant': '#434655',
+                            'light-outline': '#747686',
+                            'light-outline-variant': '#C4C5D7',
+                            'light-inverse-surface': '#2D3133',
+                            'light-inverse-on-surface': '#EFF1F4',
+                            'light-inverse-primary': '#B7C4FF',
+                            'dark-primary': '#B7C4FF',
+                            'dark-on-primary': '#002682',
+                            'dark-primary-container': '#1D4ED8',
+                            'dark-on-primary-container': '#CAD3FF',
+                            'dark-secondary': '#68DBA9',
+                            'dark-on-secondary': '#003825',
+                            'dark-secondary-container': '#25A475',
+                            'dark-on-secondary-container': '#002114',
+                            'dark-tertiary': '#FFB59C',
+                            'dark-on-tertiary': '#5C1900',
+                            'dark-tertiary-container': '#A73400',
+                            'dark-on-tertiary-container': '#FFC9B7',
+                            'dark-error': '#FFB4AB',
+                            'dark-on-error': '#690005',
+                            'dark-error-container': '#93000A',
+                            'dark-on-error-container': '#FFDAD6',
+                            'dark-background': '#101416',
+                            'dark-on-background': '#E0E3E6',
+                            'dark-surface': '#101416',
+                            'dark-surface-dim': '#101416',
+                            'dark-surface-bright': '#363A3C',
+                            'dark-surface-container-lowest': '#0B0F11',
+                            'dark-surface-container-low': '#191C1E',
+                            'dark-surface-container': '#1D2022',
+                            'dark-surface-container-high': '#272A2D',
+                            'dark-surface-container-highest': '#323538',
+                            'dark-on-surface': '#E0E3E6',
+                            'dark-surface-variant': '#434655',
+                            'dark-on-surface-variant': '#C4C5D7',
+                            'dark-outline': '#8E90A0',
+                            'dark-outline-variant': '#434655',
+                            'dark-inverse-surface': '#E0E3E6',
+                            'dark-inverse-on-surface': '#2D3133',
+                            'dark-inverse-primary': '#2151DA',
+                        },
+                        borderRadius: {
+                            sm: '6px',
+                            DEFAULT: '8px',
+                            md: '10px',
+                            lg: '14px',
+                            xl: '20px',
+                            full: '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            section: '48px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            display: ['"Outfit"', 'sans-serif'],
+                            headline: ['"Outfit"', 'sans-serif'],
+                            title: ['"Outfit"', 'sans-serif'],
+                            body: ['"Geist"', 'sans-serif'],
+                            label: ['"Geist"', 'sans-serif'],
+                            mono: ['"Geist Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                            'display-lg-mobile': [
+                                '28px',
+                                { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' },
+                            ],
+                            'headline-lg': [
+                                '26px',
+                                { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' },
+                            ],
+                            'headline-md': [
+                                '20px',
+                                { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' },
+                            ],
+                            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+                            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+                            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+                            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                        },
+                        transitionDuration: {
+                            'state-change': '120ms',
+                            'surface-enter': '220ms',
+                            'surface-exit': '150ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'surface-enter': '0ms',
+                            'surface-exit': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+        </script>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+            [hidden] {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+        <!-- Root App Shell: min-h-screen per layout rules -->
+        <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <!-- Left Navigation Rail -->
+            <aside
+                class="w-64 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col justify-between min-h-[1024px]"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="flex flex-col gap-gutter-lg">
+                    <!-- Brand Header -->
+                    <div class="flex items-center justify-between px-gutter-xs">
+                        <div class="flex items-center gap-gutter-sm">
+                            <div
+                                class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center"
+                            >
+                                <span class="material-symbols-outlined text-title-md">cloud_done</span>
+                            </div>
+                            <div>
+                                <span class="font-headline text-title-md text-light-on-surface block leading-tight">
+                                    NuvemVault
+                                </span>
+                                <span class="font-mono text-mono-sm text-light-on-surface-variant block leading-tight">
+                                    /drive
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Upload CTA -->
+                    <div>
+                        <!-- COMPONENT: button-with-icon -->
+                        <button
+                            id="btn-upload-trigger"
+                            data-component-id="button-with-icon"
+                            data-component-type="button"
+                            data-component-variant="with-icon"
+                            type="button"
+                            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                            <span data-design-text-token="label-lg" data-i18n="uploadBtn">Enviar arquivo</span>
+                        </button>
+                    </div>
+
+                    <!-- Main Navigation -->
+                    <nav aria-label="Navegação do Drive" class="flex flex-col gap-gutter-xs">
+                        <button
+                            type="button"
+                            data-nav="my-drive"
+                            class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg text-left"
+                        >
+                            <span class="material-symbols-outlined text-title-md">folder_open</span>
+                            <span data-design-text-token="label-lg" data-i18n="navMyDrive">Meu Drive</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-nav="shared"
+                            class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md">group</span>
+                            <span data-design-text-token="label-lg" data-i18n="navShared">Compartilhados</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-nav="teams"
+                            class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md">workspaces</span>
+                            <span data-design-text-token="label-lg" data-i18n="navTeams">Teams</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-nav="recent"
+                            class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md">schedule</span>
+                            <span data-design-text-token="label-lg" data-i18n="navRecent">Recentes</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-nav="trash"
+                            class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md">delete</span>
+                            <span data-design-text-token="label-lg" data-i18n="navTrash">Lixeira</span>
+                        </button>
+                    </nav>
+
+                    <!-- Teams Quick Section -->
+                    <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between px-gutter-xs">
+                            <span
+                                class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider"
+                                data-i18n="teamsHeading"
+                            >
+                                Meus Teams
+                            </span>
+                            <span class="font-mono text-mono-sm text-light-on-surface-variant">3</span>
+                        </div>
+                        <div class="flex flex-col gap-gutter-xs">
+                            <div
+                                class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container cursor-pointer"
+                            >
+                                <div class="flex items-center gap-gutter-sm min-w-0">
+                                    <span class="w-2 h-2 rounded-full bg-light-primary shrink-0"></span>
+                                    <span class="font-body text-body-sm text-light-on-surface truncate">
+                                        Produto &amp; Design
+                                    </span>
+                                </div>
+                                <span
+                                    class="font-label text-label-sm text-light-on-surface-variant shrink-0"
+                                    data-i18n="roleEditShort"
+                                >
+                                    Editar
+                                </span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container cursor-pointer"
+                            >
+                                <div class="flex items-center gap-gutter-sm min-w-0">
+                                    <span class="w-2 h-2 rounded-full bg-light-secondary shrink-0"></span>
+                                    <span class="font-body text-body-sm text-light-on-surface truncate">Jurídico</span>
+                                </div>
+                                <span
+                                    class="font-label text-label-sm text-light-on-surface-variant shrink-0"
+                                    data-i18n="roleReadShort"
+                                >
+                                    Leitura
+                                </span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container cursor-pointer"
+                            >
+                                <div class="flex items-center gap-gutter-sm min-w-0">
+                                    <span class="w-2 h-2 rounded-full bg-light-tertiary shrink-0"></span>
+                                    <span class="font-body text-body-sm text-light-on-surface truncate">
+                                        Marketing 2026
+                                    </span>
+                                </div>
+                                <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                                    Owner
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Storage Meter Card -->
+                <div
+                    class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm mt-gutter-lg"
+                >
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-md text-light-on-surface" data-i18n="storageTitle">
+                            Armazenamento
+                        </span>
+                        <span class="font-mono text-mono-sm text-light-secondary tabular-nums">24.8%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 25%"></div>
+                    </div>
+                    <p
+                        class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                        data-i18n="storageDetail"
+                    >
+                        12,4 GB de 50 GB
+                    </p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-i18n="storagePlan">
+                        Plano Pro + 15 GB Vitalício
+                    </p>
+                    <button
+                        id="btn-storage-upgrade"
+                        type="button"
+                        class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change"
+                    >
+                        <span data-design-text-token="label-md" data-i18n="upgradeBtn">Ampliar espaço</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Column -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <!-- Top Bar -->
+                <header
+                    class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md"
+                >
+                    <!-- Search -->
+                    <div class="flex-1 max-w-md relative">
+                        <span
+                            class="material-symbols-outlined text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-title-md"
+                        >
+                            search
+                        </span>
+                        <input
+                            id="search-input"
+                            type="search"
+                            placeholder="Buscar arquivos, pastas ou teams..."
+                            data-i18n-placeholder="searchPlaceholder"
+                            class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                        />
+                    </div>
+
+                    <!-- Right Controls: Language Switcher + New Folder + User -->
+                    <div class="flex items-center gap-gutter-md">
+                        <!-- pt-BR / en-US Switcher -->
+                        <div
+                            class="inline-flex items-center rounded bg-light-surface-container-low border border-light-outline-variant p-0.5"
+                            role="group"
+                            aria-label="Idioma"
+                        >
+                            <button
+                                type="button"
+                                id="lang-pt"
+                                class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm shadow-sm"
+                            >
+                                pt-BR
+                            </button>
+                            <button
+                                type="button"
+                                id="lang-en"
+                                class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface"
+                            >
+                                en-US
+                            </button>
+                        </div>
+
+                        <!-- Secondary Action: New Folder -->
+                        <!-- COMPONENT: button-secondary -->
+                        <button
+                            data-component-id="button-secondary"
+                            data-component-type="button"
+                            data-component-variant="secondary"
+                            type="button"
+                            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                                create_new_folder
+                            </span>
+                            <span data-design-text-token="label-lg" data-i18n="newFolderBtn">Nova pasta</span>
+                        </button>
+
+                        <!-- User Profile Pill -->
+                        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+                            <div
+                                class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md"
+                            >
+                                MC
+                            </div>
+                            <div class="hidden xl:block">
+                                <p class="font-label text-label-md text-light-on-surface leading-tight">Marina Costa</p>
+                                <p class="font-body text-body-sm text-light-on-surface-variant leading-tight">
+                                    marina@estudio.br
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Workspace Body: Browser + Right Inspector -->
+                <div class="flex-1 flex min-w-0">
+                    <!-- Center File Browser -->
+                    <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+                        <!-- Breadcrumb & Filter Chips -->
+                        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                            <div class="flex items-center gap-gutter-xs">
+                                <h1 class="font-headline text-headline-lg text-light-on-surface" data-i18n="pageTitle">
+                                    Meu Drive
+                                </h1>
+                                <span class="text-light-on-surface-variant">/</span>
+                                <span
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                    data-i18n="breadcrumbCurrent"
+                                >
+                                    Projetos 2026
+                                </span>
+                            </div>
+
+                            <!-- Type Filter Chips -->
+                            <div
+                                class="flex flex-wrap items-center gap-gutter-xs"
+                                role="tablist"
+                                aria-label="Filtrar por tipo"
+                            >
+                                <button
+                                    type="button"
+                                    data-filter="all"
+                                    class="filter-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md"
+                                >
+                                    <span data-i18n="filterAll">Todos</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-filter="doc"
+                                    class="filter-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low"
+                                >
+                                    <span>DOCX / PDF</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-filter="sheet"
+                                    class="filter-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low"
+                                >
+                                    <span>Excel / PPTX</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-filter="media"
+                                    class="filter-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low"
+                                >
+                                    <span data-i18n="filterMedia">Imagens &amp; Vídeos</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pinned Folders (Max 3, with custom icon & color) -->
+                        <section
+                            id="pinned-section"
+                            aria-labelledby="folders-heading"
+                            class="flex flex-col gap-gutter-sm"
+                        >
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-gutter-xs">
+                                    <span class="material-symbols-outlined text-light-primary text-title-md">
+                                        push_pin
+                                    </span>
+                                    <h2
+                                        id="folders-heading"
+                                        class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider"
+                                        data-i18n="foldersHeading"
+                                    >
+                                        Pastas fixadas (máx. 3)
+                                    </h2>
+                                </div>
+                                <span
+                                    class="font-body text-body-sm text-light-on-surface-variant"
+                                    data-i18n="contextHint"
+                                >
+                                    Clique com o botão direito para opções
+                                </span>
+                            </div>
+                            <div
+                                id="pinned-folders-grid"
+                                class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch"
+                            >
+                                <!-- Pinned 1: Contratos_2026 -->
+                                <div
+                                    role="button"
+                                    tabindex="0"
+                                    data-component-id="card-interactive-2"
+                                    data-component-type="card"
+                                    data-component-variant="interactive"
+                                    data-kind="folder"
+                                    data-id="folder-contratos"
+                                    data-name="Contratos_2026"
+                                    data-permission="owner"
+                                    class="context-target bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                >
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-sm min-w-0">
+                                            <div
+                                                class="folder-icon-badge w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"
+                                            >
+                                                <span class="material-symbols-outlined text-title-md">gavel</span>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <h3
+                                                    data-design-text-token="title-md"
+                                                    class="font-title text-title-md text-light-on-surface truncate"
+                                                >
+                                                    Contratos_2026
+                                                </h3>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+                                                >
+                                                    14 itens • 42,8 MB
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                            aria-label="Menu da pasta"
+                                        >
+                                            <span class="material-symbols-outlined text-title-md">more_vert</span>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-gutter-xs">
+                                        <span
+                                            class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                        >
+                                            Team: Jurídico
+                                        </span>
+                                        <span
+                                            class="material-symbols-outlined text-light-primary text-body-md"
+                                            title="Fixada"
+                                        >
+                                            push_pin
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Pinned 2: Campanha_Q1 -->
+                                <div
+                                    role="button"
+                                    tabindex="0"
+                                    data-component-id="card-interactive-2"
+                                    data-component-type="card"
+                                    data-component-variant="interactive"
+                                    data-kind="folder"
+                                    data-id="folder-campanha"
+                                    data-name="Campanha_Q1"
+                                    data-permission="edit"
+                                    class="context-target bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                >
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-sm min-w-0">
+                                            <div
+                                                class="folder-icon-badge w-10 h-10 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0"
+                                            >
+                                                <span class="material-symbols-outlined text-title-md">campaign</span>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <h3
+                                                    data-design-text-token="title-md"
+                                                    class="font-title text-title-md text-light-on-surface truncate"
+                                                >
+                                                    Campanha_Q1
+                                                </h3>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+                                                >
+                                                    28 itens • 184 MB
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                            aria-label="Menu da pasta"
+                                        >
+                                            <span class="material-symbols-outlined text-title-md">more_vert</span>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-gutter-xs">
+                                        <span
+                                            class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+                                            data-i18n="publicLinkBadge"
+                                        >
+                                            Link: Comentar
+                                        </span>
+                                        <span
+                                            class="material-symbols-outlined text-light-primary text-body-md"
+                                            title="Fixada"
+                                        >
+                                            push_pin
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Pinned 3: Financeiro_FY26 -->
+                                <div
+                                    role="button"
+                                    tabindex="0"
+                                    data-component-id="card-interactive-2"
+                                    data-component-type="card"
+                                    data-component-variant="interactive"
+                                    data-kind="folder"
+                                    data-id="folder-financeiro"
+                                    data-name="Financeiro_FY26"
+                                    data-permission="owner"
+                                    class="context-target bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                >
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-sm min-w-0">
+                                            <div
+                                                class="folder-icon-badge w-10 h-10 rounded bg-light-tertiary text-light-on-tertiary flex items-center justify-center shrink-0"
+                                            >
+                                                <span class="material-symbols-outlined text-title-md">
+                                                    account_balance
+                                                </span>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <h3
+                                                    data-design-text-token="title-md"
+                                                    class="font-title text-title-md text-light-on-surface truncate"
+                                                >
+                                                    Financeiro_FY26
+                                                </h3>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+                                                >
+                                                    9 itens • 18,2 MB
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                            aria-label="Menu da pasta"
+                                        >
+                                            <span class="material-symbols-outlined text-title-md">more_vert</span>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-gutter-xs">
+                                        <span
+                                            class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"
+                                            data-i18n="privateBadge"
+                                        >
+                                            Privado
+                                        </span>
+                                        <span
+                                            class="material-symbols-outlined text-light-primary text-body-md"
+                                            title="Fixada"
+                                        >
+                                            push_pin
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Unified Folders, Symlinks & Files Table -->
+                        <section
+                            id="main-browser-section"
+                            aria-labelledby="files-heading"
+                            class="flex flex-col gap-gutter-sm"
+                        >
+                            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                                <h2
+                                    id="files-heading"
+                                    class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider"
+                                    data-i18n="filesHeading"
+                                >
+                                    Pastas e Arquivos
+                                </h2>
+                                <div class="flex items-center gap-gutter-sm">
+                                    <label
+                                        for="sim-permission"
+                                        class="font-body text-body-sm text-light-on-surface-variant"
+                                        data-i18n="simPermLabel"
+                                    >
+                                        Permissão no menu:
+                                    </label>
+                                    <select
+                                        id="sim-permission"
+                                        class="rounded border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface py-1"
+                                    >
+                                        <option value="auto" selected>Por item (automático)</option>
+                                        <option value="owner">Simular: Owner</option>
+                                        <option value="edit">Simular: Editar</option>
+                                        <option value="comment">Simular: Comentar</option>
+                                        <option value="read">Simular: Leitura</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- COMPONENT: table-interactive -->
+                            <div
+                                id="workspace-drop-area"
+                                data-component-id="table-interactive"
+                                data-component-type="table"
+                                data-component-variant="interactive"
+                                class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden"
+                            >
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                                        <tr>
+                                            <th
+                                                scope="col"
+                                                aria-sort="none"
+                                                class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                <span data-design-text-token="label-md" data-i18n="colName">Nome</span>
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                <span data-design-text-token="label-md" data-i18n="colAccess">
+                                                    Acesso / Permissão
+                                                </span>
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                <span data-design-text-token="label-md" data-i18n="colSize">
+                                                    Tamanho
+                                                </span>
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                aria-sort="descending"
+                                                class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface"
+                                            >
+                                                <span data-design-text-token="label-md" data-i18n="colModified">
+                                                    Modificado
+                                                </span>
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                <span data-design-text-token="label-md" data-i18n="colActions">
+                                                    Ações
+                                                </span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="file-table-body" class="divide-y divide-light-outline-variant">
+                                        <!-- Folder Row 1: Custom Icon & Color -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                            data-type="folder"
+                                            data-kind="folder"
+                                            data-id="folder-clientes"
+                                            data-name="Arquivos_Clientes"
+                                            data-permission="owner"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <div
+                                                        class="folder-icon-badge w-8 h-8 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            work
+                                                        </span>
+                                                    </div>
+                                                    <div>
+                                                        <span
+                                                            data-design-text-token="body-md"
+                                                            class="font-body text-body-md text-light-on-surface font-semibold block"
+                                                        >
+                                                            Arquivos_Clientes
+                                                        </span>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            Pasta • 12 itens
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                                >
+                                                    Owner
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                64,0 MB
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                Hoje, 11:05
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Folder Symlink Row -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                            data-type="folder"
+                                            data-kind="folder"
+                                            data-symlink="true"
+                                            data-id="symlink-marketing"
+                                            data-name="Atalho_Marketing_2026"
+                                            data-permission="read"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <div
+                                                        class="folder-icon-badge w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 relative"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            folder_open
+                                                        </span>
+                                                    </div>
+                                                    <div>
+                                                        <div class="flex items-center gap-gutter-xs">
+                                                            <span
+                                                                data-design-text-token="body-md"
+                                                                class="font-body text-body-md text-light-on-surface font-semibold"
+                                                            >
+                                                                Atalho_Marketing_2026
+                                                            </span>
+                                                            <span
+                                                                class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-container text-light-primary font-mono text-mono-sm"
+                                                            >
+                                                                Link simbólico
+                                                            </span>
+                                                        </div>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            → /Teams/Marketing_2026
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"
+                                                >
+                                                    Leitura
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                —
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                Ontem, 09:40
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 1: DOCX -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer bg-light-surface-variant/30"
+                                            data-type="doc"
+                                            data-kind="file"
+                                            data-id="docx"
+                                            data-name="Proposta_Comercial_2026.docx"
+                                            data-permission="owner"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <span class="material-symbols-outlined text-light-primary">
+                                                        description
+                                                    </span>
+                                                    <div>
+                                                        <span
+                                                            data-design-text-token="body-md"
+                                                            class="font-body text-body-md text-light-on-surface font-semibold block"
+                                                        >
+                                                            Proposta_Comercial_2026.docx
+                                                        </span>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            DOCX
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                                >
+                                                    Owner • Team Produto
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                2,4 MB
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                Hoje, 14:20
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="preview-trigger inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-surface-container"
+                                                        data-preview="docx"
+                                                        aria-label="Pré-visualizar"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            visibility
+                                                        </span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- File Symlink Row: Excel -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                            data-type="sheet"
+                                            data-kind="file"
+                                            data-symlink="true"
+                                            data-id="xlsx"
+                                            data-name="Balanco_Financeiro_Q4.xlsx"
+                                            data-permission="comment"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <span class="material-symbols-outlined text-light-secondary">
+                                                        table_chart
+                                                    </span>
+                                                    <div>
+                                                        <div class="flex items-center gap-gutter-xs">
+                                                            <span
+                                                                data-design-text-token="body-md"
+                                                                class="font-body text-body-md text-light-on-surface font-semibold"
+                                                            >
+                                                                Balanco_Financeiro_Q4.xlsx
+                                                            </span>
+                                                            <span
+                                                                class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-container text-light-primary font-mono text-mono-sm"
+                                                            >
+                                                                Link simbólico
+                                                            </span>
+                                                        </div>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            → /Financeiro_FY26/Balanco_Q4.xlsx
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+                                                >
+                                                    Comentar
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                1,8 MB
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                Ontem, 18:05
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="preview-trigger inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-surface-container"
+                                                        data-preview="xlsx"
+                                                        aria-label="Pré-visualizar"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            visibility
+                                                        </span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 3: PDF -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                            data-type="doc"
+                                            data-kind="file"
+                                            data-id="pdf"
+                                            data-name="Contrato_Licenciamento_v3.pdf"
+                                            data-permission="edit"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <span class="material-symbols-outlined text-light-error">
+                                                        picture_as_pdf
+                                                    </span>
+                                                    <div>
+                                                        <span
+                                                            data-design-text-token="body-md"
+                                                            class="font-body text-body-md text-light-on-surface font-semibold block"
+                                                        >
+                                                            Contrato_Licenciamento_v3.pdf
+                                                        </span>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            PDF
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                                >
+                                                    Editar • Team Jurídico
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                4,1 MB
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                28 Dez
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="preview-trigger inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-surface-container"
+                                                        data-preview="pdf"
+                                                        aria-label="Pré-visualizar"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            visibility
+                                                        </span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 4: PPTX -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                            data-type="sheet"
+                                            data-kind="file"
+                                            data-id="pptx"
+                                            data-name="Pitch_Investidores_2026.pptx"
+                                            data-permission="read"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <span class="material-symbols-outlined text-light-tertiary">
+                                                        slideshow
+                                                    </span>
+                                                    <div>
+                                                        <span
+                                                            data-design-text-token="body-md"
+                                                            class="font-body text-body-md text-light-on-surface font-semibold block"
+                                                        >
+                                                            Pitch_Investidores_2026.pptx
+                                                        </span>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            PPTX
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"
+                                                >
+                                                    Leitura
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                12,6 MB
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                26 Dez
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="preview-trigger inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-surface-container"
+                                                        data-preview="pptx"
+                                                        aria-label="Pré-visualizar"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            visibility
+                                                        </span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 5: Image -->
+                                        <tr
+                                            class="file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                                            data-type="media"
+                                            data-kind="file"
+                                            data-id="img"
+                                            data-name="Campanha_Verao_Hero.jpg"
+                                            data-permission="owner"
+                                        >
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <div class="flex items-center gap-gutter-sm">
+                                                    <span class="material-symbols-outlined text-light-primary">
+                                                        image
+                                                    </span>
+                                                    <div>
+                                                        <span
+                                                            data-design-text-token="body-md"
+                                                            class="font-body text-body-md text-light-on-surface font-semibold block"
+                                                        >
+                                                            Campanha_Verao_Hero.jpg
+                                                        </span>
+                                                        <span
+                                                            class="font-mono text-mono-sm text-light-on-surface-variant"
+                                                        >
+                                                            JPG • 4K
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm">
+                                                <span
+                                                    class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                                                >
+                                                    Owner • Privado
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                6,4 MB
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                            >
+                                                24 Dez
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <div class="inline-flex items-center gap-gutter-xs">
+                                                    <button
+                                                        type="button"
+                                                        class="preview-trigger inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-surface-container"
+                                                        data-preview="img"
+                                                        aria-label="Pré-visualizar"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            visibility
+                                                        </span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                                        aria-label="Mais ações"
+                                                    >
+                                                        <span class="material-symbols-outlined text-title-md">
+                                                            more_vert
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <!-- Empty area below table for right-click context menu -->
+                                <div
+                                    id="empty-area-target"
+                                    class="px-gutter-md py-gutter-md bg-light-surface-container-low/50 border-t border-light-outline-variant text-center font-body text-body-sm text-light-on-surface-variant cursor-context-menu"
+                                    data-kind="empty"
+                                    data-permission="owner"
+                                >
+                                    Clique com o botão direito aqui (área vazia) para criar pasta, enviar arquivo ou
+                                    colar link simbólico
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Trash View (30-day auto-purge) -->
+                        <section id="trash-section" class="flex flex-col gap-gutter-md" hidden>
+                            <div
+                                class="bg-light-error-container text-light-on-error-container rounded-md p-gutter-md flex items-center justify-between gap-gutter-md"
+                            >
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="material-symbols-outlined">auto_delete</span>
+                                    <p class="font-body text-body-md">
+                                        Itens na Lixeira são excluídos permanentemente após
+                                        <strong>30 dias</strong>
+                                        da data de remoção.
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="px-gutter-md py-gutter-xs rounded bg-light-error text-light-on-error font-label text-label-md"
+                                >
+                                    Esvaziar lixeira
+                                </button>
+                            </div>
+                            <div
+                                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden"
+                            >
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                                        <tr>
+                                            <th
+                                                class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                Item excluído
+                                            </th>
+                                            <th
+                                                class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                Expiração automática
+                                            </th>
+                                            <th
+                                                class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant"
+                                            >
+                                                Ações
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="trash-table-body" class="divide-y divide-light-outline-variant">
+                                        <tr>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"
+                                            >
+                                                Rascunho_Orcamento_2025.xlsx
+                                            </td>
+                                            <td
+                                                class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-error tabular-nums"
+                                            >
+                                                Apaga em 18 dias
+                                            </td>
+                                            <td class="px-gutter-md py-gutter-sm text-right">
+                                                <button
+                                                    type="button"
+                                                    class="px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary"
+                                                >
+                                                    Restaurar
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </main>
+
+                    <!-- Right Inspector Drawer (Active File Details & Quick Preview) -->
+                    <aside
+                        class="w-80 shrink-0 bg-light-surface-container-lowest border-l border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg min-h-[1024px]"
+                        data-stitch-vh="min-h-[1024px]===min-h-screen"
+                    >
+                        <div class="flex items-start justify-between gap-gutter-sm">
+                            <div class="min-w-0">
+                                <span
+                                    class="font-label text-label-sm text-light-primary uppercase tracking-wider"
+                                    id="inspector-badge"
+                                >
+                                    DOCX
+                                </span>
+                                <h2
+                                    class="font-headline text-title-md text-light-on-surface truncate"
+                                    id="inspector-title"
+                                >
+                                    Proposta_Comercial_2026.docx
+                                </h2>
+                            </div>
+                        </div>
+
+                        <!-- Mini Preview Box -->
+                        <div
+                            class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm"
+                        >
+                            <div
+                                id="inspector-preview-box"
+                                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md min-h-36 flex flex-col justify-between"
+                            >
+                                <p class="font-headline text-label-lg text-light-on-surface">
+                                    Proposta Comercial — NuvemVault Enterprise
+                                </p>
+                                <p class="font-body text-body-sm text-light-on-surface-variant">
+                                    Escopo de migração de 2,4 TB com permissões por equipe e auditoria.
+                                </p>
+                                <span class="font-mono text-mono-sm text-light-secondary">
+                                    ✓ Verificado (Sem vírus)
+                                </span>
+                            </div>
+                            <button
+                                id="inspector-open-preview"
+                                type="button"
+                                class="w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change"
+                            >
+                                <span data-design-text-token="label-md" data-i18n="openPreviewBtn">
+                                    Abrir pré-visualização completa
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Permissions Summary -->
+                        <div class="flex flex-col gap-gutter-sm">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-label text-label-md text-light-on-surface" data-i18n="accessHeading">
+                                    Quem tem acesso
+                                </h3>
+                                <button
+                                    type="button"
+                                    id="inspector-share-btn"
+                                    class="font-label text-label-md text-light-primary hover:underline"
+                                    data-i18n="manageBtn"
+                                >
+                                    Gerenciar
+                                </button>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs">
+                                <div
+                                    class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low"
+                                >
+                                    <div class="flex items-center gap-gutter-sm">
+                                        <span class="material-symbols-outlined text-light-primary text-title-md">
+                                            workspaces
+                                        </span>
+                                        <div>
+                                            <p class="font-label text-label-md text-light-on-surface">
+                                                Produto &amp; Design
+                                            </p>
+                                            <p class="font-body text-body-sm text-light-on-surface-variant">
+                                                8 membros
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="font-label text-label-sm text-light-on-surface-variant">Editar</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low"
+                                >
+                                    <div class="flex items-center gap-gutter-sm">
+                                        <span class="material-symbols-outlined text-light-secondary text-title-md">
+                                            link
+                                        </span>
+                                        <div>
+                                            <p
+                                                class="font-label text-label-md text-light-on-surface"
+                                                data-i18n="publicLinkLabel"
+                                            >
+                                                Link público
+                                            </p>
+                                            <p
+                                                class="font-body text-body-sm text-light-on-surface-variant"
+                                                data-i18n="anyoneWithLink"
+                                            >
+                                                Qualquer pessoa com o link
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="font-label text-label-sm text-light-secondary">Leitura</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Metadata -->
+                        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+                            <h3 class="font-label text-label-md text-light-on-surface" data-i18n="detailsHeading">
+                                Detalhes
+                            </h3>
+                            <dl class="grid grid-cols-2 gap-y-gutter-xs font-body text-body-sm">
+                                <dt class="text-light-on-surface-variant" data-i18n="metaOwner">Proprietário</dt>
+                                <dd class="text-light-on-surface text-right">Marina Costa</dd>
+                                <dt class="text-light-on-surface-variant" data-i18n="metaSize">Tamanho</dt>
+                                <dd class="text-light-on-surface text-right font-mono tabular-nums" id="inspector-size">
+                                    2,4 MB
+                                </dd>
+                                <dt class="text-light-on-surface-variant" data-i18n="metaScan">Antivírus</dt>
+                                <dd class="text-light-secondary text-right font-label" data-i18n="metaClean">Limpo</dd>
+                            </dl>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 1: Multi-Format File Preview -->
+        <!-- COMPONENT: modal-standard -->
+        <dialog
+            id="preview-modal"
+            data-component-id="modal-standard"
+            data-component-type="modal"
+            data-component-variant="standard"
+            aria-labelledby="preview-modal-title"
+            class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-0 max-w-4xl w-full shadow-xl backdrop:bg-light-inverse-surface/50"
+        >
+            <header
+                class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant"
+            >
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span
+                        id="preview-modal-badge"
+                        class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-mono text-mono-sm"
+                    >
+                        DOCX
+                    </span>
+                    <h2
+                        id="preview-modal-title"
+                        data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-light-on-surface truncate"
+                    >
+                        Proposta_Comercial_2026.docx
+                    </h2>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                    <button
+                        type="button"
+                        id="preview-share-shortcut"
+                        class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container"
+                    >
+                        <span data-i18n="shareBtn">Compartilhar</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="close-preview-modal"
+                        aria-label="Close dialog"
+                        class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"
+                    >
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            </header>
+
+            <div
+                id="preview-modal-body"
+                class="p-gutter-lg bg-light-surface-container-low max-h-[716px] overflow-y-auto"
+                data-stitch-vh="max-h-[716px]===max-h-[70vh]"
+            >
+                <!-- Dynamic Preview Content injected by JS -->
+            </div>
+        </dialog>
+
+        <!-- MODAL 2: Share Modal (Public Link / Email / GitHub-style Teams) -->
+        <!-- COMPONENT: modal-standard -->
+        <dialog
+            id="share-modal"
+            data-component-id="modal-standard"
+            data-component-type="modal"
+            data-component-variant="standard"
+            aria-labelledby="share-modal-title"
+            class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-gutter-lg max-w-xl w-full shadow-xl backdrop:bg-light-inverse-surface/50"
+        >
+            <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+                <div>
+                    <h2
+                        id="share-modal-title"
+                        data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-light-on-surface"
+                    >
+                        Compartilhar
+                    </h2>
+                    <p
+                        id="share-modal-file"
+                        data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-light-on-surface-variant"
+                    >
+                        Proposta_Comercial_2026.docx
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="close-share-modal"
+                    aria-label="Close dialog"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"
+                >
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </header>
+
+            <!-- Share Tabs -->
+            <div
+                class="flex items-center gap-gutter-xs border-b border-light-outline-variant mb-gutter-md"
+                role="tablist"
+            >
+                <button
+                    type="button"
+                    data-share-tab="link"
+                    class="share-tab px-gutter-md py-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-md"
+                    data-i18n="tabPublicLink"
+                >
+                    Link público
+                </button>
+                <button
+                    type="button"
+                    data-share-tab="email"
+                    class="share-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md"
+                    data-i18n="tabEmail"
+                >
+                    Por e-mail
+                </button>
+                <button
+                    type="button"
+                    data-share-tab="teams"
+                    class="share-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md"
+                    data-i18n="tabTeams"
+                >
+                    Teams (Equipes)
+                </button>
+            </div>
+
+            <!-- Tab 1: Public Link -->
+            <div id="share-panel-link" class="share-panel flex flex-col gap-gutter-md mb-gutter-lg">
+                <div
+                    class="flex items-center justify-between p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant"
+                >
+                    <div>
+                        <p class="font-label text-label-lg text-light-on-surface" data-i18n="anyoneWithLink">
+                            Qualquer pessoa com o link
+                        </p>
+                        <p class="font-body text-body-sm text-light-on-surface-variant" data-i18n="linkHint">
+                            Defina o nível de permissão do link público
+                        </p>
+                    </div>
+                    <select
+                        aria-label="Permissão do link público"
+                        class="rounded border-light-outline-variant bg-light-surface-container-lowest text-body-md font-label text-light-on-surface"
+                    >
+                        <option value="read">Leitura / Visualização</option>
+                        <option value="comment">Comentar</option>
+                        <option value="edit">Editar</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                    <input
+                        type="text"
+                        readonly
+                        value="https://nuvemvault.app/s/k9x2-proposta-2026"
+                        class="flex-1 rounded bg-light-surface-container-low border-light-outline-variant font-mono text-mono-sm text-light-on-surface"
+                    />
+                    <button
+                        type="button"
+                        id="copy-link-btn"
+                        class="px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-90"
+                    >
+                        <span data-i18n="copyLinkBtn">Copiar link</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Email Invite -->
+            <div id="share-panel-email" class="share-panel flex flex-col gap-gutter-md mb-gutter-lg" hidden>
+                <div class="flex items-center gap-gutter-sm">
+                    <input
+                        type="email"
+                        placeholder="colega@empresa.com.br"
+                        class="flex-1 rounded border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface"
+                    />
+                    <select
+                        aria-label="Permissão por e-mail"
+                        class="rounded border-light-outline-variant bg-light-surface-container-lowest text-body-md font-label text-light-on-surface"
+                    >
+                        <option>Leitura</option>
+                        <option>Comentar</option>
+                        <option>Editar</option>
+                        <option>Owner</option>
+                    </select>
+                    <button
+                        type="button"
+                        class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md"
+                        data-i18n="inviteBtn"
+                    >
+                        Convidar
+                    </button>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low">
+                        <span class="font-body text-body-md text-light-on-surface">lucas.almeida@cliente.com.br</span>
+                        <span class="font-label text-label-sm text-light-primary">Comentar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: GitHub-style Teams -->
+            <div id="share-panel-teams" class="share-panel flex flex-col gap-gutter-md mb-gutter-lg" hidden>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-i18n="teamsExplain">
+                    Adicione ou remova um Team inteiro sem precisar convidar cada usuário individualmente.
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                    <select
+                        aria-label="Selecionar Team"
+                        class="flex-1 rounded border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface"
+                    >
+                        <option>Marketing 2026 (5 membros)</option>
+                        <option>Engenharia Backend (12 membros)</option>
+                    </select>
+                    <select
+                        aria-label="Permissão do Team"
+                        class="rounded border-light-outline-variant bg-light-surface-container-lowest text-body-md font-label text-light-on-surface"
+                    >
+                        <option>Leitura</option>
+                        <option>Comentar</option>
+                        <option selected>Editar</option>
+                        <option>Owner</option>
+                    </select>
+                    <button
+                        type="button"
+                        class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md"
+                        data-i18n="addTeamBtn"
+                    >
+                        Vincular Team
+                    </button>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                    <div
+                        class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant"
+                    >
+                        <div>
+                            <p class="font-label text-label-md text-light-on-surface">Produto &amp; Design</p>
+                            <p class="font-body text-body-sm text-light-on-surface-variant">8 membros ativos</p>
+                        </div>
+                        <span
+                            class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm"
+                        >
+                            Editar
+                        </span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant"
+                    >
+                        <div>
+                            <p class="font-label text-label-md text-light-on-surface">Jurídico</p>
+                            <p class="font-body text-body-sm text-light-on-surface-variant">4 membros ativos</p>
+                        </div>
+                        <span
+                            class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"
+                        >
+                            Leitura
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <footer
+                class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant"
+            >
+                <button
+                    type="button"
+                    id="save-share-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+                >
+                    <span data-design-text-token="label-lg" data-i18n="doneBtn">Concluir</span>
+                </button>
+            </footer>
+        </dialog>
+
+        <!-- FLOATING CONTEXT MENU (Varies by File / Folder / Empty Area & Permission) -->
+        <div
+            id="context-menu"
+            role="menu"
+            hidden
+            class="fixed z-50 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-xl py-gutter-xs"
+        >
+            <div
+                class="px-gutter-md py-gutter-xs border-b border-light-outline-variant flex items-center justify-between gap-gutter-xs"
+            >
+                <span id="ctx-target-label" class="font-label text-label-sm text-light-on-surface truncate">Item</span>
+                <span
+                    id="ctx-perm-badge"
+                    class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-mono text-mono-sm shrink-0"
+                >
+                    Owner
+                </span>
+            </div>
+            <div id="context-menu-items" class="py-gutter-xs flex flex-col"></div>
+        </div>
+
+        <!-- MODAL 3: Customize Folder Icon & Color -->
+        <!-- COMPONENT: modal-standard -->
+        <dialog
+            id="customize-folder-modal"
+            data-component-id="modal-standard"
+            data-component-type="modal"
+            data-component-variant="standard"
+            aria-labelledby="customize-folder-title"
+            class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-gutter-lg max-w-md w-full shadow-xl backdrop:bg-light-inverse-surface/50"
+        >
+            <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+                <div>
+                    <h2
+                        id="customize-folder-title"
+                        data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-light-on-surface"
+                    >
+                        Personalizar pasta
+                    </h2>
+                    <p
+                        id="customize-folder-name"
+                        data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-light-on-surface-variant"
+                    >
+                        Contratos_2026
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="close-customize-modal"
+                    aria-label="Fechar"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"
+                >
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+                <div>
+                    <p class="font-label text-label-md text-light-on-surface mb-gutter-xs">Ícone da pasta</p>
+                    <div id="folder-icon-picker" class="grid grid-cols-4 gap-gutter-xs">
+                        <button
+                            type="button"
+                            data-icon="folder"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">folder</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="gavel"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">gavel</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="campaign"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">campaign</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="account_balance"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">account_balance</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="work"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">work</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="code"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">code</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="photo_library"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">photo_library</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-icon="lock"
+                            class="icon-opt p-gutter-sm rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low"
+                        >
+                            <span class="material-symbols-outlined">lock</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="font-label text-label-md text-light-on-surface mb-gutter-xs">Cor da pasta</p>
+                    <div id="folder-color-picker" class="grid grid-cols-6 gap-gutter-xs">
+                        <button
+                            type="button"
+                            data-color="bg-light-primary text-light-on-primary"
+                            class="color-opt h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center"
+                            aria-label="Azul Primário"
+                        >
+                            <span class="material-symbols-outlined text-body-md">check</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-color="bg-light-secondary text-light-on-secondary"
+                            class="color-opt h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center"
+                            aria-label="Esmeralda"
+                        ></button>
+                        <button
+                            type="button"
+                            data-color="bg-light-tertiary text-light-on-tertiary"
+                            class="color-opt h-9 rounded bg-light-tertiary text-light-on-tertiary flex items-center justify-center"
+                            aria-label="Terracota"
+                        ></button>
+                        <button
+                            type="button"
+                            data-color="bg-light-primary-container text-light-on-primary-container"
+                            class="color-opt h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center"
+                            aria-label="Cobalto"
+                        ></button>
+                        <button
+                            type="button"
+                            data-color="bg-light-secondary-container text-light-on-secondary-container"
+                            class="color-opt h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"
+                            aria-label="Menta"
+                        ></button>
+                        <button
+                            type="button"
+                            data-color="bg-light-error-container text-light-on-error-container"
+                            class="color-opt h-9 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center"
+                            aria-label="Rubi"
+                        ></button>
+                    </div>
+                </div>
+            </div>
+
+            <footer
+                class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant"
+            >
+                <button
+                    type="button"
+                    id="cancel-customize-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    id="apply-customize-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container"
+                >
+                    Aplicar
+                </button>
+            </footer>
+        </dialog>
+
+        <!-- MODAL 4: Move to Folder (Interactive Tree) -->
+        <!-- COMPONENT: modal-standard -->
+        <dialog
+            id="move-modal"
+            data-component-id="modal-standard"
+            data-component-type="modal"
+            data-component-variant="standard"
+            aria-labelledby="move-modal-title"
+            class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-gutter-lg max-w-md w-full shadow-xl backdrop:bg-light-inverse-surface/50"
+        >
+            <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+                <div>
+                    <h2
+                        id="move-modal-title"
+                        data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-light-on-surface"
+                    >
+                        Mover item
+                    </h2>
+                    <p
+                        id="move-modal-item"
+                        data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-light-on-surface-variant"
+                    >
+                        Selecione a pasta de destino na árvore
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="close-move-modal"
+                    aria-label="Fechar"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"
+                >
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </header>
+
+            <div
+                id="folder-tree"
+                class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-sm max-h-64 overflow-y-auto flex flex-col gap-gutter-xs mb-gutter-md"
+            >
+                <button
+                    type="button"
+                    data-tree-path="/Meu Drive"
+                    class="tree-node w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-variant text-light-primary font-label text-label-md text-left"
+                >
+                    <span class="material-symbols-outlined text-title-md">folder_open</span>
+                    <span>Meu Drive</span>
+                </button>
+
+                <div class="pl-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                        <button
+                            type="button"
+                            class="tree-toggle w-6 h-6 rounded hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant"
+                            aria-label="Expandir"
+                        >
+                            <span class="material-symbols-outlined text-body-md">expand_more</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Contratos_2026"
+                            class="tree-node flex-1 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-md text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-primary text-title-md">gavel</span>
+                            <span>Contratos_2026</span>
+                        </button>
+                    </div>
+                    <div class="tree-children pl-gutter-lg flex flex-col gap-gutter-xs">
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Contratos_2026/2026_Q1"
+                            class="tree-node w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-sm text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-on-surface-variant text-body-md">
+                                folder
+                            </span>
+                            <span>2026_Q1</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Contratos_2026/Assinados"
+                            class="tree-node w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-sm text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-on-surface-variant text-body-md">
+                                folder
+                            </span>
+                            <span>Assinados</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-xs">
+                        <button
+                            type="button"
+                            class="tree-toggle w-6 h-6 rounded hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant"
+                            aria-label="Expandir"
+                        >
+                            <span class="material-symbols-outlined text-body-md">chevron_right</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Campanha_Q1"
+                            class="tree-node flex-1 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-md text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-secondary text-title-md">campaign</span>
+                            <span>Campanha_Q1</span>
+                        </button>
+                    </div>
+                    <div class="tree-children pl-gutter-lg flex flex-col gap-gutter-xs" hidden>
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Campanha_Q1/Midia_Bruta"
+                            class="tree-node w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-sm text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-on-surface-variant text-body-md">
+                                folder
+                            </span>
+                            <span>Midia_Bruta</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-xs pl-6">
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Financeiro_FY26"
+                            class="tree-node flex-1 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-md text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-tertiary text-title-md">
+                                account_balance
+                            </span>
+                            <span>Financeiro_FY26</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-gutter-xs pl-6">
+                        <button
+                            type="button"
+                            data-tree-path="/Meu Drive/Arquivos_Clientes"
+                            class="tree-node flex-1 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container text-light-on-surface font-body text-body-md text-left"
+                        >
+                            <span class="material-symbols-outlined text-light-primary text-title-md">work</span>
+                            <span>Arquivos_Clientes</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="font-mono text-mono-sm text-light-on-surface-variant mb-gutter-md">
+                Destino:
+                <strong id="move-selected-path" class="text-light-primary">/Meu Drive</strong>
+            </p>
+
+            <footer
+                class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant"
+            >
+                <button
+                    type="button"
+                    id="cancel-move-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    id="confirm-move-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container"
+                >
+                    Mover para cá
+                </button>
+            </footer>
+        </dialog>
+
+        <!-- MODAL 5: Delete Confirmation (Moves to Trash, 30-day auto-purge) -->
+        <!-- COMPONENT: modal-alert -->
+        <dialog
+            id="delete-confirm-modal"
+            role="alertdialog"
+            data-component-id="modal-alert"
+            data-component-type="modal"
+            data-component-variant="alert"
+            aria-labelledby="delete-modal-title"
+            class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-gutter-lg max-w-md w-full shadow-xl backdrop:bg-light-inverse-surface/50"
+        >
+            <div class="flex items-start gap-gutter-md mb-gutter-md">
+                <div
+                    class="w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0"
+                >
+                    <span class="material-symbols-outlined">delete_outline</span>
+                </div>
+                <div>
+                    <h2
+                        id="delete-modal-title"
+                        data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-light-on-surface"
+                    >
+                        Mover para a Lixeira?
+                    </h2>
+                    <p
+                        id="delete-modal-desc"
+                        data-design-text-token="body-md"
+                        class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs"
+                    >
+                        O item
+                        <strong id="delete-item-name" class="text-light-on-surface">item</strong>
+                        será enviado para a Lixeira e excluído permanentemente após
+                        <strong>30 dias</strong>
+                        .
+                    </p>
+                </div>
+            </div>
+
+            <footer
+                class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant"
+            >
+                <button
+                    type="button"
+                    id="cancel-delete-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    id="confirm-delete-modal"
+                    class="px-gutter-md py-gutter-sm rounded bg-light-error text-light-on-error font-label text-label-md hover:opacity-90"
+                >
+                    Mover para Lixeira
+                </button>
+            </footer>
+        </dialog>
+
+        <script
+            data-stitch-original-script="c7a1d207f1da2324===../../images/brand_shoot_preview.jpg|||c7a1d207f1da2324===../../images/brand_shoot_preview.jpg|||47ae4fd088f893a5===../../images/product_demo_thumb.jpg|||47ae4fd088f893a5===../../images/product_demo_thumb.jpg"
+        >
+            (function () {
+                const previews = {
+                    docx: {
+                        badge: 'DOCX',
+                        title: 'Proposta_Comercial_2026.docx',
+                        size: '2,4 MB',
+                        mini: '<p class="font-headline text-label-lg text-light-on-surface">Proposta Comercial — NuvemVault Enterprise</p><p class="font-body text-body-sm text-light-on-surface-variant">Escopo de migração de 2,4 TB com permissões por equipe e auditoria.</p><span class="font-mono text-mono-sm text-light-secondary">✓ Verificado (Sem vírus)</span>',
+                        html: `
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl max-w-2xl mx-auto shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Página 1 de 4 • DOCX Render</span>
+                <span class="font-label text-label-sm text-light-secondary">Somente leitura</span>
+              </div>
+              <h3 class="font-headline text-headline-lg text-light-on-surface">Proposta Comercial — Migração Cloud 2026</h3>
+              <p class="font-body text-body-md text-light-on-surface">Este documento detalha o plano de implantação do NuvemVault para 45 colaboradores com controle de acesso baseado em Teams e armazenamento vitalício adicional.</p>
+              <div class="bg-light-surface-container-low rounded p-gutter-md font-mono text-mono-sm text-light-on-surface">
+                1. Armazenamento Base: Plano Business (500 GB)<br>
+                2. Adicional Vitalício: +50 GB (Desconto Progressivo 25%)<br>
+                3. Teams configurados: Produto, Jurídico, Marketing
+              </div>
+            </div>
+          `,
+                    },
+                    xlsx: {
+                        badge: 'XLSX',
+                        title: 'Balanco_Financeiro_Q4.xlsx',
+                        size: '1,8 MB',
+                        mini: '<p class="font-headline text-label-lg text-light-on-surface">Planilha Q4 • 3 abas</p><p class="font-mono text-mono-sm text-light-on-surface-variant">Receita: R$ 184.200,00</p><span class="font-mono text-mono-sm text-light-secondary">✓ Fórmulas validadas</span>',
+                        html: `
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="bg-light-surface-container px-gutter-md py-gutter-xs border-b border-light-outline-variant flex items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant">
+                <span>fx =SUM(B2:B4)</span>
+                <span>Aba: Resumo_Q4</span>
+              </div>
+              <table class="w-full text-left border-collapse font-mono text-mono-sm">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr><th class="p-gutter-sm border-r border-light-outline-variant">Categoria</th><th class="p-gutter-sm border-r border-light-outline-variant">Outubro</th><th class="p-gutter-sm border-r border-light-outline-variant">Novembro</th><th class="p-gutter-sm">Dezembro</th></tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant tabular-nums">
+                  <tr><td class="p-gutter-sm border-r border-light-outline-variant font-body">Assinaturas Mensais</td><td class="p-gutter-sm border-r border-light-outline-variant">R$ 42.100</td><td class="p-gutter-sm border-r border-light-outline-variant">R$ 48.500</td><td class="p-gutter-sm">R$ 53.900</td></tr>
+                  <tr><td class="p-gutter-sm border-r border-light-outline-variant font-body">Pacotes Vitalícios</td><td class="p-gutter-sm border-r border-light-outline-variant">R$ 11.400</td><td class="p-gutter-sm border-r border-light-outline-variant">R$ 13.800</td><td class="p-gutter-sm">R$ 14.500</td></tr>
+                  <tr class="bg-light-surface-variant/30 font-semibold"><td class="p-gutter-sm border-r border-light-outline-variant font-body">Total Bruto</td><td class="p-gutter-sm border-r border-light-outline-variant">R$ 53.500</td><td class="p-gutter-sm border-r border-light-outline-variant">R$ 62.300</td><td class="p-gutter-sm">R$ 68.400</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+                    },
+                    pdf: {
+                        badge: 'PDF',
+                        title: 'Contrato_Licenciamento_v3.pdf',
+                        size: '4,1 MB',
+                        mini: '<p class="font-headline text-label-lg text-light-on-surface">Contrato PDF • 12 páginas</p><p class="font-body text-body-sm text-light-on-surface-variant">Assinado digitalmente • SLA 99,9%</p><span class="font-mono text-mono-sm text-light-secondary">✓ Verificado</span>',
+                        html: `
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl max-w-2xl mx-auto flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF Viewer • Página 1 / 12</span>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Assinatura Válida</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-surface">CLÁUSULA 4ª — PRIVACIDADE E ARMAZENAMENTO</h3>
+              <p class="font-body text-body-md text-light-on-surface">Os arquivos armazenados na infraestrutura NuvemVault são criptografados em repouso e submetidos a verificação automática de integridade e antivírus sob demanda do administrador.</p>
+            </div>
+          `,
+                    },
+                    pptx: {
+                        badge: 'PPTX',
+                        title: 'Pitch_Investidores_2026.pptx',
+                        size: '12,6 MB',
+                        mini: '<p class="font-headline text-label-lg text-light-on-surface">Deck PPTX • 14 slides</p><p class="font-body text-body-sm text-light-on-surface-variant">Slide 1: Crescimento &amp; Armazenamento</p><span class="font-mono text-mono-sm text-light-primary">Link: Comentar</span>',
+                        html: `
+            <div class="bg-light-primary text-light-on-primary rounded-md p-gutter-xl aspect-video flex flex-col justify-between">
+              <span class="font-mono text-mono-sm opacity-80">SLIDE 01 / 14 • NUVEMVAULT</span>
+              <div>
+                <h3 class="font-display text-display-lg-mobile">Armazenamento previsível para equipes modernas</h3>
+                <p class="font-body text-body-md opacity-90 mt-gutter-sm">Planos mensais flexíveis + pacotes vitalícios com desconto por volume.</p>
+              </div>
+              <span class="font-label text-label-sm opacity-80">Apresentação Q1 2026</span>
+            </div>
+          `,
+                    },
+                    img: {
+                        badge: 'JPG',
+                        title: 'Campanha_Verao_Hero.jpg',
+                        size: '6,4 MB',
+                        mini: '<img src="images/image_1.png" alt="Preview da campanha" class="w-full h-24 object-cover rounded-sm">',
+                        html: `
+            <div class="flex flex-col gap-gutter-sm items-center">
+              <img src="images/image_1.png" alt="Campanha Verao Hero" class="w-full max-h-[55vh] object-contain rounded-md border border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">3840 × 2160 px • sRGB • 6,4 MB</span>
+            </div>
+          `,
+                    },
+                    video: {
+                        badge: 'MP4',
+                        title: 'Demo_Produto_v2.mp4',
+                        size: '48,2 MB',
+                        mini: '<img src="images/image_2.png" alt="Thumbnail do vídeo" class="w-full h-24 object-cover rounded-sm">',
+                        html: `
+            <div class="bg-light-inverse-surface text-light-inverse-on-surface rounded-md overflow-hidden">
+              <div class="relative">
+                <img src="images/image_2.png" alt="Video player" class="w-full max-h-[50vh] object-cover opacity-90">
+                <button type="button" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-lg">
+                  <span class="material-symbols-outlined text-headline-lg">play_arrow</span>
+                </button>
+              </div>
+              <div class="px-gutter-md py-gutter-sm flex items-center justify-between font-mono text-mono-sm">
+                <span>01:14 / 03:42</span>
+                <span>1080p HD • Streaming</span>
+              </div>
+            </div>
+          `,
+                    },
+                };
+
+                const i18n = {
+                    'pt-BR': {
+                        uploadBtn: 'Enviar arquivo',
+                        navMyDrive: 'Meu Drive',
+                        navShared: 'Compartilhados',
+                        navTeams: 'Teams',
+                        navRecent: 'Recentes',
+                        navTrash: 'Lixeira',
+                        teamsHeading: 'Meus Teams',
+                        roleEditShort: 'Editar',
+                        roleReadShort: 'Leitura',
+                        storageTitle: 'Armazenamento',
+                        storageDetail: '12,4 GB de 50 GB',
+                        storagePlan: 'Plano Pro + 15 GB Vitalício',
+                        upgradeBtn: 'Ampliar espaço',
+                        searchPlaceholder: 'Buscar arquivos, pastas ou teams...',
+                        newFolderBtn: 'Nova pasta',
+                        pageTitle: 'Meu Drive',
+                        breadcrumbCurrent: 'Projetos 2026',
+                        filterAll: 'Todos',
+                        filterMedia: 'Imagens & Vídeos',
+                        foldersHeading: 'Pastas fixadas (máx. 3)',
+                        filesHeading: 'Pastas e Arquivos',
+                        previewHint: 'Clique em um arquivo para pré-visualizar',
+                        colName: 'Nome',
+                        colAccess: 'Acesso / Permissão',
+                        colSize: 'Tamanho',
+                        colModified: 'Modificado',
+                        colActions: 'Ações',
+                        openPreviewBtn: 'Abrir pré-visualização completa',
+                        accessHeading: 'Quem tem acesso',
+                        manageBtn: 'Gerenciar',
+                        publicLinkLabel: 'Link público',
+                        anyoneWithLink: 'Qualquer pessoa com o link',
+                        detailsHeading: 'Detalhes',
+                        metaOwner: 'Proprietário',
+                        metaSize: 'Tamanho',
+                        metaScan: 'Antivírus',
+                        metaClean: 'Limpo',
+                        shareBtn: 'Compartilhar',
+                        tabPublicLink: 'Link público',
+                        tabEmail: 'Por e-mail',
+                        tabTeams: 'Teams (Equipes)',
+                        copyLinkBtn: 'Copiar link',
+                        inviteBtn: 'Convidar',
+                        addTeamBtn: 'Vincular Team',
+                        doneBtn: 'Concluir',
+                        privateBadge: 'Privado',
+                    },
+                    'en-US': {
+                        uploadBtn: 'Upload file',
+                        navMyDrive: 'My Drive',
+                        navShared: 'Shared with me',
+                        navTeams: 'Teams',
+                        navRecent: 'Recent',
+                        navTrash: 'Trash',
+                        teamsHeading: 'My Teams',
+                        roleEditShort: 'Edit',
+                        roleReadShort: 'Read',
+                        storageTitle: 'Storage',
+                        storageDetail: '12.4 GB of 50 GB',
+                        storagePlan: 'Pro Plan + 15 GB Lifetime',
+                        upgradeBtn: 'Upgrade storage',
+                        searchPlaceholder: 'Search files, folders or teams...',
+                        newFolderBtn: 'New folder',
+                        pageTitle: 'My Drive',
+                        breadcrumbCurrent: 'Projects 2026',
+                        filterAll: 'All',
+                        filterMedia: 'Images & Videos',
+                        foldersHeading: 'Pinned folders (max 3)',
+                        filesHeading: 'Folders & Files',
+                        previewHint: 'Click any file to preview',
+                        colName: 'Name',
+                        colAccess: 'Access / Permission',
+                        colSize: 'Size',
+                        colModified: 'Modified',
+                        colActions: 'Actions',
+                        openPreviewBtn: 'Open full preview',
+                        accessHeading: 'Who has access',
+                        manageBtn: 'Manage',
+                        publicLinkLabel: 'Public link',
+                        anyoneWithLink: 'Anyone with the link',
+                        detailsHeading: 'Details',
+                        metaOwner: 'Owner',
+                        metaSize: 'Size',
+                        metaScan: 'Antivirus',
+                        metaClean: 'Clean',
+                        shareBtn: 'Share',
+                        tabPublicLink: 'Public link',
+                        tabEmail: 'By email',
+                        tabTeams: 'Teams',
+                        copyLinkBtn: 'Copy link',
+                        inviteBtn: 'Invite',
+                        addTeamBtn: 'Add Team',
+                        doneBtn: 'Done',
+                        privateBadge: 'Private',
+                    },
+                };
+
+                let currentFileId = 'docx';
+                let activeContextTarget = null;
+                let selectedFolderIcon = 'folder';
+                let selectedFolderColor = 'bg-light-primary text-light-on-primary';
+
+                const previewModal = document.getElementById('preview-modal');
+                const shareModal = document.getElementById('share-modal');
+                const contextMenu = document.getElementById('context-menu');
+                const customizeModal = document.getElementById('customize-folder-modal');
+                const moveModal = document.getElementById('move-modal');
+                const deleteModal = document.getElementById('delete-confirm-modal');
+
+                function selectFile(id) {
+                    currentFileId = id;
+                    const item = previews[id];
+                    if (!item) return;
+                    document.getElementById('inspector-badge').textContent = item.badge;
+                    document.getElementById('inspector-title').textContent = item.title;
+                    document.getElementById('inspector-size').textContent = item.size;
+                    document.getElementById('inspector-preview-box').innerHTML = item.mini;
+                    document.querySelectorAll('.file-row').forEach((r) => {
+                        r.classList.toggle('bg-light-surface-variant/30', r.dataset.id === id);
+                    });
+                }
+
+                function openPreview(id) {
+                    if (!previews[id]) return;
+                    selectFile(id);
+                    const item = previews[id];
+                    document.getElementById('preview-modal-badge').textContent = item.badge;
+                    document.getElementById('preview-modal-title').textContent = item.title;
+                    document.getElementById('preview-modal-body').innerHTML = item.html;
+                    previewModal.showModal();
+                }
+
+                function openShare(fileName) {
+                    document.getElementById('share-modal-file').textContent = fileName;
+                    shareModal.showModal();
+                }
+
+                // Dynamic Context Menu Builder
+                const permLabels = { owner: 'Owner', edit: 'Editar', comment: 'Comentar', read: 'Leitura' };
+
+                function getEffectivePermission(target) {
+                    const sim = document.getElementById('sim-permission').value;
+                    if (sim !== 'auto') return sim;
+                    return target.dataset.permission || 'owner';
+                }
+
+                function createSymlinkRow(target) {
+                    const tbody = document.getElementById('file-table-body');
+                    const name = target.dataset.name || 'Item';
+                    const kind = target.dataset.kind || 'file';
+                    const tr = document.createElement('tr');
+                    tr.className =
+                        'file-row context-target hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer';
+                    tr.dataset.type = kind === 'folder' ? 'folder' : 'doc';
+                    tr.dataset.kind = kind;
+                    tr.dataset.symlink = 'true';
+                    tr.dataset.id = 'symlink-' + Date.now();
+                    tr.dataset.name = 'Atalho_' + name;
+                    tr.dataset.permission = 'edit';
+                    tr.innerHTML = `
+          <td class="px-gutter-md py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="folder-icon-badge w-8 h-8 rounded bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md">${kind === 'folder' ? 'folder_open' : 'link'}</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-body text-body-md text-light-on-surface font-semibold">Atalho_${name}</span>
+                  <span class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-container text-light-primary font-mono text-mono-sm">Link simbólico</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">→ /Meu Drive/${name}</span>
+              </div>
+            </div>
+          </td>
+          <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">Editar</span></td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Agora</td>
+          <td class="px-gutter-md py-gutter-sm text-right">
+            <button type="button" class="context-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container" aria-label="Mais ações">
+              <span class="material-symbols-outlined text-title-md">more_vert</span>
+            </button>
+          </td>
+        `;
+                    tbody.prepend(tr);
+                    bindRowEvents(tr);
+                }
+
+                function buildContextMenuItems(kind, perm, target) {
+                    const items = [];
+                    if (kind === 'empty') {
+                        if (perm === 'owner' || perm === 'edit') {
+                            items.push({ icon: 'create_new_folder', label: 'Nova pasta aqui', action: () => {} });
+                            items.push({ icon: 'upload_file', label: 'Enviar arquivo aqui', action: () => {} });
+                            items.push({
+                                icon: 'add_link',
+                                label: 'Colar link simbólico',
+                                action: () =>
+                                    createSymlinkRow({ dataset: { name: 'Pasta_Referencia', kind: 'folder' } }),
+                            });
+                        } else {
+                            items.push({ icon: 'info', label: 'Somente visualização nesta pasta', disabled: true });
+                        }
+                        items.push({ icon: 'refresh', label: 'Atualizar listagem', action: () => {} });
+                        return items;
+                    }
+
+                    if (kind === 'folder') {
+                        items.push({ icon: 'folder_open', label: 'Abrir pasta', action: () => {} });
+                        if (perm === 'owner' || perm === 'edit') {
+                            items.push({
+                                icon: 'palette',
+                                label: 'Personalizar ícone e cor',
+                                action: () => openCustomizeModal(target),
+                            });
+                            items.push({
+                                icon: 'drive_file_move',
+                                label: 'Mover para...',
+                                action: () => openMoveModal(target),
+                            });
+                            items.push({
+                                icon: 'add_link',
+                                label: 'Criar link simbólico',
+                                action: () => createSymlinkRow(target),
+                            });
+                        }
+                        if (perm === 'comment') {
+                            items.push({ icon: 'comment', label: 'Comentar na pasta', action: () => {} });
+                            items.push({
+                                icon: 'add_link',
+                                label: 'Criar link simbólico',
+                                action: () => createSymlinkRow(target),
+                            });
+                        }
+                        if (perm === 'owner' || perm === 'edit') {
+                            items.push({
+                                icon: 'share',
+                                label: 'Compartilhar',
+                                action: () => openShare(target.dataset.name),
+                            });
+                        }
+                        if (perm === 'owner') {
+                            items.push({
+                                icon: 'delete',
+                                label: 'Excluir (Lixeira)',
+                                danger: true,
+                                action: () => openDeleteModal(target),
+                            });
+                        }
+                        return items;
+                    }
+
+                    // File
+                    items.push({
+                        icon: 'visibility',
+                        label: 'Pré-visualizar',
+                        action: () => openPreview(target.dataset.id),
+                    });
+                    items.push({ icon: 'download', label: 'Baixar arquivo', action: () => {} });
+                    if (perm === 'comment' || perm === 'edit' || perm === 'owner') {
+                        items.push({
+                            icon: 'comment',
+                            label: 'Comentar',
+                            action: () => openPreview(target.dataset.id),
+                        });
+                    }
+                    if (perm === 'edit' || perm === 'owner') {
+                        items.push({
+                            icon: 'drive_file_move',
+                            label: 'Mover para...',
+                            action: () => openMoveModal(target),
+                        });
+                        items.push({
+                            icon: 'add_link',
+                            label: 'Criar link simbólico',
+                            action: () => createSymlinkRow(target),
+                        });
+                    }
+                    if (perm === 'owner') {
+                        items.push({
+                            icon: 'share',
+                            label: 'Compartilhar',
+                            action: () => openShare(target.dataset.name),
+                        });
+                        items.push({
+                            icon: 'delete',
+                            label: 'Excluir (Lixeira)',
+                            danger: true,
+                            action: () => openDeleteModal(target),
+                        });
+                    }
+                    return items;
+                }
+
+                function showContextMenu(x, y, target) {
+                    activeContextTarget = target;
+                    const kind = target.dataset.kind || 'file';
+                    const perm = getEffectivePermission(target);
+                    const name = kind === 'empty' ? 'Área vazia' : target.dataset.name || 'Item';
+
+                    document.getElementById('ctx-target-label').textContent = name;
+                    document.getElementById('ctx-perm-badge').textContent = permLabels[perm] || perm;
+
+                    const container = document.getElementById('context-menu-items');
+                    container.innerHTML = '';
+                    buildContextMenuItems(kind, perm, target).forEach((opt) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.role = 'menuitem';
+                        btn.disabled = !!opt.disabled;
+                        btn.className = opt.danger
+                            ? 'w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-xs text-left font-body text-body-md text-light-error hover:bg-light-error-container/40'
+                            : opt.disabled
+                              ? 'w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-xs text-left font-body text-body-sm text-light-on-surface-variant opacity-60 cursor-not-allowed'
+                              : 'w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-xs text-left font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low';
+                        btn.innerHTML = `<span class="material-symbols-outlined text-title-md">${opt.icon}</span><span>${opt.label}</span>`;
+                        if (!opt.disabled) {
+                            btn.addEventListener('click', () => {
+                                contextMenu.hidden = true;
+                                opt.action();
+                            });
+                        }
+                        container.appendChild(btn);
+                    });
+
+                    contextMenu.hidden = false;
+                    const maxX = window.innerWidth - 270;
+                    const maxY = window.innerHeight - 280;
+                    contextMenu.style.left = Math.max(12, Math.min(x, maxX)) + 'px';
+                    contextMenu.style.top = Math.max(12, Math.min(y, maxY)) + 'px';
+                }
+
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('#context-menu') && !e.target.closest('.context-btn')) {
+                        contextMenu.hidden = true;
+                    }
+                });
+
+                function bindRowEvents(el) {
+                    el.addEventListener('contextmenu', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        showContextMenu(e.clientX, e.clientY, el);
+                    });
+                    const btn = el.querySelector('.context-btn');
+                    if (btn) {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const rect = btn.getBoundingClientRect();
+                            showContextMenu(rect.left - 200, rect.bottom + 4, el);
+                        });
+                    }
+                    if (el.classList.contains('file-row')) {
+                        el.addEventListener('click', (e) => {
+                            if (e.target.closest('button')) return;
+                            selectFile(el.dataset.id);
+                        });
+                        el.addEventListener('dblclick', () => openPreview(el.dataset.id));
+                    }
+                }
+
+                document.querySelectorAll('.context-target').forEach(bindRowEvents);
+
+                const emptyTarget = document.getElementById('empty-area-target');
+                emptyTarget.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    showContextMenu(e.clientX, e.clientY, emptyTarget);
+                });
+
+                // Customize Folder Icon & Color
+                function openCustomizeModal(target) {
+                    activeContextTarget = target;
+                    document.getElementById('customize-folder-name').textContent = target.dataset.name || 'Pasta';
+                    customizeModal.showModal();
+                }
+
+                document.querySelectorAll('.icon-opt').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        selectedFolderIcon = btn.dataset.icon;
+                        document
+                            .querySelectorAll('.icon-opt')
+                            .forEach((b) => b.classList.toggle('border-light-primary', b === btn));
+                    });
+                });
+
+                document.querySelectorAll('.color-opt').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        selectedFolderColor = btn.dataset.color;
+                        document.querySelectorAll('.color-opt').forEach((b) => {
+                            b.innerHTML =
+                                b === btn ? '<span class="material-symbols-outlined text-body-md">check</span>' : '';
+                        });
+                    });
+                });
+
+                document.getElementById('apply-customize-modal').addEventListener('click', () => {
+                    if (activeContextTarget) {
+                        const badge = activeContextTarget.querySelector('.folder-icon-badge');
+                        if (badge) {
+                            const isSmall = badge.classList.contains('w-8');
+                            badge.className = `folder-icon-badge ${isSmall ? 'w-8 h-8' : 'w-10 h-10'} rounded ${selectedFolderColor} flex items-center justify-center shrink-0`;
+                            const iconSpan = badge.querySelector('.material-symbols-outlined');
+                            if (iconSpan) iconSpan.textContent = selectedFolderIcon;
+                        }
+                    }
+                    customizeModal.close();
+                });
+                document
+                    .getElementById('close-customize-modal')
+                    .addEventListener('click', () => customizeModal.close());
+                document
+                    .getElementById('cancel-customize-modal')
+                    .addEventListener('click', () => customizeModal.close());
+
+                // Move to Folder Tree Modal
+                function openMoveModal(target) {
+                    activeContextTarget = target;
+                    document.getElementById('move-modal-item').textContent =
+                        'Movendo: ' + (target.dataset.name || 'Item');
+                    moveModal.showModal();
+                }
+
+                document.querySelectorAll('.tree-toggle').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const children = btn.parentElement.nextElementSibling;
+                        if (children && children.classList.contains('tree-children')) {
+                            children.hidden = !children.hidden;
+                            btn.querySelector('.material-symbols-outlined').textContent = children.hidden
+                                ? 'chevron_right'
+                                : 'expand_more';
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.tree-node').forEach((node) => {
+                    node.addEventListener('click', () => {
+                        document.querySelectorAll('.tree-node').forEach((n) => {
+                            n.classList.remove('bg-light-surface-variant', 'text-light-primary', 'font-label');
+                        });
+                        node.classList.add('bg-light-surface-variant', 'text-light-primary', 'font-label');
+                        document.getElementById('move-selected-path').textContent = node.dataset.treePath;
+                    });
+                });
+
+                document.getElementById('confirm-move-modal').addEventListener('click', () => {
+                    moveModal.close();
+                });
+                document.getElementById('close-move-modal').addEventListener('click', () => moveModal.close());
+                document.getElementById('cancel-move-modal').addEventListener('click', () => moveModal.close());
+
+                // Delete Confirmation -> Trash (30-day auto-purge)
+                function openDeleteModal(target) {
+                    activeContextTarget = target;
+                    document.getElementById('delete-item-name').textContent = target.dataset.name || 'Item';
+                    deleteModal.showModal();
+                }
+
+                document.getElementById('confirm-delete-modal').addEventListener('click', () => {
+                    if (activeContextTarget) {
+                        const name = activeContextTarget.dataset.name || 'Item';
+                        const tbody = document.getElementById('trash-table-body');
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">${name}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-error tabular-nums">Apaga em 30 dias</td>
+            <td class="px-gutter-md py-gutter-sm text-right">
+              <button type="button" class="restore-trash-btn px-gutter-sm py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary">Restaurar</button>
+            </td>
+          `;
+                        tbody.prepend(tr);
+                        activeContextTarget.remove();
+                    }
+                    deleteModal.close();
+                });
+                document.getElementById('cancel-delete-modal').addEventListener('click', () => deleteModal.close());
+
+                // Left Nav Switching (Meu Drive vs Lixeira)
+                document.querySelectorAll('.nav-item').forEach((nav) => {
+                    nav.addEventListener('click', () => {
+                        const target = nav.dataset.nav;
+                        document.querySelectorAll('.nav-item').forEach((n) => {
+                            const active = n === nav;
+                            n.className = active
+                                ? 'nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg text-left'
+                                : 'nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg text-left transition-colors duration-state-change';
+                        });
+                        const isTrash = target === 'trash';
+                        document.getElementById('pinned-section').hidden = isTrash;
+                        document.getElementById('main-browser-section').hidden = isTrash;
+                        document.getElementById('trash-section').hidden = !isTrash;
+                    });
+                });
+
+                document.querySelectorAll('.preview-trigger').forEach((btn) => {
+                    btn.addEventListener('click', () => openPreview(btn.dataset.preview));
+                });
+
+                document
+                    .getElementById('inspector-open-preview')
+                    .addEventListener('click', () => openPreview(currentFileId));
+
+                document.querySelectorAll('.share-trigger').forEach((btn) => {
+                    btn.addEventListener('click', () => openShare(btn.dataset.file));
+                });
+
+                document.getElementById('inspector-share-btn').addEventListener('click', () => {
+                    openShare(previews[currentFileId].title);
+                });
+
+                document.getElementById('preview-share-shortcut').addEventListener('click', () => {
+                    previewModal.close();
+                    openShare(previews[currentFileId].title);
+                });
+
+                document.getElementById('close-preview-modal').addEventListener('click', () => previewModal.close());
+                document.getElementById('close-share-modal').addEventListener('click', () => shareModal.close());
+                document.getElementById('save-share-modal').addEventListener('click', () => shareModal.close());
+
+                // Share tabs
+                document.querySelectorAll('.share-tab').forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        const target = tab.dataset.shareTab;
+                        document.querySelectorAll('.share-tab').forEach((t) => {
+                            const active = t.dataset.shareTab === target;
+                            t.classList.toggle('border-light-primary', active);
+                            t.classList.toggle('text-light-primary', active);
+                            t.classList.toggle('border-transparent', !active);
+                            t.classList.toggle('text-light-on-surface-variant', !active);
+                        });
+                        document.querySelectorAll('.share-panel').forEach((p) => {
+                            p.hidden = p.id !== 'share-panel-' + target;
+                        });
+                    });
+                });
+
+                // Filter chips
+                document.querySelectorAll('.filter-chip').forEach((chip) => {
+                    chip.addEventListener('click', () => {
+                        const filter = chip.dataset.filter;
+                        document.querySelectorAll('.filter-chip').forEach((c) => {
+                            const active = c.dataset.filter === filter;
+                            c.className = active
+                                ? 'filter-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+                                : 'filter-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low';
+                        });
+                        document.querySelectorAll('.file-row').forEach((r) => {
+                            r.hidden = filter !== 'all' && r.dataset.type !== filter;
+                        });
+                    });
+                });
+
+                // Language switcher
+                function setLang(lang) {
+                    const dict = i18n[lang];
+                    document.documentElement.lang = lang;
+                    document.querySelectorAll('[data-i18n]').forEach((el) => {
+                        const key = el.dataset.i18n;
+                        if (dict[key]) el.textContent = dict[key];
+                    });
+                    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                        const key = el.dataset.i18nPlaceholder;
+                        if (dict[key]) el.placeholder = dict[key];
+                    });
+                    document.getElementById('lang-pt').className =
+                        lang === 'pt-BR'
+                            ? 'px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm shadow-sm'
+                            : 'px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+                    document.getElementById('lang-en').className =
+                        lang === 'en-US'
+                            ? 'px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm shadow-sm'
+                            : 'px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+                }
+
+                document.getElementById('lang-pt').addEventListener('click', () => setLang('pt-BR'));
+                document.getElementById('lang-en').addEventListener('click', () => setLang('en-US'));
+            })();
+        </script>
+    </body>
+</html>

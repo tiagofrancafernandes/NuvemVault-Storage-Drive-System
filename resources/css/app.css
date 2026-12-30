@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --nv-primary: #0037b0;
+    --nv-on-primary: #ffffff;
+    --nv-primary-container: #1d4ed8;
+    --nv-on-primary-container: #cad3ff;
+    --nv-secondary: #006c4a;
+    --nv-on-secondary: #ffffff;
+    --nv-secondary-container: #82f5c1;
+    --nv-on-secondary-container: #00714e;
+    --nv-tertiary: #7f2500;
+    --nv-on-tertiary: #ffffff;
+    --nv-tertiary-container: #a73400;
+    --nv-on-tertiary-container: #ffc9b7;
+    --nv-error: #ba1a1a;
+    --nv-on-error: #ffffff;
+    --nv-error-container: #ffdad6;
+    --nv-on-error-container: #93000a;
+    --nv-background: #f7f9fc;
+    --nv-on-background: #191c1e;
+    --nv-surface: #f7f9fc;
+    --nv-surface-dim: #d8dadd;
+    --nv-surface-bright: #f7f9fc;
+    --nv-surface-container-lowest: #ffffff;
+    --nv-surface-container-low: #f2f4f7;
+    --nv-surface-container: #eceef1;
+    --nv-surface-container-high: #e6e8eb;
+    --nv-surface-container-highest: #e0e3e6;
+    --nv-on-surface: #191c1e;
+    --nv-surface-variant: #e0e1f4;
+    --nv-on-surface-variant: #434655;
+    --nv-outline: #747686;
+    --nv-outline-variant: #c4c5d7;
+    --nv-inverse-surface: #2d3133;
+    --nv-inverse-on-surface: #eff1f4;
+    --nv-inverse-primary: #b7c4ff;
+}
+
+.dark {
+    --nv-primary: #b7c4ff;
+    --nv-on-primary: #002682;
+    --nv-primary-container: #1d4ed8;
+    --nv-on-primary-container: #cad3ff;
+    --nv-secondary: #68dba9;
+    --nv-on-secondary: #003825;
+    --nv-secondary-container: #25a475;
+    --nv-on-secondary-container: #002114;
+    --nv-tertiary: #ffb59c;
+    --nv-on-tertiary: #5c1900;
+    --nv-tertiary-container: #a73400;
+    --nv-on-tertiary-container: #ffc9b7;
+    --nv-error: #ffb4ab;
+    --nv-on-error: #690005;
+    --nv-error-container: #93000a;
+    --nv-on-error-container: #ffdad6;
+    --nv-background: #101416;
+    --nv-on-background: #e0e3e6;
+    --nv-surface: #101416;
+    --nv-surface-dim: #101416;
+    --nv-surface-bright: #363a3c;
+    --nv-surface-container-lowest: #0b0f11;
+    --nv-surface-container-low: #191c1e;
+    --nv-surface-container: #1d2022;
+    --nv-surface-container-high: #272a2d;
+    --nv-surface-container-highest: #323538;
+    --nv-on-surface: #e0e3e6;
+    --nv-surface-variant: #434655;
+    --nv-on-surface-variant: #c4c5d7;
+    --nv-outline: #8e90a0;
+    --nv-outline-variant: #434655;
+    --nv-inverse-surface: #e0e3e6;
+    --nv-inverse-on-surface: #2d3133;
+    --nv-inverse-primary: #2151da;
+}
+
+@theme inline {
+    --color-primary: var(--nv-primary);
+    --color-on-primary: var(--nv-on-primary);
+    --color-primary-container: var(--nv-primary-container);
+    --color-on-primary-container: var(--nv-on-primary-container);
+    --color-secondary: var(--nv-secondary);
+    --color-on-secondary: var(--nv-on-secondary);
+    --color-secondary-container: var(--nv-secondary-container);
+    --color-on-secondary-container: var(--nv-on-secondary-container);
+    --color-tertiary: var(--nv-tertiary);
+    --color-on-tertiary: var(--nv-on-tertiary);
+    --color-tertiary-container: var(--nv-tertiary-container);
+    --color-on-tertiary-container: var(--nv-on-tertiary-container);
+    --color-error: var(--nv-error);
+    --color-on-error: var(--nv-on-error);
+    --color-error-container: var(--nv-error-container);
+    --color-on-error-container: var(--nv-on-error-container);
+    --color-background: var(--nv-background);
+    --color-on-background: var(--nv-on-background);
+    --color-surface: var(--nv-surface);
+    --color-surface-dim: var(--nv-surface-dim);
+    --color-surface-bright: var(--nv-surface-bright);
+    --color-surface-container-lowest: var(--nv-surface-container-lowest);
+    --color-surface-container-low: var(--nv-surface-container-low);
+    --color-surface-container: var(--nv-surface-container);
+    --color-surface-container-high: var(--nv-surface-container-high);
+    --color-surface-container-highest: var(--nv-surface-container-highest);
+    --color-on-surface: var(--nv-on-surface);
+    --color-surface-variant: var(--nv-surface-variant);
+    --color-on-surface-variant: var(--nv-on-surface-variant);
+    --color-outline: var(--nv-outline);
+    --color-outline-variant: var(--nv-outline-variant);
+    --color-inverse-surface: var(--nv-inverse-surface);
+    --color-inverse-on-surface: var(--nv-inverse-on-surface);
+    --color-inverse-primary: var(--nv-inverse-primary);
+
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+    html,
+    body {
+        background-color: var(--nv-surface);
+        color: var(--nv-on-surface);
+        font-family: 'Geist', system-ui, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: 'Outfit', system-ui, sans-serif;
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Soft subtle scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--nv-outline-variant);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--nv-outline);
+}
