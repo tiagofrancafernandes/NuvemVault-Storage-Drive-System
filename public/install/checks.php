@@ -48,6 +48,24 @@ function installer_has_binary(string $binary): bool
     return $exit === 0 && $out !== '';
 }
 
+function installer_is_dir_writable(string $path): bool
+{
+    if (! is_dir($path) || ! is_writable($path)) {
+        return false;
+    }
+
+    $probeFile = rtrim($path, '/') . '/.nv_write_probe_' . bin2hex(random_bytes(4));
+    $written = file_put_contents($probeFile, 'ok');
+
+    if ($written === false) {
+        return false;
+    }
+
+    unlink($probeFile);
+
+    return true;
+}
+
 function installer_run_checks(string $rootPath): array
 {
     $checks = [];
@@ -116,6 +134,7 @@ function installer_run_checks(string $rootPath): array
     $writablePaths = [
         'storage' => $rootPath . '/storage',
         'storage/app' => $rootPath . '/storage/app',
+        'storage/framework' => $rootPath . '/storage/framework',
         'storage/logs' => $rootPath . '/storage/logs',
         'bootstrap/cache' => $rootPath . '/bootstrap/cache',
         'project root (.env)' => $rootPath,
@@ -126,7 +145,7 @@ function installer_run_checks(string $rootPath): array
             'group' => 'Permissions',
             'label' => "Writable: {$label}",
             'required' => true,
-            'passed' => is_dir($fullPath) && is_writable($fullPath),
+            'passed' => installer_is_dir_writable($fullPath),
         ];
     }
 

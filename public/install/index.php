@@ -110,6 +110,43 @@ if ($action !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
         installer_json(['ok' => false, 'message' => 'Invalid CSRF token.'], 419);
     }
 
+    if ($action === 'fix_permissions') {
+        $targets = [
+            'storage' => $rootPath . '/storage',
+            'storage/app' => $rootPath . '/storage/app',
+            'storage/framework' => $rootPath . '/storage/framework',
+            'storage/logs' => $rootPath . '/storage/logs',
+            'bootstrap/cache' => $rootPath . '/bootstrap/cache',
+        ];
+        $lines = [];
+        $allOk = true;
+
+        foreach ($targets as $label => $dir) {
+            if (! is_dir($dir)) {
+                mkdir($dir, 0775, true);
+            }
+
+            $chmodOk = is_dir($dir) && chmod($dir, 0775);
+            $writable = installer_is_dir_writable($dir);
+
+            if (! $writable) {
+                $allOk = false;
+            }
+
+            $lines[] = sprintf(
+                '%s: chmod=%s, writable=%s',
+                $label,
+                $chmodOk ? 'ok' : 'fail',
+                $writable ? 'yes' : 'no'
+            );
+        }
+
+        installer_json([
+            'ok' => $allOk,
+            'output' => implode("\n", $lines),
+        ]);
+    }
+
     if ($action === 'run_tool') {
         $tool = (string) ($input['tool'] ?? '');
         $whitelist = [
@@ -210,6 +247,24 @@ if ($action !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } catch (Throwable) {
             // Reported via check flags below
+        }
+
+        $coreOk = is_file($envPath)
+            && $hasAppKey
+            && $driverMatch
+            && $diskMatch
+            && $dbOk
+            && $migrationsOk
+            && $adminOk;
+
+        if ($coreOk && ! is_file($lockFile) && is_dir(dirname($lockFile)) && is_writable(dirname($lockFile))) {
+            file_put_contents($lockFile, json_encode([
+                'installed_at' => gmdate('c'),
+                'app_name' => trim((string) ($input['app_name'] ?? 'NuvemVault')),
+                'app_env' => in_array($input['app_env'] ?? 'production', ['local', 'production'], true)
+                    ? (string) $input['app_env']
+                    : 'production',
+            ], JSON_PRETTY_PRINT));
         }
 
         $checks[] = ['label' => 'Database connection', 'passed' => $dbOk];
@@ -333,11 +388,21 @@ if ($action !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
             installer_json(['ok' => false, 'message' => 'Installation error: ' . $e->getMessage()], 500);
         }
 
-        file_put_contents($lockFile, json_encode([
+        $storageDir = dirname($lockFile);
+
+        if (! is_dir($storageDir) || ! is_writable($storageDir)) {
+            installer_json(['ok' => false, 'message' => 'Storage directory is not writable: ' . $storageDir], 500);
+        }
+
+        $lockWritten = file_put_contents($lockFile, json_encode([
             'installed_at' => gmdate('c'),
             'app_name' => $appName,
             'app_env' => $appEnv,
         ], JSON_PRETTY_PRINT));
+
+        if ($lockWritten === false) {
+            installer_json(['ok' => false, 'message' => 'Failed to create storage/installed.lock.'], 500);
+        }
 
         installer_json(['ok' => true, 'redirect' => '?done=1']);
     }
@@ -427,6 +492,9 @@ $defaultUrl = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
                     </button>
                     <button type="button" class="btn btn-secondary" onclick="runTool('npm_build')" <?= ($checkReport['tools']['proc_open'] && $checkReport['tools']['npm']) ? '' : 'disabled' ?>>
                         <?= htmlspecialchars(installer_t('btn_build', $locale)) ?>
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="fixPermissions()">
+                        <?= htmlspecialchars($locale === 'en-US' ? 'Fix storage permissions (0775)' : 'Corrigir permissões (storage 0775)') ?>
                     </button>
                 </div>
                 <pre id="tool-output" class="output hidden"></pre>
@@ -668,6 +736,23 @@ function toggleDbFields() {
 function toggleS3Fields() {
     const disk = document.getElementById('storage_disk').value;
     document.getElementById('s3-fields').classList.toggle('hidden', disk !== 's3');
+}
+
+async function fixPermissions() {
+    const out = document.getElementById('tool-output');
+    out.classList.remove('hidden');
+    out.textContent = 'Updating permissions...';
+    const res = await fetch('?action=fix_permissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': CSRF },
+        body: JSON.stringify({ _csrf: CSRF }),
+    });
+    const data = await res.json();
+    out.textContent = data.output || (data.ok ? 'Done.' : 'Failed.');
+    showAlert(
+        data.ok ? 'Storage permissions updated and verified writable.' : 'Some directories are still not writable.',
+        Boolean(data.ok)
+    );
 }
 
 async function runTool(tool) {
