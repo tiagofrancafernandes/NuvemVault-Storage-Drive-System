@@ -53,6 +53,24 @@ A self-hosted alternative cloud drive built with **Laravel 12**, **Inertia v2**,
 
 ---
 
+## Web Installer (Standalone — CodeCanyon Ready)
+
+For buyers deploying via a web browser without using the CLI, a standalone pure-PHP installer is available at:
+
+```text
+http://your-domain.com/install
+```
+
+It runs independently of Laravel/vendor bootstrap and includes:
+- Server requirements check (PHP >= 8.2, extensions, `php.ini` upload/memory limits, writable directories, required `vendor/autoload.php`, optional `public/build/manifest.json`)
+- Optional whitelisted maintenance buttons (`composer install`, `npm install`, `npm run build`) when `proc_open` and binaries are available
+- Database configuration (`sqlite`, `mysql`/`mariadb`, `pgsql`) with live PDO connection testing
+- Storage disk setup (`local` or `s3`/R2/MinIO compatible)
+- Initial Superadmin account creation and optional demo seeding (`local` only)
+- Automatic security lock via `storage/installed.lock` (delete this file manually if you ever need to re-run setup)
+
+---
+
 ## Quick Start (Installation & Local Run)
 
 ### 1. Clone & install dependencies
